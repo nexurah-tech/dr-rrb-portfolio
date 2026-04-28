@@ -1,0 +1,197 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* Nav link hover: dual lines (Uiverse-style) — absolute so they don’t stack extra height */
+@layer components {
+  .nav-link-lines {
+    @apply cursor-pointer border-0 bg-transparent font-heading;
+    position: relative;
+    padding: 0.1rem 0;
+  }
+
+  .nav-link-lines::before,
+  .nav-link-lines::after {
+    content: '';
+    position: absolute;
+    height: 1px;
+    background-color: var(--nav-line, #ffff99);
+    transition: width 0.5s ease;
+    pointer-events: none;
+  }
+
+  .nav-link-lines::before {
+    top: 0;
+    right: 0;
+    width: 0%;
+  }
+
+  .nav-link-lines::after {
+    bottom: 0;
+    left: 0;
+    width: 0%;
+  }
+
+  .nav-link-lines:hover::before,
+  .nav-link-lines:hover::after,
+  .nav-link-lines.nav-link-lines--active::before,
+  .nav-link-lines.nav-link-lines--active::after {
+    width: 100%;
+  }
+}
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 60 40% 98.5%; /* Softest Canary/Ivory Base */
+    --foreground: 217 85% 15%; /* Deepest Sapphire foreground */
+    --card: 0 0% 100%;
+    --card-foreground: 217 85% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 85% 15%;
+    --primary: 217 85% 39%; /* Sapphire #0F52BA */
+    --primary-foreground: 60 100% 90%;
+    --secondary: 60 100% 80%; /* Canary Yellow #FFFF99 */
+    --secondary-foreground: 217 85% 15%;
+    --muted: 217 20% 95%;
+    --muted-foreground: 217 20% 45%;
+    --accent: 60 100% 80%; /* Canary Accent */
+    --accent-foreground: 217 85% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 217 20% 90%;
+    --input: 217 20% 90%;
+    --ring: 217 85% 39%;
+    --chart-1: 217 85% 39%;
+    --chart-2: 60 100% 80%;
+    --chart-3: 217 50% 50%;
+    --chart-4: 60 80% 60%;
+    --chart-5: 217 40% 30%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 217 85% 4%; /* Deepest Sapphire Blue */
+    --foreground: 60 100% 95%; /* Canary tint foreground */
+    --card: 217 85% 6%;
+    --card-foreground: 60 100% 95%;
+    --popover: 217 85% 6%;
+    --popover-foreground: 60 100% 95%;
+    --primary: 60 100% 80%; /* Canary Primary in Dark */
+    --primary-foreground: 217 85% 10%;
+    --secondary: 217 85% 30%; /* Sapphire Secondary */
+    --secondary-foreground: 60 100% 90%;
+    --muted: 217 85% 12%;
+    --muted-foreground: 217 20% 65%;
+    --accent: 60 100% 40%;
+    --accent-foreground: 60 100% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 217 85% 15%;
+    --input: 217 85% 15%;
+    --ring: 60 100% 80%;
+    --chart-1: 217 85% 40%;
+    --chart-2: 60 100% 80%;
+    --chart-3: 217 50% 50%;
+    --chart-4: 60 80% 60%;
+    --chart-5: 217 40% 30%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 15px;
+  }
+  
+  @media (min-width: 1280px) {
+    html {
+      font-size: 16px;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-ibm), sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-ibm), sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Exclude Hero from global font changes */
+  .hero-section,
+  .hero-section .font-sans {
+    font-family: var(--font-poppins), sans-serif !important;
+  }
+
+  .hero-section h1, .hero-section h2, .hero-section h3, .hero-section h4, .hero-section h5, .hero-section h6,
+  .hero-section .font-heading {
+    font-family: var(--font-poppins), sans-serif !important;
+    letter-spacing: normal;
+  }
+
+  /* Specific nav link adjustment if needed */
+  .nav-link-lines {
+    @apply uppercase;
+    font-family: var(--font-ibm) !important;
+  }
+
+  .ecg-line {
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  }
+
+  @keyframes shimmer-scroll {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Segmented Neon Pulsar Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-marker {
+    display: none;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ffff99, #0f52ba, #ffff99);
+    background-size: 200% 200%;
+    animation: shimmer-scroll 4s ease infinite;
+    border-radius: 100px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    box-shadow: 0 0 15px rgba(255, 255, 153, 0.3), inset 0 0 10px rgba(15, 82, 186, 0.4);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #0f52ba, #ffff99, #0f52ba);
+    background-size: 200% 200%;
+    animation: shimmer-scroll 2s ease infinite;
+    box-shadow: 0 0 25px rgba(15, 82, 186, 0.6), inset 0 0 5px #ffff99;
+    border: 0px solid transparent;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #0f52ba transparent;
+  }
+}

@@ -1,0 +1,151 @@
+import './globals.css';
+import type { Metadata } from 'next';
+import { Oswald, Open_Sans, Poppins, Roboto, Cormorant_Garamond, IBM_Plex_Sans } from 'next/font/google';
+
+const oswald = Oswald({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-oswald',
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-cormorant',
+});
+
+const openSans = Open_Sans({ 
+  subsets: ['latin'],
+  variable: '--font-open-sans',
+});
+
+const poppins = Poppins({ 
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+  variable: '--font-poppins',
+});
+
+const roboto = Roboto({
+  subsets: ['latin'],
+  weight: ['400', '500', '700', '900'],
+  variable: '--font-roboto',
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-ibm',
+});
+
+export const metadata: Metadata = {
+  title: 'Dr. RajaRajan Balasubramanian - Best Interventional Pain Specialist in Chennai',
+  description: 'India\'s First National Board and American Board Certified Interventional Pain and Spine Specialist in Chennai. Non-surgical solutions for back pain, sciatica, knee pain & more.',
+  keywords: [
+    'Interventional Pain Specialist Chennai',
+    'Dr RajaRajan Balasubramanian',
+    'Pain Specialist Chennai',
+    'Best pain doctor south Chennai',
+    'Spine specialist Chennai',
+    'Back pain treatment Chennai',
+    'Sciatica treatment Chennai',
+    'Knee pain treatment Chennai',
+    'Pain doctor Tambaram',
+    'Pain specialist Maraimalai Nagar',
+    'India\'s first dual board certified pain specialist',
+    'FIPP certified pain doctor Chennai',
+    'DABRM certified pain doctor south Chennai',
+    'Non-surgical back pain treatment Chennai',
+  ],
+  openGraph: {
+    title: 'Dr. RajaRajan Balasubramanian - Interventional Pain Specialist in Chennai',
+    description: 'India\'s First National Board and American Board Certified Interventional Pain and Spine Specialist. Trusted by 4,000+ patients.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Dr. RajaRajan Balasubramanian | Pain Specialist Chennai',
+    description: 'Interventional Pain and Spine Specialist - Non-surgical treatments for chronic pain.',
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "name": "Dr. RajaRajan Balasubramanian - Interventional Pain Specialist",
+  "alternateName": "Raj Pain Care",
+  "description": "India's First National Board and American Board Certified Interventional Pain and Spine Specialist in Chennai. Specializing in non-surgical treatments for back pain, sciatica, and joint conditions.",
+  "url": "https://dr-rrb-portfolio.vercel.app",
+  "telephone": "+919677375851",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Chennai",
+    "addressRegion": "Tamil Nadu",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "13.0827",
+    "longitude": "80.2707"
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "opens": "09:00",
+    "closes": "20:00"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/dr-rajarajan-balasubramanian-md-fnb-pain-medicine-fipp-usa-a6784a381/"
+  ]
+};
+
+const physicianJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Physician",
+  "name": "Dr. RajaRajan Balasubramanian",
+  "medicalSpecialty": "Interventional Pain Management",
+  "description": "India's First dual board-certified interventional pain specialist. Expert in minimally invasive spine procedures and regenerative medicine.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Chennai",
+    "addressRegion": "Tamil Nadu",
+    "addressCountry": "IN"
+  }
+};
+
+import Footer from '@/components/Footer';
+import FloatingActions from '@/components/FloatingActions';
+import { Toaster } from 'sonner';
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" className={`${oswald.variable} ${openSans.variable} ${poppins.variable} ${roboto.variable} ${cormorant.variable} ${ibmPlexSans.variable}`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(physicianJsonLd) }}
+        />
+      </head>
+      <body className="font-ibm font-sans antialiased">
+        {children}
+        <Toaster position="top-center" richColors />
+        <FloatingActions />
+        <Footer />
+      </body>
+    </html>
+  );
+}
