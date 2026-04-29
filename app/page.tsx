@@ -54,7 +54,7 @@ const faqSchema = {
 function StatCounter({ stat, idx }: { stat: any; idx: number }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
-  const [displayCount, setDisplayCount] = useState(stat.val);
+  const [displayCount, setDisplayCount] = useState(0);
 
   useEffect(() => {
     if (isInView) {
@@ -75,26 +75,34 @@ function StatCounter({ stat, idx }: { stat: any; idx: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: idx * 0.1, duration: 0.6, ease: "easeOut" }}
-      className="group relative bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/60 transition-all duration-500 hover:-translate-y-1.5 flex flex-col items-center justify-center text-center overflow-hidden"
+      className="group relative bg-white p-4 sm:p-8 rounded-[1.25rem] sm:rounded-[1.5rem] border border-slate-100 shadow-[0_10px_30px_rgba(0,0,0,0.02)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(15,82,186,0.08)] flex flex-col items-center justify-center text-center overflow-hidden"
     >
-      <div className="absolute top-0 right-0 p-3 opacity-[0.03] group-hover:opacity-[0.07] transition-opacity duration-500" aria-hidden="true">
-        <stat.icon className="size-16 rotate-12" />
+      {/* Corner Accent */}
+      <div className="absolute top-0 right-0 w-8 h-8 sm:w-10 sm:h-10">
+        <div className="absolute top-0 right-0 w-0 h-0 border-t-[32px] sm:border-t-[40px] border-t-brand-600 border-l-[32px] sm:border-l-[40px] border-l-transparent opacity-100 group-hover:border-t-brand-700 transition-colors duration-500" />
+      </div>
+
+      {/* Icon with Concentric Circles */}
+      <div className="relative mb-4 sm:mb-6">
+        <div className="absolute inset-0 scale-125 sm:scale-135 rounded-full border border-brand-500/10 group-hover:scale-150 transition-all duration-700" />
+        <div className="relative flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-brand-50/50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-all duration-500 shadow-sm border border-brand-100">
+          <stat.icon className="size-4 sm:size-5" strokeWidth={2.5} />
+        </div>
       </div>
       
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 mb-5 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white transition-all duration-500 shadow-sm" aria-hidden="true">
-        <stat.icon className="size-6" strokeWidth={2} />
-      </div>
-      
-      <div className="flex items-baseline gap-1 mb-1">
-        <span className="text-3xl sm:text-4xl font-black text-brand-950 tracking-tight">
+      <div className="flex items-baseline gap-0.5 mb-1 sm:mb-1.5">
+        <span className="text-2xl sm:text-4xl font-black text-brand-600 tracking-tight transition-transform duration-500 group-hover:scale-105">
           {displayCount}{stat.suffix}
         </span>
       </div>
       
-      <div className="flex flex-col text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500 leading-tight">
+      <div className="flex flex-col text-[10px] sm:text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 group-hover:text-slate-600 transition-colors duration-500 leading-tight">
         <span>{stat.label}</span>
-        <span className="text-brand-600/80">{stat.sub}</span>
+        <span className="text-brand-950/70">{stat.sub}</span>
       </div>
+
+      {/* Bottom Accent Bar */}
+      <div className="mt-6 h-1 w-6 rounded-full bg-brand-600/20 group-hover:w-10 group-hover:bg-brand-600 transition-all duration-500" />
     </motion.div>
   );
 }
@@ -297,31 +305,88 @@ export default function Home() {
       </section>
 
       {/* Journey Stats Section */}
-      <section className="py-16 bg-[#F8FAFC] relative overflow-hidden border-y border-slate-100">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,_rgba(15,82,186,0.03),_transparent_40%),_radial-gradient(circle_at_70%_80%,_rgba(15,82,186,0.03),_transparent_40%)]" />
+      <section className="py-16 sm:py-20 bg-white relative overflow-hidden border-y border-slate-100">
+        {/* Background Patterns & Design Elements */}
+        <div className="absolute inset-0 pointer-events-none select-none">
+          {/* Subtle Grid */}
+          <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#0F52BA_1px,transparent_1px)] [background-size:32px_32px]" />
+          
+          {/* Dotted Grids in Corners */}
+          <div className="absolute top-10 left-10 opacity-20">
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="2" cy="2" r="2" fill="#0F52BA" />
+              <circle cx="22" cy="2" r="2" fill="#0F52BA" />
+              <circle cx="42" cy="2" r="2" fill="#0F52BA" />
+              <circle cx="2" cy="22" r="2" fill="#0F52BA" />
+              <circle cx="22" cy="22" r="2" fill="#0F52BA" />
+              <circle cx="42" cy="22" r="2" fill="#0F52BA" />
+              <circle cx="2" cy="42" r="2" fill="#0F52BA" />
+              <circle cx="22" cy="42" r="2" fill="#0F52BA" />
+              <circle cx="42" cy="42" r="2" fill="#0F52BA" />
+            </svg>
+          </div>
+          <div className="absolute bottom-10 right-10 opacity-20 rotate-180">
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="2" cy="2" r="2" fill="#0F52BA" />
+              <circle cx="22" cy="2" r="2" fill="#0F52BA" />
+              <circle cx="42" cy="2" r="2" fill="#0F52BA" />
+              <circle cx="2" cy="22" r="2" fill="#0F52BA" />
+              <circle cx="22" cy="22" r="2" fill="#0F52BA" />
+              <circle cx="42" cy="22" r="2" fill="#0F52BA" />
+              <circle cx="2" cy="42" r="2" fill="#0F52BA" />
+              <circle cx="22" cy="42" r="2" fill="#0F52BA" />
+              <circle cx="42" cy="42" r="2" fill="#0F52BA" />
+            </svg>
+          </div>
+
+          {/* Abstract Wavy Shapes */}
+          <div className="absolute top-0 right-0 w-1/2 h-full opacity-[0.04]">
+            <svg viewBox="0 0 400 400" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <path d="M400 0C350 50 300 0 250 50C200 100 150 50 100 100C50 150 0 100 0 150V400H400V0Z" fill="url(#gradient-wave)" />
+              <defs>
+                <linearGradient id="gradient-wave" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#0F52BA" />
+                  <stop offset="100%" stopColor="transparent" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          
+          <div className="absolute -left-20 top-1/2 -translate-y-1/2 w-64 h-64 bg-brand-500/5 rounded-full blur-[80px]" />
+          <div className="absolute -right-20 bottom-0 w-80 h-80 bg-[#FFFF99]/10 rounded-full blur-[100px]" />
+        </div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col items-center text-center mb-12">
+          <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-4 py-1 rounded-lg bg-brand-500/10 border border-brand-500/20 text-brand-600 text-[10px] font-black uppercase tracking-[0.4em] mb-4"
+              className="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-brand-600 text-[10px] font-black uppercase tracking-[0.4em] mb-5"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse" />
+              <span className="w-1 h-1 rounded-full bg-brand-500 animate-pulse" />
               Our Journey
             </motion.div>
             <motion.h2 
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-3xl md:text-4xl lg:text-5xl font-black text-brand-950 tracking-tight mb-4"
+            >
+              PROVEN <span className="text-brand-600">EXCELLENCE</span>
+            </motion.h2>
+            <motion.p
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-black text-brand-950 tracking-tight uppercase"
+              transition={{ delay: 0.2 }}
+              className="max-w-xl text-slate-500 text-sm sm:text-base font-medium leading-relaxed"
             >
-              Proven <span className="text-brand-600">Excellence</span>
-            </motion.h2>
+              Years of dedicated service, thousands of patients helped, and a commitment to exceptional healthcare outcomes.
+            </motion.p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 md:gap-10">
             {[
               { val: 9, label: 'Years Of', sub: 'Experience', icon: Award, suffix: '' },
               { val: 4000, label: 'Patient', sub: 'Seen', icon: Users, suffix: '' },
