@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Activity, Award, Target } from 'lucide-react';
+import { Activity, Award, Calendar, Target } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Navbar from '@/components/Navbar';
 import Image from 'next/image';
@@ -211,7 +211,7 @@ export default function EducationPage() {
                   )}>
                     {/* Horizontal Connector Line for Content Card */}
                     <div className={cn(
-                      'hidden md:block absolute top-[60%] -translate-y-1/2 h-[2px] bg-brand-500/20 group-hover:bg-brand-500/50 transition-colors duration-500',
+                      'hidden md:block absolute top-[28px] h-px bg-brand-500/20 group-hover:bg-brand-500/50 transition-colors duration-500',
                       index % 2 === 0 ? 'right-0 w-14' : 'left-0 w-14'
                     )} />
 
@@ -219,7 +219,15 @@ export default function EducationPage() {
                       {/* Accent Pillar */}
                       <div className={`absolute top-0 bottom-0 w-1 bg-brand-500 transform transition-transform duration-500 ${index % 2 === 0 ? 'right-0 translate-x-1 group-hover:translate-x-0' : 'left-0 -translate-x-1 group-hover:translate-x-0'}`} />
 
-                      <CardContent className="p-4 sm:p-5 md:p-6 relative">
+                      <CardContent className="p-5 sm:p-6 lg:p-7 relative">
+                        {/* Mobile Year Label - Moved inside card to fix overlap */}
+                        <div className="md:hidden mb-4">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-50 border border-brand-200 text-brand-700 text-[10px] font-black rounded-lg shadow-sm">
+                            <Calendar className="size-3 text-brand-500" />
+                            {item.year}
+                          </span>
+                        </div>
+
                         <div className={cn('flex flex-col gap-2', index % 2 === 0 ? 'items-start md:items-end' : 'items-start')}>
                           <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.2em] text-brand-500 mb-1 px-2 py-0.5 bg-brand-50 rounded-md">
                             Milestone {index + 1}
@@ -253,7 +261,7 @@ export default function EducationPage() {
                   )}>
                     {/* Horizontal Connector Line for Year Side */}
                     <div className={cn(
-                      'hidden md:block absolute top-1/2 -translate-y-1/2 h-[2px] bg-brand-500/10 transition-colors duration-500',
+                      'hidden md:block absolute top-[28px] h-px bg-brand-500/10 transition-colors duration-500',
                       index % 2 === 0 ? 'left-0 w-16' : 'right-0 w-16'
                     )} />
 
@@ -296,11 +304,6 @@ export default function EducationPage() {
                         <div className="h-8 w-[2px] bg-gradient-to-t from-transparent to-brand-600 group-hover:h-12 transition-all duration-700 opacity-40 group-hover:opacity-100" />
                       </div>
                     </div>
-                  </div>
-
-                  {/* Mobile Year Pill */}
-                  <div className="md:hidden absolute left-[48px] top-1/2 -translate-y-1/2">
-                    <span className="px-3 py-1 bg-white border-2 border-brand-600 text-brand-600 text-[9px] font-black rounded-xl shadow-lg">{item.year}</span>
                   </div>
                 </motion.div>
               ))}

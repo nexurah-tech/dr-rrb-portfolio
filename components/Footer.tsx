@@ -100,11 +100,16 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-[11px] text-white/30 font-medium">
-            © {currentYear} Dr. RajaRajan Balasubramanian. All rights reserved.
-          </p>
+          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6">
+            <p className="text-[11px] text-white/30 font-medium">
+              © {currentYear} Dr. RajaRajan Balasubramanian. All rights reserved.
+            </p>
+            <div className="hidden md:block w-px h-3 bg-white/10" />
+            <p className="text-[10px] text-white/30 font-bold uppercase tracking-widest">
+              Designed & Developed by <a href="https://nexurah.in" target="_blank" rel="noopener noreferrer" className="text-[#FFFF99]/60 hover:text-[#FFFF99] transition-colors">Nexurah</a>
+            </p>
+          </div>
           <div className="flex items-center gap-6">
-            {/* Links removed until pages are ready as per SEO audit */}
             <span className="text-[10px] text-white/10 uppercase tracking-widest font-bold font-ibm">Precision · Care · Recovery</span>
           </div>
         </div>
