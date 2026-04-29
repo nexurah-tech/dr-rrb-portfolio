@@ -38,7 +38,11 @@ const ibmPlexSans = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Dr. RajaRajan Balasubramanian - Best Interventional Pain Specialist in Chennai',
+  metadataBase: new URL('https://www.drrrbpaincare.com'),
+  title: {
+    default: 'Dr. RajaRajan Balasubramanian - Best Interventional Pain Specialist in Chennai',
+    template: '%s | Dr. RRB Pain Care'
+  },
   description: 'India\'s First National Board and American Board Certified Interventional Pain and Spine Specialist in Chennai. Non-surgical solutions for back pain, sciatica, knee pain & more.',
   keywords: [
     'Interventional Pain Specialist Chennai',
@@ -56,15 +60,47 @@ export const metadata: Metadata = {
     'DABRM certified pain doctor south Chennai',
     'Non-surgical back pain treatment Chennai',
   ],
+  authors: [{ name: 'Dr. RajaRajan Balasubramanian' }],
+  creator: 'Dr. RajaRajan Balasubramanian',
+  publisher: 'Dr. RRB Pain Care',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   openGraph: {
     title: 'Dr. RajaRajan Balasubramanian - Interventional Pain Specialist in Chennai',
     description: 'India\'s First National Board and American Board Certified Interventional Pain and Spine Specialist. Trusted by 4,000+ patients.',
+    url: 'https://www.drrrbpaincare.com',
+    siteName: 'Dr. RRB Pain Care',
+    images: [
+      {
+        url: '/images/doctor-new.png',
+        width: 1200,
+        height: 630,
+        alt: 'Dr. RajaRajan Balasubramanian - Interventional Pain Specialist',
+      },
+    ],
+    locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Dr. RajaRajan Balasubramanian | Pain Specialist Chennai',
     description: 'Interventional Pain and Spine Specialist - Non-surgical treatments for chronic pain.',
+    images: ['/images/doctor-new.png'],
+    creator: '@drrrbpaincare',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
 };
 
@@ -74,18 +110,20 @@ const jsonLd = {
   "name": "Dr. RajaRajan Balasubramanian - Interventional Pain Specialist",
   "alternateName": "Raj Pain Care",
   "description": "India's First National Board and American Board Certified Interventional Pain and Spine Specialist in Chennai. Specializing in non-surgical treatments for back pain, sciatica, and joint conditions.",
-  "url": "https://dr-rrb-portfolio.vercel.app",
+  "url": "https://www.drrrbpaincare.com",
   "telephone": "+919677375851",
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "No. 1, GST Road, Tambaram",
     "addressLocality": "Chennai",
     "addressRegion": "Tamil Nadu",
+    "postalCode": "600045",
     "addressCountry": "IN"
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": "13.0827",
-    "longitude": "80.2707"
+    "latitude": "12.9229",
+    "longitude": "80.1275"
   },
   "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",
@@ -101,7 +139,8 @@ const jsonLd = {
     "closes": "20:00"
   },
   "sameAs": [
-    "https://www.linkedin.com/in/dr-rajarajan-balasubramanian-md-fnb-pain-medicine-fipp-usa-a6784a381/"
+    "https://www.linkedin.com/in/dr-rajarajan-balasubramanian-md-fnb-pain-medicine-fipp-usa-a6784a381/",
+    "https://www.drrrbpaincare.com"
   ]
 };
 
@@ -111,6 +150,8 @@ const physicianJsonLd = {
   "name": "Dr. RajaRajan Balasubramanian",
   "medicalSpecialty": "Interventional Pain Management",
   "description": "India's First dual board-certified interventional pain specialist. Expert in minimally invasive spine procedures and regenerative medicine.",
+  "url": "https://www.drrrbpaincare.com",
+  "image": "https://www.drrrbpaincare.com/images/doctor-new.png",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Chennai",

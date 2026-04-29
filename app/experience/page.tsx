@@ -63,7 +63,7 @@ export default function ExperiencePage() {
                 A chronological record of clinical excellence across leading medical centres and surgical teams.
               </p>
             </div>
-            <div className="flex gap-2 sm:gap-5 w-full lg:max-w-md">
+            <div className="grid grid-cols-3 gap-2 sm:gap-5 w-full lg:max-w-md">
               {[
                 { label: 'Roles', value: String(EXPERIENCE_ROLES.length), accent: 'text-[#0F52BA]', icon: Briefcase },
                 {
@@ -149,6 +149,13 @@ export default function ExperiencePage() {
                         )} />
 
                         <div className="p-5 sm:p-6 lg:p-7">
+                          {/* Mobile Period Label - Moved inside card to fix overlap */}
+                          <div className="md:hidden mb-4">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-50 border border-brand-200 text-brand-700 text-[10px] font-black rounded-lg shadow-sm">
+                              <Calendar className="size-3 text-brand-500" />
+                              {item.period}
+                            </span>
+                          </div>
                           <div className={cn("flex flex-col gap-3", isEven ? "items-start md:items-end" : "items-start")}>
                             <div className={cn("flex items-center gap-3", isEven ? "flex-row md:flex-row-reverse" : "flex-row")}>
                               <div className={cn(
@@ -211,12 +218,7 @@ export default function ExperiencePage() {
                       </div>
                     </div>
 
-                    {/* Mobile Period Label */}
-                    <div className="md:hidden absolute left-[48px] top-1/2 -translate-y-1/2">
-                      <span className="px-3 py-1 bg-white border-2 border-brand-600 text-brand-600 text-[9px] font-black rounded-xl shadow-md">
-                        {item.period}
-                      </span>
-                    </div>
+                    {/* Mobile Period Label Removed from here to fix overlap issue */}
                   </motion.div>
                 );
               })}
