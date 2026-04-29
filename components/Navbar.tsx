@@ -62,8 +62,8 @@ export default function Navbar({ variant = 'transparent' }: NavbarProps) {
             className={cn(
               'w-auto object-contain transition-all duration-500',
               scrolled 
-                ? 'h-8 md:h-12 [filter:brightness(0)_invert(22%)_sepia(98%)_saturate(2421%)_hue-rotate(206deg)_brightness(91%)_contrast(95%)]' 
-                : 'h-10 md:h-20 brightness-100',
+                ? 'h-12 md:h-14 [filter:brightness(0)_invert(17%)_sepia(86%)_saturate(3033%)_hue-rotate(216deg)_brightness(96%)_contrast(101%)]' 
+                : 'h-12 md:h-20 brightness-100',
             )}
           />
         </Link>
@@ -205,7 +205,7 @@ export default function Navbar({ variant = 'transparent' }: NavbarProps) {
                   alt="Dr. RRB Logo"
                   width={140}
                   height={56}
-                  className="h-12 w-auto object-contain"
+                  className="h-16 w-auto object-contain [filter:brightness(0)_invert(17%)_sepia(86%)_saturate(3033%)_hue-rotate(216deg)_brightness(96%)_contrast(101%)]"
                 />
               </SheetHeader>
               <div className="flex flex-col gap-1 p-6">
