@@ -57,17 +57,29 @@ export const metadata: Metadata = {
     'Pain specialist Maraimalai Nagar',
     'India\'s first dual board certified pain specialist',
     'FIPP certified pain doctor Chennai',
-    'DABRM certified pain doctor south Chennai',
     'Non-surgical back pain treatment Chennai',
+    'Slip disc treatment without surgery Chennai',
+    'Spondylosis treatment Chennai',
+    'PRP therapy for knee pain Chennai',
+    'Regenerative medicine specialist India',
+    'Epidural steroid injection Chennai',
+    'Radiofrequency ablation for back pain',
+    'Best spine doctor Tambaram',
+    'Pain management specialist Chengalpattu',
+    'Guduvanchery pain clinic',
+    'Chronic pain doctor Chennai',
+    'Neuropathy treatment Chennai',
+    'Arthritis pain specialist Chennai',
+    'Cancer pain management Chennai',
+    'Minimally invasive spine procedures',
+    'FIPP doctor India',
   ],
+  alternates: {
+    canonical: 'https://www.drrrbpaincare.com',
+  },
   authors: [{ name: 'Dr. RajaRajan Balasubramanian' }],
   creator: 'Dr. RajaRajan Balasubramanian',
   publisher: 'Dr. RRB Pain Care',
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
   openGraph: {
     title: 'Dr. RajaRajan Balasubramanian - Interventional Pain Specialist in Chennai',
     description: 'India\'s First National Board and American Board Certified Interventional Pain and Spine Specialist. Trusted by 4,000+ patients.',
@@ -75,10 +87,16 @@ export const metadata: Metadata = {
     siteName: 'Dr. RRB Pain Care',
     images: [
       {
-        url: '/images/doctor-new.png',
+        url: '/images/doctor.png',
         width: 1200,
         height: 630,
         alt: 'Dr. RajaRajan Balasubramanian - Interventional Pain Specialist',
+      },
+      {
+        url: '/assets/Dr.RRB Logo.png',
+        width: 800,
+        height: 800,
+        alt: 'Dr. RRB Pain Care Logo',
       },
     ],
     locale: 'en_US',
@@ -88,7 +106,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Dr. RajaRajan Balasubramanian | Pain Specialist Chennai',
     description: 'Interventional Pain and Spine Specialist - Non-surgical treatments for chronic pain.',
-    images: ['/images/doctor-new.png'],
+    images: ['/images/doctor.png', '/assets/Dr.RRB Logo.png'],
     creator: '@drrrbpaincare',
   },
   robots: {
@@ -102,6 +120,31 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  applicationName: 'Dr. RRB Pain Care',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Dr. RRB Pain Care',
+  },
+  formatDetection: {
+    telephone: true,
+    address: true,
+    email: true,
+  },
+  category: 'Medical',
+  classification: 'Medical Specialist',
+  icons: {
+    icon: '/assets/favicon.png',
+    shortcut: '/assets/favicon.png',
+    apple: '/assets/favicon.png',
+  },
+};
+
+export const viewport = {
+  themeColor: '#0a2850',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
 };
 
 const jsonLd = {
