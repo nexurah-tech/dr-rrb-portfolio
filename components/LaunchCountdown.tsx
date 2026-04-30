@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ShieldCheck, MapPin, Phone } from 'lucide-react';
+import { ShieldCheck, MapPin, Phone, Instagram } from 'lucide-react';
 import Image from 'next/image';
 
 interface TimeLeft {
@@ -138,27 +138,49 @@ export default function LaunchCountdown({ launchTime, onLaunch }: { launchTime: 
         {/* Bottom: Contacts & Footer */}
         <div className="w-full flex flex-col items-center gap-8 md:gap-12">
           <div className="w-full pt-6 border-t border-white/5">
-             {/* Mobile: Icons Only */}
-             <div className="flex sm:hidden items-center justify-center gap-12 py-2">
-               {[ShieldCheck, MapPin, Phone].map((Icon, idx) => (
-                 <Icon key={idx} className="size-6 text-[#FFFF99] opacity-60 hover:opacity-100 transition-opacity" />
+             {/* Mobile View: Minimalist Icons Only */}
+             <div className="flex sm:hidden items-center justify-center gap-10 py-1">
+               {[
+                 { Icon: ShieldCheck, href: null },
+                 { Icon: MapPin, href: null },
+                 { Icon: Phone, href: 'tel:+919677375851' },
+                 { Icon: Instagram, href: 'https://www.instagram.com/dr.rajarajan.b?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==' }
+               ].map((item, idx) => (
+                 item.href ? (
+                   <a key={idx} href={item.href} target="_blank" rel="noopener noreferrer">
+                     <item.Icon className="size-5 text-[#FFFF99] opacity-60 hover:opacity-100 transition-opacity" />
+                   </a>
+                 ) : (
+                   <item.Icon key={idx} className="size-5 text-[#FFFF99] opacity-60" />
+                 )
                ))}
              </div>
 
-             {/* Desktop: Full Cards */}
-             <div className="hidden sm:grid grid-cols-3 gap-4 w-full">
+             {/* Desktop View: Full Cards */}
+             <div className="hidden sm:grid grid-cols-4 gap-3 w-full">
                {[
-                 { icon: ShieldCheck, label: 'Certification', value: 'Dual Board Certified' },
-                 { icon: MapPin, label: 'Location', value: 'Chennai, Tamil Nadu' },
-                 { icon: Phone, label: 'Inquiries', value: '+91 96773 75851' },
+                 { icon: ShieldCheck, label: 'Certification', value: 'Dual Board Certified', href: null },
+                 { icon: MapPin, label: 'Location', value: 'Chennai, Tamil Nadu', href: null },
+                 { icon: Phone, label: 'Inquiries', value: '+91 96773 75851', href: 'tel:+919677375851' },
+                 { icon: Instagram, label: 'Social', value: '@dr.rajarajan.b', href: 'https://www.instagram.com/dr.rajarajan.b?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==' },
                ].map((item, idx) => (
-                 <div key={idx} className="flex flex-col items-center text-center gap-2 px-4 py-4 rounded-2xl bg-white/[0.03] border border-white/5 group hover:bg-white/[0.06] transition-all">
-                   <item.icon className="size-5 text-[#FFFF99]" />
-                   <div>
-                     <p className="text-[8px] font-black text-white/30 uppercase tracking-widest mb-1">{item.label}</p>
-                     <p className="text-[10px] md:text-[12px] font-bold text-white/90 leading-tight">{item.value}</p>
+                 item.href ? (
+                   <a key={idx} href={item.href} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center text-center gap-2 px-3 py-3 rounded-2xl bg-white/[0.03] border border-white/5 group hover:bg-white/[0.06] hover:border-[#FFFF99]/30 transition-all shadow-xl">
+                     <item.icon className="size-4 text-[#FFFF99]" />
+                     <div>
+                       <p className="text-[7px] font-black text-white/30 uppercase tracking-widest mb-0.5">{item.label}</p>
+                       <p className="text-[9px] md:text-[10px] font-bold text-white/90 leading-tight">{item.value}</p>
+                     </div>
+                   </a>
+                 ) : (
+                   <div key={idx} className="flex flex-col items-center text-center gap-2 px-3 py-3 rounded-2xl bg-white/[0.03] border border-white/5 group">
+                     <item.icon className="size-4 text-[#FFFF99]" />
+                     <div>
+                       <p className="text-[7px] font-black text-white/30 uppercase tracking-widest mb-0.5">{item.label}</p>
+                       <p className="text-[9px] md:text-[10px] font-bold text-white/90 leading-tight">{item.value}</p>
+                     </div>
                    </div>
-                 </div>
+                 )
                ))}
              </div>
           </div>

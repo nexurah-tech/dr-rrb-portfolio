@@ -17,8 +17,8 @@ const NOISE_BG =
 
 const social = [
   { Icon: Linkedin, href: 'https://www.linkedin.com/in/dr-rajarajan-balasubramanian-md-fnb-pain-medicine-fipp-usa-a6784a381/', label: 'LinkedIn' },
-  { Icon: Facebook, href: '#', label: 'Facebook' },
-  { Icon: Instagram, href: '#', label: 'Instagram' },
+  // { Icon: Facebook, href: '#', label: 'Facebook' },
+  { Icon: Instagram, href: 'https://www.instagram.com/dr.rajarajan.b?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==', label: 'Instagram' },
   { Icon: Mail, href: 'mailto:rajarajan.b1994@gmail.com', label: 'Email' },
 ] as const;
 

@@ -28,8 +28,8 @@ const Footer = () => {
             <div className="flex items-center gap-4">
               {[
                 { href: 'https://www.linkedin.com/in/dr-rajarajan-balasubramanian-md-fnb-pain-medicine-fipp-usa-a6784a381/', Icon: Linkedin, label: 'LinkedIn' },
-                { href: '#', Icon: Facebook, label: 'Facebook' },
-                { href: '#', Icon: Instagram, label: 'Instagram' },
+                // { href: '#', Icon: Facebook, label: 'Facebook' },
+                { href: 'https://www.instagram.com/dr.rajarajan.b?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==', Icon: Instagram, label: 'Instagram' },
               ].map(({ href, Icon, label }) => (
                 <a
                   key={label}
