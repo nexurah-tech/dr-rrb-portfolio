@@ -2,6 +2,8 @@
 
 import React from 'react';
 import { Linkedin, Facebook, Instagram, Mail, Phone, MapPin } from 'lucide-react';
+import Image from 'next/image';
+
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -26,8 +28,8 @@ const Footer = () => {
             <div className="flex items-center gap-4">
               {[
                 { href: 'https://www.linkedin.com/in/dr-rajarajan-balasubramanian-md-fnb-pain-medicine-fipp-usa-a6784a381/', Icon: Linkedin, label: 'LinkedIn' },
-                { href: '#', Icon: Facebook, label: 'Facebook' },
-                { href: '#', Icon: Instagram, label: 'Instagram' },
+                // { href: '#', Icon: Facebook, label: 'Facebook' },
+                { href: 'https://www.instagram.com/dr.rajarajan.b?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==', Icon: Instagram, label: 'Instagram' },
               ].map(({ href, Icon, label }) => (
                 <a
                   key={label}
@@ -105,9 +107,21 @@ const Footer = () => {
               © {currentYear} Dr. RajaRajan Balasubramanian. All rights reserved.
             </p>
             <div className="hidden md:block w-px h-3 bg-white/10" />
-            <p className="text-[10px] text-white/30 font-bold uppercase tracking-widest">
-              Designed & Developed by <a href="https://nexurah.in" target="_blank" rel="noopener noreferrer" className="text-[#FFFF99]/60 hover:text-[#FFFF99] transition-colors">Nexurah</a>
-            </p>
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] text-white/40 font-bold uppercase tracking-widest">Build by</span>
+              <a href="https://www.cr8ive.in" target="_blank" rel="noopener noreferrer" className="group flex items-center font-black tracking-tighter text-sm sm:text-base transition-all duration-300">
+
+                <span className="text-white group-hover:text-[#FFFF99] transition-colors">CR</span>
+                <span className="text-white/40">8</span>
+                <span className="text-white group-hover:text-[#FFFF99] transition-colors">IVE</span>
+                <span className="text-[#FFFF99]">.</span>
+                <span className="text-white group-hover:text-[#FFFF99] transition-colors">IN</span>
+              </a>
+            </div>
+
+
+
+
           </div>
           <div className="flex items-center gap-6">
             <span className="text-[10px] text-white/10 uppercase tracking-widest font-bold font-ibm">Precision · Care · Recovery</span>

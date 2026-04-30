@@ -248,8 +248,8 @@ export default function Home() {
                 <div className="absolute bottom-0 -right-12 z-20 flex flex-col gap-3 sm:hidden">
                   {[
                     { href: 'https://www.linkedin.com/in/dr-rajarajan-balasubramanian-md-fnb-pain-medicine-fipp-usa-a6784a381/', Icon: Linkedin, label: 'LinkedIn' },
-                    { href: '#', Icon: Facebook, label: 'Facebook' },
-                    { href: '#', Icon: Instagram, label: 'Instagram' },
+                    // { href: '#', Icon: Facebook, label: 'Facebook' },
+                    { href: 'https://www.instagram.com/dr.rajarajan.b?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==', Icon: Instagram, label: 'Instagram' },
                   ].map(({ href, Icon, label }) => (
                     <a
                       key={label}
@@ -280,8 +280,8 @@ export default function Home() {
           <div className="hidden h-[2px] w-12 bg-gradient-to-l from-[#FFFF99]/50 to-transparent sm:block sm:w-20 md:w-32 lg:w-48 xl:w-64" />
           {[
             { href: 'https://www.linkedin.com/in/dr-rajarajan-balasubramanian-md-fnb-pain-medicine-fipp-usa-a6784a381/', Icon: Linkedin, label: 'LinkedIn' },
-            { href: '#', Icon: Facebook, label: 'Facebook' },
-            { href: '#', Icon: Instagram, label: 'Instagram' },
+            // { href: '#', Icon: Facebook, label: 'Facebook' },
+            { href: 'https://www.instagram.com/dr.rajarajan.b?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==', Icon: Instagram, label: 'Instagram' },
           ].map(({ href, Icon, label }) => (
             <a
               key={label}
