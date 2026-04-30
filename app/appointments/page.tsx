@@ -142,7 +142,8 @@ export default function AppointmentPage() {
                             <FormLabel>Full Name</FormLabel>
                             <FormControl>
                               <div className="relative">
-                                <User className="absolute left-3 top-3 size-4 text-slate-400" />
+                                <User className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+
                                 <Input placeholder="Varun" className="pl-10 rounded-xl" {...field} />
                               </div>
                             </FormControl>
@@ -158,7 +159,8 @@ export default function AppointmentPage() {
                             <FormLabel>Phone Number</FormLabel>
                             <FormControl>
                               <div className="relative">
-                                <Phone className="absolute left-3 top-3 size-4 text-slate-400" />
+                                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+
                                 <Input placeholder="+91 98765 43210" className="pl-10 rounded-xl" {...field} />
                               </div>
                             </FormControl>
@@ -176,7 +178,7 @@ export default function AppointmentPage() {
                           <FormLabel>Email Address</FormLabel>
                           <FormControl>
                             <div className="relative">
-                              <Mail className="absolute left-3 top-3 size-4 text-slate-400" />
+                              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
                               <Input placeholder="varun@example.com" className="pl-10 rounded-xl" {...field} />
                             </div>
                           </FormControl>
@@ -194,7 +196,8 @@ export default function AppointmentPage() {
                             <FormLabel>Date</FormLabel>
                             <FormControl>
                               <div className="relative">
-                                <Calendar className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400 pointer-events-none" />
+
                                 <Input 
                                   type="date" 
                                   className="pl-10 rounded-xl" 
@@ -215,7 +218,8 @@ export default function AppointmentPage() {
                             <FormLabel>Time</FormLabel>
                             <FormControl>
                               <div className="relative">
-                                <Clock className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                                <Clock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400 pointer-events-none" />
+
                                 <Input type="time" className="pl-10 rounded-xl" {...field} />
                               </div>
                             </FormControl>
@@ -233,7 +237,8 @@ export default function AppointmentPage() {
                           <FormLabel>Message (Optional)</FormLabel>
                           <FormControl>
                             <div className="relative">
-                              <MessageSquare className="absolute left-3 top-3 size-4 text-slate-400" />
+                              <MessageSquare className="absolute left-3 top-4 size-4 text-slate-400" />
+
                               <Textarea 
                                 placeholder="Describe your condition briefly..." 
                                 className="min-h-[100px] pl-10 rounded-xl pt-2.5" 
@@ -275,7 +280,7 @@ export default function AppointmentPage() {
               <p className="text-sm text-slate-500">Visit us at our hospital center in Chennai</p>
             </div>
             <a 
-              href="https://maps.app.goo.gl/PzS5Wq6S3Kz9W9N96" 
+              href="https://www.google.com/maps/search/?api=1&query=Deepam+Medlife+Hospital+Singaperumal+Koil+Chennai" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-[#0F52BA] text-sm font-bold hover:underline"
