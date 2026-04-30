@@ -36,7 +36,10 @@ export default function AdminDashboard() {
   const [isLoading, setIsLoading] = useState(true);
   const [isActionLoading, setIsActionLoading] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [launchTime, setLaunchTime] = useState('');
+  const [isUpdatingLaunch, setIsUpdatingLaunch] = useState(false);
   const router = useRouter();
+
 
   const fetchAppointments = useCallback(async () => {
     setIsLoading(true);
@@ -57,11 +60,57 @@ export default function AdminDashboard() {
     }
   }, [router]);
 
+  const fetchLaunchTime = useCallback(async () => {
+    try {
+      const response = await fetch('/api/admin/settings');
+      if (response.ok) {
+        const data = await response.json();
+        // Convert ISO to datetime-local format
+        if (data.launch_time) {
+          const date = new Date(data.launch_time);
+          const formatted = date.toISOString().slice(0, 16);
+          setLaunchTime(formatted);
+        }
+      }
+    } catch (error) {
+      console.error('Failed to fetch launch time');
+    }
+  }, []);
+
   useEffect(() => {
     fetchAppointments();
-  }, [fetchAppointments]);
+    fetchLaunchTime();
+  }, [fetchAppointments, fetchLaunchTime]);
+
+
+  const handleUpdateLaunchTime = async () => {
+    if (!launchTime) {
+      toast.error('Please select a launch date and time');
+      return;
+    }
+
+    setIsUpdatingLaunch(true);
+    try {
+      const response = await fetch('/api/admin/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ launch_time: new Date(launchTime).toISOString() }),
+      });
+
+      if (response.ok) {
+        toast.success('Launch configuration updated successfully');
+      } else {
+        toast.error('Failed to update launch configuration');
+      }
+    } catch (error) {
+      toast.error('An error occurred while updating launch time');
+    } finally {
+      setIsUpdatingLaunch(false);
+    }
+  };
 
   const handleStatusUpdate = async (id: string, status: 'accepted' | 'rejected') => {
+
     setIsActionLoading(id);
     try {
       const response = await fetch(`/api/admin/appointments/${id}`, {
@@ -135,6 +184,50 @@ export default function AdminDashboard() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        {/* Launch Configuration */}
+        <div className="mb-8 rounded-3xl border border-[#FFFF99]/30 bg-[#0a2850] p-6 shadow-lg text-white relative overflow-hidden">
+          {/* Accent Glow */}
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#FFFF99]/5 rounded-full blur-3xl -mr-16 -mt-16" />
+          
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+            <div className="flex items-center gap-4">
+              <div className="rounded-2xl bg-[#FFFF99]/10 p-3 text-[#FFFF99] border border-[#FFFF99]/20">
+                <Clock className="size-6" />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold tracking-tight">Launch Configuration</h2>
+                <p className="text-xs text-[#FFFF99]/60 font-medium">Set the live production launch date and time</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-end sm:items-center gap-3">
+              <div className="flex flex-col gap-1.5 w-full sm:w-auto">
+                <label className="text-[10px] font-black uppercase tracking-widest text-[#FFFF99]/40 ml-1">Launch Date & Time</label>
+                <Input 
+                  type="datetime-local" 
+                  value={launchTime}
+                  onChange={(e) => setLaunchTime(e.target.value)}
+                  className="bg-white/5 border-white/10 text-white rounded-xl h-11 w-full sm:w-64 focus:ring-[#FFFF99]/50 focus:border-[#FFFF99]/50 transition-all"
+                />
+              </div>
+              <Button 
+                onClick={handleUpdateLaunchTime}
+                disabled={isUpdatingLaunch}
+                className="bg-[#FFFF99] text-[#0a2850] hover:bg-white font-bold rounded-xl h-11 px-6 shadow-[0_8px_20px_rgba(255,255,153,0.15)] transition-all"
+              >
+                {isUpdatingLaunch ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <>
+                    <CheckCircle className="mr-2 size-4" />
+                    Update Launch
+                  </>
+                )}
+              </Button>
+            </div>
+          </div>
+        </div>
+
         {/* Stats */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 mb-8">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -163,6 +256,7 @@ export default function AdminDashboard() {
             </div>
           </div>
         </div>
+
 
         {/* Content */}
         <div className="rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden text-black">
