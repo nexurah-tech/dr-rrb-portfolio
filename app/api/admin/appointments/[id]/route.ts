@@ -57,25 +57,55 @@ export async function PATCH(
 
     // Send email to patient
     const mailOptions = {
-      from: process.env.MAIL_USER,
+      from: `"Dr. RRB Pain Care" <${process.env.MAIL_USER}>`,
       to: appointment.email,
-      subject: `Appointment ${status.charAt(0).toUpperCase() + status.slice(1)} - Dr. RRB Portfolio`,
+      subject: `Appointment ${status.charAt(0).toUpperCase() + status.slice(1)} - Dr. RRB Pain Care`,
       text: `Dear ${appointment.name}, your appointment on ${appointment.date} at ${appointment.time} has been ${status}. ${status === "accepted" ? "Please arrive 10 minutes before your scheduled time." : "If you have any questions, please contact us."}`,
       html: `
-        <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
-          <h2 style="color: ${status === "accepted" ? "#2e7d32" : "#c62828"};">
-            Appointment ${status.charAt(0).toUpperCase() + status.slice(1)}
-          </h2>
-          <p>Dear <strong>${appointment.name}</strong>,</p>
-          <p>Your appointment request for <strong>${appointment.date}</strong> at <strong>${appointment.time}</strong> has been <strong>${status}</strong>.</p>
-          ${
-            status === "accepted"
-              ? "<p style='color: #2e7d32;'>We look forward to seeing you. Please arrive 10 minutes before your scheduled time.</p>"
-              : "<p style='color: #c62828;'>We regret that we cannot accommodate your request at this time. Please contact us if you would like to reschedule.</p>"
-          }
-          <br/>
-          <p>Best regards,</p>
-          <p><strong>Dr. RRB Clinic Team</strong></p>
+        <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; color: #1e293b; background-color: #f8fafc; line-height: 1.6;">
+          <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+            <div style="background-color: ${status === "accepted" ? "#0F52BA" : "#e11d48"}; padding: 30px; text-align: center;">
+              <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.025em;">
+                Appointment ${status.charAt(0).toUpperCase() + status.slice(1)}
+              </h1>
+            </div>
+            
+            <div style="padding: 40px; background-color: #ffffff;">
+              <p style="font-size: 16px; margin-top: 0;">Dear <strong>${appointment.name}</strong>,</p>
+              
+              <p style="font-size: 15px; color: #475569;">
+                This is to inform you that your appointment request for <strong>${appointment.date}</strong> at <strong>${appointment.time}</strong> has been <strong>${status}</strong> by our clinical team.
+              </p>
+              
+              <div style="margin: 30px 0; padding: 20px; border-radius: 8px; background-color: #f1f5f9; border-left: 4px solid ${status === "accepted" ? "#0F52BA" : "#e11d48"};">
+                <p style="margin: 0; font-size: 14px; font-weight: 600;">Details:</p>
+                <p style="margin: 5px 0 0; font-size: 14px; color: #64748b;">
+                  Date: ${appointment.date}<br/>
+                  Time: ${appointment.time}
+                </p>
+              </div>
+              
+              ${
+                status === "accepted"
+                  ? `<div style="color: #0F52BA; font-weight: 500; font-size: 15px; margin-bottom: 20px;">
+                       We look forward to your visit. Please arrive 10 minutes prior to your scheduled time.
+                     </div>`
+                  : `<div style="color: #e11d48; font-weight: 500; font-size: 15px; margin-bottom: 20px;">
+                       We apologize that we cannot accommodate this specific request. Feel free to book another slot.
+                     </div>`
+              }
+              
+              <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-size: 13px; color: #94a3b8;">
+                <p style="margin: 0;">Warm regards,</p>
+                <p style="margin: 5px 0 0; font-weight: 700; color: #0F52BA;">Dr. RajaRajan Balasubramanian</p>
+                <p style="margin: 2px 0 0;">Interventional Pain Specialist</p>
+              </div>
+            </div>
+            
+            <div style="padding: 20px; text-align: center; background-color: #f8fafc; font-size: 11px; color: #94a3b8;">
+              This is an automated message. Please do not reply directly to this email.
+            </div>
+          </div>
         </div>
       `,
     };
