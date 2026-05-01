@@ -212,7 +212,7 @@ const physicianJsonLd = {
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
 import { Toaster } from 'sonner';
-import LaunchGuard from '@/components/LaunchGuard';
+
 
 
 export default function RootLayout({
@@ -233,12 +233,10 @@ export default function RootLayout({
         />
       </head>
       <body className="font-ibm font-sans antialiased">
-        <LaunchGuard>
-          {children}
-          <Toaster position="top-center" richColors />
-          <FloatingActions />
-          <Footer />
-        </LaunchGuard>
+        {children}
+        <Toaster position="top-center" richColors />
+        <FloatingActions />
+        <Footer />
       </body>
 
     </html>

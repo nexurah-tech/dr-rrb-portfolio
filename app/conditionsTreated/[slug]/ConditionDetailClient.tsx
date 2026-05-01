@@ -332,7 +332,7 @@ export default function ConditionDetailClient({ condition }: { condition: RawCon
                  alt="Dr. RRB Logo" 
                  width={100}
                  height={40}
-                 className="h-10 w-auto object-contain brightness-0 [filter:brightness(0)_invert(22%)_sepia(98%)_saturate(2421%)_hue-rotate(206deg)_brightness(91%)_contrast(95%)]" 
+                 className="h-10 w-auto object-contain brightness-0 will-change-[filter] [filter:brightness(0)_invert(22%)_sepia(98%)_saturate(2421%)_hue-rotate(206deg)_brightness(91%)_contrast(95%)] [-webkit-filter:brightness(0)_invert(22%)_sepia(98%)_saturate(2421%)_hue-rotate(206deg)_brightness(91%)_contrast(95%)]" 
                />
             </div>
 
