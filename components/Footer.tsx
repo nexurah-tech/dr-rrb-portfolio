@@ -93,7 +93,7 @@ const Footer = () => {
                 </div>
                 <div className="space-y-0.5">
                   <p className="text-[10px] uppercase tracking-tighter text-white/30 font-bold">Location</p>
-                  <p className="text-white/60 text-sm">Chennai, Tamil Nadu, India</p>
+                  <p className="text-white/60 text-sm">Singaperumal Koil, Chennai, Tamil Nadu</p>
                 </div>
               </div>
             </div>
