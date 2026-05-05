@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     'Back pain treatment Chennai',
     'Sciatica treatment Chennai',
     'Knee pain treatment Chennai',
-    'Pain doctor Tambaram',
+    'Pain doctor Singaperumal Koil',
     'Pain specialist Maraimalai Nagar',
     'India\'s first dual board certified pain specialist',
     'FIPP certified pain doctor Chennai',
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     'Regenerative medicine specialist India',
     'Epidural steroid injection Chennai',
     'Radiofrequency ablation for back pain',
-    'Best spine doctor Tambaram',
+    'Best spine doctor Singaperumal Koil',
     'Pain management specialist Chengalpattu',
     'Guduvanchery pain clinic',
     'Chronic pain doctor Chennai',
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     siteName: 'Dr. RRB Pain Care',
     images: [
       {
-        url: '/assets/favicon.png',
+        url: '/assets/favicon.jpeg',
         width: 512,
         height: 512,
         alt: 'Dr. RRB Pain Care',
@@ -112,7 +112,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Dr. RajaRajan Balasubramanian | Pain Specialist Chennai',
     description: 'Interventional Pain and Spine Specialist - Non-surgical treatments for chronic pain.',
-    images: ['/assets/favicon.png', '/images/doctor.png', '/assets/Dr.RRB Logo.png'],
+    images: ['/assets/favicon.jpeg', '/images/doctor.png', '/assets/Dr.RRB Logo.png'],
     creator: '@drrrbpaincare',
   },
   robots: {
@@ -140,9 +140,9 @@ export const metadata: Metadata = {
   category: 'Medical',
   classification: 'Medical Specialist',
   icons: {
-    icon: '/assets/favicon.png',
-    shortcut: '/assets/favicon.png',
-    apple: '/assets/favicon.png',
+    icon: '/assets/favicon.jpeg',
+    shortcut: '/assets/favicon.jpeg',
+    apple: '/assets/favicon.jpeg',
   },
 };
 
@@ -163,10 +163,10 @@ const jsonLd = {
   "telephone": "+919677375851",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "No. 1, GST Road, Tambaram",
+    "streetAddress": "1/164, GST Rd, Singaperumal Koil",
     "addressLocality": "Chennai",
     "addressRegion": "Tamil Nadu",
-    "postalCode": "600045",
+    "postalCode": "603204",
     "addressCountry": "IN"
   },
   "geo": {
@@ -174,19 +174,34 @@ const jsonLd = {
     "latitude": "12.9229",
     "longitude": "80.1275"
   },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday"
-    ],
-    "opens": "09:00",
-    "closes": "20:00"
-  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "10:00",
+      "closes": "13:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "16:00",
+      "closes": "20:00"
+    }
+  ],
   "sameAs": [
     "https://www.linkedin.com/in/dr-rajarajan-balasubramanian-md-fnb-pain-medicine-fipp-usa-a6784a381/",
     "https://www.drrrbpaincare.com"
