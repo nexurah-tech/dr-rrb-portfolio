@@ -62,7 +62,7 @@ export default function Navbar({ variant = 'transparent' }: NavbarProps) {
             className={cn(
               'w-auto object-contain transition-all duration-500 will-change-[filter]',
               scrolled 
-                ? 'h-12 md:h-14 [filter:brightness(0)_invert(17%)_sepia(86%)_saturate(3033%)_hue-rotate(216deg)_brightness(96%)_contrast(101%)] [-webkit-filter:brightness(0)_invert(17%)_sepia(86%)_saturate(3033%)_hue-rotate(216deg)_brightness(96%)_contrast(101%)]' 
+                ? 'h-12 md:h-14 [filter:brightness(0)_invert(20%)_sepia(90%)_saturate(3147%)_hue-rotate(209deg)_brightness(91%)_contrast(106%)] [-webkit-filter:brightness(0)_invert(20%)_sepia(90%)_saturate(3147%)_hue-rotate(209deg)_brightness(91%)_contrast(106%)]' 
                 : 'h-12 md:h-20 brightness-100',
             )}
           />
@@ -205,7 +205,7 @@ export default function Navbar({ variant = 'transparent' }: NavbarProps) {
                   alt="Dr. RRB Logo"
                   width={140}
                   height={56}
-                  className="h-16 w-auto object-contain will-change-[filter] [filter:brightness(0)_invert(17%)_sepia(86%)_saturate(3033%)_hue-rotate(216deg)_brightness(96%)_contrast(101%)] [-webkit-filter:brightness(0)_invert(17%)_sepia(86%)_saturate(3033%)_hue-rotate(216deg)_brightness(96%)_contrast(101%)]"
+                  className="h-16 w-auto object-contain will-change-[filter] [filter:brightness(0)_invert(20%)_sepia(90%)_saturate(3147%)_hue-rotate(209deg)_brightness(91%)_contrast(106%)] [-webkit-filter:brightness(0)_invert(20%)_sepia(90%)_saturate(3147%)_hue-rotate(209deg)_brightness(91%)_contrast(106%)]"
                 />
               </SheetHeader>
               <div className="flex flex-col gap-1 p-6">

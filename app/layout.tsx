@@ -40,7 +40,7 @@ const ibmPlexSans = IBM_Plex_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.drrrbpaincare.com/'),
   title: {
-    default: 'Dr. RajaRajan Balasubramanian - Best Interventional Pain Specialist in Chennai',
+    default: 'Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM - Best Interventional Pain Specialist in Chennai',
     template: '%s | Dr. RRB Pain Care'
   },
   description: 'India\'s First National Board and American Board Certified Interventional Pain and Spine Specialist in Chennai. Non-surgical solutions for back pain, sciatica, knee pain & more.',
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
   creator: 'Dr. RajaRajan Balasubramanian',
   publisher: 'Dr. RRB Pain Care',
   openGraph: {
-    title: 'Dr. RajaRajan Balasubramanian - Interventional Pain Specialist in Chennai',
+    title: 'Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM - Interventional Pain Specialist in Chennai',
     description: 'India\'s First National Board and American Board Certified Interventional Pain and Spine Specialist. Trusted by 4,000+ patients.',
     url: 'https://www.drrrbpaincare.com',
     siteName: 'Dr. RRB Pain Care',
@@ -104,7 +104,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dr. RajaRajan Balasubramanian | Pain Specialist Chennai',
+    title: 'Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM | Pain Specialist Chennai',
     description: 'Interventional Pain and Spine Specialist - Non-surgical treatments for chronic pain.',
     images: ['https://www.drrrbpaincare.com/assets/logo-3.jpeg?update=20260505'],
     creator: '@drrrbpaincare',
@@ -150,7 +150,7 @@ export const viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalBusiness",
-  "name": "Dr. RajaRajan Balasubramanian - Interventional Pain Specialist",
+  "name": "Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM - Interventional Pain Specialist",
   "alternateName": "Raj Pain Care",
   "description": "India's First National Board and American Board Certified Interventional Pain and Spine Specialist in Chennai. Specializing in non-surgical treatments for back pain, sciatica, and joint conditions.",
   "url": "https://www.drrrbpaincare.com",
@@ -205,7 +205,7 @@ const jsonLd = {
 const physicianJsonLd = {
   "@context": "https://schema.org",
   "@type": "Physician",
-  "name": "Dr. RajaRajan Balasubramanian",
+  "name": "Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM",
   "medicalSpecialty": "Interventional Pain Management",
   "description": "India's First dual board-certified interventional pain specialist. Expert in minimally invasive spine procedures and regenerative medicine.",
   "url": "https://www.drrrbpaincare.com",

@@ -78,7 +78,7 @@ export default function AppointmentPage() {
             <div className="bg-[#0F52BA] p-6 text-white md:col-span-2">
               <h1 className="text-3xl font-bold tracking-tight">Book Your Appointment</h1>
               <p className="mt-4 text-blue-100/80">
-                Experience precision care and specialized treatment. Schedule your visit with Dr. RRB today.
+                Experience precision care and specialized treatment. Schedule your visit with Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM today.
               </p>
               
               <div className="mt-8 space-y-4">
@@ -277,7 +277,7 @@ export default function AppointmentPage() {
           <div className="p-6 border-b border-slate-100 flex items-center justify-between">
             <div>
               <h2 className="text-xl font-bold text-slate-900">Reach Our Location</h2>
-              <p className="text-sm text-slate-500">Visit us at our hospital center in Singaperumal Koil, Chennai</p>
+              <p className="text-sm text-slate-500">1/164, GST Rd, Singaperumal Koil, Tamil Nadu 603204</p>
             </div>
             <a 
               href="https://www.google.com/maps/search/?api=1&query=Deepam+Medlife+Hospital+Singaperumal+Koil+Chennai" 

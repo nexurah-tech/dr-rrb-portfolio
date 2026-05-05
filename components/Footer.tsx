@@ -17,6 +17,7 @@ const Footer = () => {
             <div className="space-y-2">
               <h2 className="text-2xl font-poppins font-bold tracking-tight text-white">
                 Dr. RajaRajan <span className="text-[#FFFF99]">Balasubramanian</span>
+                <span className="block text-[10px] text-white/50 mt-1 tracking-widest font-bold">MD, FNB, FIPP, DABRM</span>
               </h2>
               <p className="text-white/60 text-sm font-medium tracking-wide uppercase">
                 Interventional Pain & Spine Specialist
@@ -93,7 +94,7 @@ const Footer = () => {
                 </div>
                 <div className="space-y-0.5">
                   <p className="text-[10px] uppercase tracking-tighter text-white/30 font-bold">Location</p>
-                  <p className="text-white/60 text-sm">Singaperumal Koil, Chennai, Tamil Nadu</p>
+                  <p className="text-white/60 text-sm">1/164, GST Rd, Singaperumal Koil, Tamil Nadu 603204</p>
                 </div>
               </div>
             </div>
@@ -104,7 +105,7 @@ const Footer = () => {
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6">
             <p className="text-[11px] text-white/30 font-medium">
-              © {currentYear} Dr. RajaRajan Balasubramanian. All rights reserved.
+              © {currentYear} Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM. All rights reserved.
             </p>
             <div className="hidden md:block w-px h-3 bg-white/10" />
             <div className="flex items-center gap-2">
