@@ -38,7 +38,7 @@ const ibmPlexSans = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.drrrbpaincare.com'),
+  metadataBase: new URL('https://www.drrrbpaincare.com/'),
   title: {
     default: 'Dr. RajaRajan Balasubramanian - Best Interventional Pain Specialist in Chennai',
     template: '%s | Dr. RRB Pain Care'
@@ -87,22 +87,16 @@ export const metadata: Metadata = {
     siteName: 'Dr. RRB Pain Care',
     images: [
       {
-        url: '/assets/logo-3.jpeg?v=1',
+        url: 'https://www.drrrbpaincare.com/assets/logo-3.jpeg?update=20260505',
         width: 1200,
         height: 630,
         alt: 'Dr. RRB Pain Care - Easing Pain, Restoring Life',
       },
       {
-        url: '/assets/favicon.jpeg?v=1',
+        url: 'https://www.drrrbpaincare.com/assets/favicon.jpeg?update=20260505',
         width: 512,
         height: 512,
         alt: 'Dr. RRB Pain Care Symbol',
-      },
-      {
-        url: '/images/doctor.png',
-        width: 1200,
-        height: 630,
-        alt: 'Dr. RajaRajan Balasubramanian - Interventional Pain Specialist',
       },
     ],
     locale: 'en_US',
@@ -112,7 +106,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Dr. RajaRajan Balasubramanian | Pain Specialist Chennai',
     description: 'Interventional Pain and Spine Specialist - Non-surgical treatments for chronic pain.',
-    images: ['/assets/logo-3.jpeg?v=1', '/assets/favicon.jpeg?v=1', '/images/doctor.png'],
+    images: ['https://www.drrrbpaincare.com/assets/logo-3.jpeg?update=20260505'],
     creator: '@drrrbpaincare',
   },
   robots: {
