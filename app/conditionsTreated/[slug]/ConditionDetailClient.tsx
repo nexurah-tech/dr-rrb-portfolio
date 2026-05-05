@@ -337,7 +337,7 @@ export default function ConditionDetailClient({ condition }: { condition: RawCon
             </div>
 
             <div className="text-left border-l border-slate-200 pl-6">
-              <p className="text-sm font-black text-[#0a2850]">Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM</p>
+              <p className="text-sm font-black text-[#0a2850]">Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA)</p>
               <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest leading-relaxed">Pain Management Specialist</p>
             </div>
           </div>

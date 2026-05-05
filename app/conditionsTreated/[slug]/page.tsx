@@ -29,14 +29,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   
   if (!condition) {
     return {
-      title: 'Condition Not Found | Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM',
+      title: 'Condition Not Found | Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA)',
     };
   }
 
   const title = cleanText(condition.title);
   return {
-    title: `${title} Treatment | Pain Specialist Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM Chennai`,
-    description: `Specialized non-surgical treatment for ${title}. Learn about symptoms, causes, and advanced interventional care with Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM.`,
+    title: `${title} Treatment | Pain Specialist Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) Chennai`,
+    description: `Specialized non-surgical treatment for ${title}. Learn about symptoms, causes, and advanced interventional care with Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA).`,
   };
 }
 

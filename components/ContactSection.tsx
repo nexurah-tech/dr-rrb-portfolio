@@ -147,7 +147,7 @@ export default function ContactSection() {
                 </div>
                 <p className="mt-2 font-heading text-2xl font-black tracking-tight text-white sm:text-3xl">
                   RajaRajan <span className="bg-gradient-to-r from-[#FFFF99] to-white bg-clip-text text-transparent">Balasubramanian</span>
-                  <span className="block text-[11px] font-bold text-[#FFFF99]/50 uppercase tracking-[0.4em] mt-1">MD, FNB, FIPP, DABRM</span>
+                  <span className="block text-[8px] font-bold text-[#FFFF99]/50 uppercase tracking-[0.2em] mt-1">MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA)</span>
                 </p>
               </motion.div>
 
@@ -281,7 +281,7 @@ export default function ContactSection() {
           <p className="max-w-md text-[10px] font-bold uppercase tracking-[0.35em] text-white/30">
             Excellence in interventional pain medicine
           </p>
-          <p className="text-xs text-white/35">© 2026 Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM. All rights reserved.</p>
+          <p className="text-xs text-white/35">© 2026 Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA). All rights reserved.</p>
         </motion.footer>
       </div>
     </section>

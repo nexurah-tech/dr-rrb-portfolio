@@ -21,8 +21,8 @@ const HERO_DOCTOR_URL = '/images/doctor-new.png';
 
 const FAQ_DATA = [
   {
-    q: "What conditions does Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM treat?",
-    a: "Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM specializes in treating various chronic pain conditions including low back pain, sciatica, knee arthritis (OA), frozen shoulder, cervical radiculopathy, and cancer-related pain using non-surgical interventional techniques."
+    q: "What conditions does Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) treat?",
+    a: "Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) specializes in treating various chronic pain conditions including low back pain, sciatica, knee arthritis (OA), frozen shoulder, cervical radiculopathy, and cancer-related pain using non-surgical interventional techniques."
   },
   {
     q: "Is interventional pain treatment safe?",
@@ -30,7 +30,7 @@ const FAQ_DATA = [
   },
   {
     q: "Do I need a referral to book an appointment?",
-    a: "No, you can directly book a consultation with Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM for any chronic or acute pain issues you are experiencing."
+    a: "No, you can directly book a consultation with Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) for any chronic or acute pain issues you are experiencing."
   },
   {
     q: "What is the difference between interventional pain treatment and surgery?",
@@ -153,10 +153,9 @@ export default function Home() {
                   <span className="text-white font-bold whitespace-nowrap">Dr. RajaRajan</span>
                   <br />
                   <span className="text-[#FFFF99] font-extrabold">Balasubramanian</span>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    <span className="inline-block px-3 py-1 bg-[#FFFF99]/10 border border-[#FFFF99]/30 rounded-md text-sm md:text-base font-bold text-[#FFFF99] backdrop-blur-sm tracking-widest">MD, FNB</span>
-                    <span className="inline-block px-3 py-1 bg-[#FFFF99]/10 border border-[#FFFF99]/30 rounded-md text-sm md:text-base font-bold text-[#FFFF99] backdrop-blur-sm tracking-widest">FIPP, DABRM</span>
-                  </div>
+                  <p className="mt-3 text-[9px] sm:text-xs md:text-base font-bold text-white/70 tracking-tighter sm:tracking-normal uppercase whitespace-nowrap">
+                    MBBS, MD, DNB, FNB (Pain Medicine), FIPM, FIPP (WIP, USA), DABRM (USA)
+                  </p>
                 </h1>
 
               </div>
@@ -241,7 +240,7 @@ export default function Home() {
 
                 <Image
                   src={HERO_DOCTOR_URL}
-                  alt="Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM"
+                  alt="Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA)"
                   width={500}
                   height={800}
                   priority
