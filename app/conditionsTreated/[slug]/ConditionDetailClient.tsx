@@ -332,12 +332,12 @@ export default function ConditionDetailClient({ condition }: { condition: RawCon
                  alt="Dr. RRB Logo" 
                  width={100}
                  height={40}
-                 className="h-10 w-auto object-contain brightness-0 will-change-[filter] [filter:brightness(0)_invert(22%)_sepia(98%)_saturate(2421%)_hue-rotate(206deg)_brightness(91%)_contrast(95%)] [-webkit-filter:brightness(0)_invert(22%)_sepia(98%)_saturate(2421%)_hue-rotate(206deg)_brightness(91%)_contrast(95%)]" 
+                 className="h-10 w-auto object-contain brightness-0 will-change-[filter] [filter:brightness(0)_invert(20%)_sepia(90%)_saturate(3147%)_hue-rotate(209deg)_brightness(91%)_contrast(106%)] [-webkit-filter:brightness(0)_invert(20%)_sepia(90%)_saturate(3147%)_hue-rotate(209deg)_brightness(91%)_contrast(106%)]" 
                />
             </div>
 
             <div className="text-left border-l border-slate-200 pl-6">
-              <p className="text-sm font-black text-[#0a2850]">Dr. RRB</p>
+              <p className="text-sm font-black text-[#0a2850]">Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM</p>
               <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest leading-relaxed">Pain Management Specialist</p>
             </div>
           </div>

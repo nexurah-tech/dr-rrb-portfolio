@@ -78,7 +78,7 @@ export default function AppointmentPage() {
             <div className="bg-[#0F52BA] p-6 text-white md:col-span-2">
               <h1 className="text-3xl font-bold tracking-tight">Book Your Appointment</h1>
               <p className="mt-4 text-blue-100/80">
-                Experience precision care and specialized treatment. Schedule your visit with Dr. RRB today.
+                Experience precision care and specialized treatment. Schedule your visit with Dr. RajaRajan Balasubramanian, MD, FNB, FIPP, DABRM today.
               </p>
               
               <div className="mt-8 space-y-4">
