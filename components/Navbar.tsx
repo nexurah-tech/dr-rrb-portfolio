@@ -30,14 +30,6 @@ export default function Navbar({ variant = 'transparent' }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [variant]);
 
-  /** Smoothly scrolls to a section if on home page, otherwise navigates to /#id */
-  const handleSectionClick = (id: string) => {
-    setIsMenuOpen(false);
-    if (isHome) {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <nav
       className={cn(
@@ -54,16 +46,14 @@ export default function Navbar({ variant = 'transparent' }: NavbarProps) {
         {/* Logo */}
         <Link href="/" className="flex items-center">
           <Image
-            src="/assets/Dr.RRB Logo.png"
+            src={scrolled ? '/assets/dr_logo_scroll-removebg.png' : '/assets/Dr.RRB Logo.png'}
             alt="Dr. RRB Logo"
             width={200}
             height={80}
             priority
             className={cn(
-              'w-auto object-contain transition-all duration-500 will-change-[filter]',
-              scrolled 
-                ? 'h-12 md:h-14 [filter:brightness(0)_invert(20%)_sepia(90%)_saturate(3147%)_hue-rotate(209deg)_brightness(91%)_contrast(106%)] [-webkit-filter:brightness(0)_invert(20%)_sepia(90%)_saturate(3147%)_hue-rotate(209deg)_brightness(91%)_contrast(106%)]' 
-                : 'h-12 md:h-20 brightness-100',
+              'w-auto object-contain transition-all duration-500',
+              scrolled ? 'h-12 md:h-14' : 'h-12 md:h-20',
             )}
           />
         </Link>
