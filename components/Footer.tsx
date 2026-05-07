@@ -162,22 +162,29 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Line 2: Mantra & Builder Credit */}
+          {/* Line 2: Builder Credit & Mantra */}
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-4 border-t border-white/[0.02]">
-            <div className="hidden sm:flex items-center gap-4">
+            <div className="flex items-center justify-center md:justify-end order-2">
               <span className="text-[10px] text-[#FFFF99]/20 uppercase tracking-[0.4em] font-black whitespace-nowrap">
                 Precision <span className="text-white/5 mx-1">·</span> Care <span className="text-white/5 mx-1">·</span> Recovery
               </span>
             </div>
 
-            <div className="flex items-center gap-3 opacity-30 hover:opacity-100 transition-opacity duration-500">
-              <span className="text-[9px] text-white font-bold uppercase tracking-[0.3em]">Built by</span>
-              <a href="https://www.cr8ive.in" target="_blank" rel="noopener noreferrer" className="flex items-center font-black tracking-tighter text-[11px]">
-                <span className="text-white">CR</span>
-                <span className="text-white/40">8</span>
-                <span className="text-white">IVE</span>
-                <span className="text-[#FFFF99]">.</span>
-                <span className="text-white">IN</span>
+            <div className="flex items-center justify-center md:justify-start gap-1.5 opacity-40 hover:opacity-100 transition-opacity duration-500 order-1">
+              <span className="text-[9px] text-white font-bold uppercase tracking-[0.2em]">Built by</span>
+              <a 
+                href="https://www.cr8ive.in" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="relative h-5 w-24 -ml-1 transition-transform hover:scale-105"
+              >
+                <Image 
+                  src="/images/cr8ive-logo.png" 
+                  alt="CR8IVE.IN" 
+                  fill 
+                  className="object-contain object-left" 
+                  style={{ filter: 'invert(99%) sepia(35%) saturate(771%) hue-rotate(324deg) brightness(108%) contrast(101%)' }}
+                />
               </a>
             </div>
           </div>
