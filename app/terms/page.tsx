@@ -51,8 +51,6 @@ export default function TermsAndConditions() {
             className="text-center mb-16"
           >
             <h1 className="text-4xl font-black text-slate-900 mb-4 tracking-tight">Terms & Conditions</h1>
-            <p className="text-slate-500 font-medium">Last updated: May 2026</p>
-            <div className="w-20 h-1 bg-brand-600 mx-auto mt-6 rounded-full" />
           </motion.div>
 
           <div className="bg-white p-6 md:p-16 rounded-xl border border-slate-200 shadow-sm overflow-hidden">
