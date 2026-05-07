@@ -133,10 +133,13 @@ export const metadata: Metadata = {
   },
   category: 'Medical',
   classification: 'Medical Specialist',
+  verification: {
+    google: 'lNmGKL-A9bYLwDyDNPK-6MRY5vxAsPY8X4YOlT_ml-E',
+  },
   icons: {
-    icon: '/assets/favicon.jpeg',
-    shortcut: '/assets/favicon.jpeg',
-    apple: '/assets/favicon.jpeg',
+    icon: '/assets/favicon1.png',
+    shortcut: '/assets/favicon1.png',
+    apple: '/assets/favicon1.png',
   },
 };
 
@@ -232,6 +235,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${oswald.variable} ${openSans.variable} ${poppins.variable} ${roboto.variable} ${cormorant.variable} ${ibmPlexSans.variable}`}>
       <head>
+        <meta name="google-site-verification" content="lNmGKL-A9bYLwDyDNPK-6MRY5vxAsPY8X4YOlT_ml-E" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
