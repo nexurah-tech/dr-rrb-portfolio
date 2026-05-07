@@ -236,6 +236,18 @@ export default function RootLayout({
     <html lang="en" className={`${oswald.variable} ${openSans.variable} ${poppins.variable} ${roboto.variable} ${cormorant.variable} ${ibmPlexSans.variable}`}>
       <head>
         <meta name="google-site-verification" content="lNmGKL-A9bYLwDyDNPK-6MRY5vxAsPY8X4YOlT_ml-E" />
+        {/* Google Analytics */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-3EQYNV4216" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-3EQYNV4216');
+            `,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
