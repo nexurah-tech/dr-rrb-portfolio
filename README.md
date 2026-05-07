@@ -77,7 +77,7 @@ A premium, modern medical portfolio website built for Dr.RRB, featuring an appoi
 
 ## 📝 License
 
-Distributed under the MIT License. See `LICENSE` for more information..
+Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
