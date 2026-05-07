@@ -120,7 +120,7 @@ export default function Home() {
       />
       <Navbar variant="transparent" />
 
-      <section id="hero" className="hero-section relative flex min-h-[45vh] sm:min-h-[35vh] lg:min-h-[40vh] items-end justify-center overflow-hidden bg-[#0a2850] pt-12 sm:pt-14 lg:pt-14">
+      <section id="hero" className="hero-section relative flex min-h-screen items-end justify-center overflow-hidden bg-[#0a2850] pt-12 sm:pt-14 lg:pt-14">
         <div
           className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url("${HERO_BG_URL}")` }}
