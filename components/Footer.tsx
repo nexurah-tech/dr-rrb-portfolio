@@ -176,7 +176,7 @@ const Footer = () => {
                 href="https://www.cr8ive.in" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="relative h-5 w-24 -ml-0.5 transition-transform hover:scale-105"
+                className="relative h-5 w-24 -ml-1.5 transition-transform hover:scale-105"
               >
                 <Image 
                   src="/images/cr8ive-logo.png" 
