@@ -170,13 +170,13 @@ const Footer = () => {
               </span>
             </div>
 
-            <div className="flex items-center justify-center md:justify-start gap-1.5 opacity-40 hover:opacity-100 transition-opacity duration-500 order-2">
-              <span className="text-[9px] text-white font-bold uppercase tracking-[0.2em]">Built by</span>
+            <div className="flex items-center justify-center md:justify-start gap-1.5 order-2 md:pr-4">
+              <span className="text-[9px] text-white/40 font-bold uppercase tracking-[0.2em]">Built by</span>
               <a 
                 href="https://www.cr8ive.in" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="relative h-5 w-24 -ml-1.5 transition-transform hover:scale-105"
+                className="relative h-[18px] w-20 -ml-0.5 opacity-40 hover:opacity-100 transition-all duration-500 hover:scale-105"
               >
                 <Image 
                   src="/images/cr8ive-logo.png" 
