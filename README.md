@@ -27,7 +27,7 @@ A premium, modern medical portfolio website built for Dr.RRB, featuring an appoi
 - **Emailing**: [Nodemailer](https://nodemailer.com/)
 - **Animations**: [Lottie](https://lottiefiles.com/), [Lenis](https://github.com/darkroomengineering/lenis)
 
-## 📂 Project Structure
+## 📂Project Structure
 
 ```text
 ├── app/                  # Next.js App Router (Pages, API, Layouts)
