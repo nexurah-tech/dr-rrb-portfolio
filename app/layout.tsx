@@ -87,13 +87,13 @@ export const metadata: Metadata = {
     siteName: 'Dr. RRB Pain Care',
     images: [
       {
-        url: 'https://www.drrrbpaincare.com/assets/logo-3.jpeg?update=20260505',
+        url: 'https://www.drrrbpaincare.com/assets/logo-3.jpeg?update=20260512',
         width: 1200,
         height: 630,
         alt: 'Dr. RRB Pain Care - Easing Pain, Restoring Life',
       },
       {
-        url: 'https://www.drrrbpaincare.com/assets/favicon.jpeg?update=20260505',
+        url: 'https://www.drrrbpaincare.com/assets/favicon1.png?update=20260512',
         width: 512,
         height: 512,
         alt: 'Dr. RRB Pain Care Symbol',
@@ -106,7 +106,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) | Pain Specialist Chennai',
     description: 'Interventional Pain and Spine Specialist - Non-surgical treatments for chronic pain.',
-    images: ['https://www.drrrbpaincare.com/assets/logo-3.jpeg?update=20260505'],
+    images: ['https://www.drrrbpaincare.com/assets/logo-3.jpeg?update=20260512'],
     creator: '@drrrbpaincare',
   },
   robots: {
@@ -137,7 +137,10 @@ export const metadata: Metadata = {
     google: 'lNmGKL-A9bYLwDyDNPK-6MRY5vxAsPY8X4YOlT_ml-E',
   },
   icons: {
-    icon: '/assets/favicon1.png',
+    icon: [
+      { url: '/assets/favicon1.png', sizes: '32x32', type: 'image/png' },
+      { url: '/assets/favicon1.png', sizes: '192x192', type: 'image/png' },
+    ],
     shortcut: '/assets/favicon1.png',
     apple: '/assets/favicon1.png',
   },
