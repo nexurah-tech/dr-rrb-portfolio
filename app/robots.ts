@@ -6,7 +6,17 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: '/admin/',
+        disallow: [
+          '/admin/',
+          '/blog-admin/',
+          '/blog/',
+          '/privacy-policy/',
+          '/terms/',
+          '/appointments/',
+          '/experience/',
+          '/education/',
+          '/conditionsTreated/',
+        ],
       },
       {
         userAgent: ['facebookexternalhit', 'Facebot'],

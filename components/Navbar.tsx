@@ -63,7 +63,7 @@ export default function Navbar({ variant = 'transparent' }: NavbarProps) {
           <Link
             href="/"
             className={cn(
-              'nav-link-lines text-[11px] font-extrabold uppercase tracking-[0.2em] transition-colors duration-300',
+              'nav-link-lines text-[13px] font-extrabold uppercase tracking-[0.2em] transition-colors duration-300',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nav-line)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent',
               pathname === '/' && 'nav-link-lines--active',
               pathname === '/'
@@ -203,7 +203,7 @@ export default function Navbar({ variant = 'transparent' }: NavbarProps) {
                   href="/"
                   onClick={() => setIsMenuOpen(false)}
                   className={cn(
-                    'flex w-full items-center justify-between rounded-xl px-4 py-3 text-xs font-black uppercase tracking-[0.2em] transition-all duration-300',
+                    'flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-black uppercase tracking-[0.2em] transition-all duration-300',
                     pathname === '/'
                       ? 'bg-brand-50 text-brand-600'
                       : 'text-slate-500 hover:bg-slate-50 hover:text-brand-600',
