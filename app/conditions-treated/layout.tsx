@@ -1,19 +1,16 @@
-import type { Metadata } from 'next';
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Conditions Treated | Pain Specialist Chennai – Back Pain, Sciatica, Knee OA & 20+ Conditions',
-  description: 'Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) treats 20+ pain conditions including sciatica, frozen shoulder, knee arthritis, and CRPS using minimally invasive interventional techniques in Chennai.',
-  keywords: ['Sciatica treatment Chennai', 'Knee arthritis treatment Chennai', 'Back pain specialist Singaperumal Koil', 'Frozen shoulder specialist Chennai', 'CRPS treatment India', 'Pain doctor Singaperumal Koil', 'Back pain doctor Kattankulathur', 'Knee pain treatment Guduvancheri', 'Sciatica doctor Singaperumal Koil'],
-  robots: {
-    index: false,
-    follow: false,
+  title: `Pain Conditions Treated in Chennai | Dr. RRB`,
+  description: `20+ pain conditions treated without surgery in Chennai — sciatica, knee arthritis, back pain, frozen shoulder & more. Book a consultation today.`,
+  alternates: {
+    canonical: `/conditions-treated`,
+  },
+  openGraph: {
+    url: `/conditions-treated`,
   },
 };
 
-export default function ConditionsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

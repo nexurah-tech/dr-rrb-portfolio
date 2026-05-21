@@ -71,7 +71,7 @@ function getConditionIcon(title: string) {
   }
 }
 
-export default function conditions-treatedPage() {
+export default function ConditionsTreatedPage() {
   // Group formatting roughly if needed, otherwise just list them beautifully
   const conditions: MappedCondition[] = rawConditions.map(c => {
     const cleanTitle = cleanText(c.title);

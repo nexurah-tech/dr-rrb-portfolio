@@ -1,19 +1,16 @@
-import type { Metadata } from 'next';
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Education & Credentials | Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) – FIPP, DABRM, DNB Certified',
-  description: 'Learn about advanced qualifications of Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) including FIPP, DABRM, FNB, DNB and his training as India\'s first dual board-certified pain specialist.',
-  keywords: ['Dr RajaRajan credentials', 'FIPP certified doctor India', 'DABRM certified specialist', 'Pain medicine training India', 'American board certified pain specialist India', 'India\'s first dual board certified pain specialist'],
-  robots: {
-    index: false,
-    follow: false,
+  title: `Doctor Credentials Chennai | FIPP & DABRM Certified`,
+  description: `India's first dual board-certified interventional pain specialist. FIPP (USA), DABRM (USA), FNB Pain Medicine. Learn about Dr. RajaRajan's credentials.`,
+  alternates: {
+    canonical: `/education`,
+  },
+  openGraph: {
+    url: `/education`,
   },
 };
 
-export default function EducationLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

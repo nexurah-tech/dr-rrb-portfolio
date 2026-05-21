@@ -98,7 +98,7 @@ export default function AppointmentPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold">Confirmation</h3>
-                    <p className="text-sm text-blue-100/70">You will receive an email once your appointment is confirmed.</p>
+                    <p className="text-sm text-blue-100/70">We'll confirm your appointment within a few hours by email and phone call. For immediate help, call or WhatsApp +91 96773 75851.</p>
                   </div>
                 </div>
               </div>
@@ -106,7 +106,7 @@ export default function AppointmentPage() {
               <div className="mt-auto pt-12">
                 <div className="rounded-2xl bg-white/5 p-6 backdrop-blur-sm">
                   <p className="text-sm font-medium italic text-blue-100">
-                    &quot;Providing expert orthopedic care with a patient-first approach.&quot;
+                    &quot;Expert interventional pain management with a patient-first approach.&quot;
                   </p>
                 </div>
               </div>
@@ -223,6 +223,7 @@ export default function AppointmentPage() {
                                 <Input type="time" className="pl-10 rounded-xl" {...field} />
                               </div>
                             </FormControl>
+                            <p className="text-[10px] text-slate-500 mt-1.5 ml-1 leading-tight">Available: 10 AM–1 PM and 4 PM–8 PM, Mon–Sat.</p>
                             <FormMessage />
                           </FormItem>
                         )}

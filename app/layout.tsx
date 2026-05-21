@@ -40,10 +40,10 @@ const ibmPlexSans = IBM_Plex_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.drrrbpaincare.com/'),
   title: {
-    default: 'Dr. RajaRajan Balasubramanian | Pain Specialist Chennai',
+    default: 'Interventional Pain Specialist Chennai | Dr. RRB',
     template: '%s | Dr. RRB Pain Care'
   },
-  description: 'India\'s First National & American Board Certified Interventional Pain Specialist in Chennai. Non-surgical treatments for back pain, sciatica & more.',
+  description: "Chronic pain without surgery? Dr. RajaRajan, Chennai's interventional pain specialist, offers PRP, RF ablation & regenerative care. Book today.",
   keywords: [
     'Interventional Pain Specialist Chennai',
     'Dr RajaRajan Balasubramanian',
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     'FIPP doctor India',
   ],
   alternates: {
-    canonical: 'https://www.drrrbpaincare.com',
+    canonical: '/',
   },
   authors: [{ name: 'Dr. RajaRajan Balasubramanian' }],
   creator: 'Dr. RajaRajan Balasubramanian',
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) - Interventional Pain Specialist in Chennai',
     description: 'India\'s First National Board and American Board Certified Interventional Pain and Spine Specialist. Trusted by 4,000+ patients.',
-    url: 'https://www.drrrbpaincare.com',
+    url: '/',
     siteName: 'Dr. RRB Pain Care',
     images: [
       {

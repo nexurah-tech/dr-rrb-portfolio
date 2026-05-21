@@ -1,19 +1,16 @@
-import type { Metadata } from 'next';
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Clinical Experience | Interventional Pain Specialist Chennai | Dr. RajaRajan, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA)',
-  description: 'Explore clinical experience of Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) — from National Board Fellowship at TNGMSSH to robotic-guided spine procedures and regenerative medicine expertise.',
-  keywords: ['Pain specialist experience Chennai', 'Robot-guided spine surgery India', 'TNGMSSH fellowship', 'Chronic pain clinical experience', 'Pain management clinic Chennai south', 'Interventional pain care Chennai'],
-  robots: {
-    index: false,
-    follow: false,
+  title: `Clinical Experience | Pain Specialist Chennai`,
+  description: `10+ years of interventional pain management experience including National Board fellowship at TNGMSSH Chennai and international training. Learn more.`,
+  alternates: {
+    canonical: `/experience`,
+  },
+  openGraph: {
+    url: `/experience`,
   },
 };
 
-export default function ExperienceLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

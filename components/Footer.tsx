@@ -169,7 +169,7 @@ const Footer = () => {
               <a 
                 href="https://www.cr8ive.in" 
                 target="_blank" 
-                rel="noopener noreferrer" 
+                rel="nofollow noopener noreferrer" 
                 className="relative h-[18px] w-20 -ml-0.5 opacity-40 hover:opacity-100 transition-all duration-500 hover:scale-105"
               >
                 <Image 

@@ -23,6 +23,8 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+import conditionsMetadata from '@/lib/data/conditions-metadata.json';
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const condition = rawConditions.find(c => slugify(cleanText(c.title)) === slug);
@@ -34,9 +36,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const title = cleanText(condition.title);
+  
+  // Use custom metadata if available
+  const customMeta = (conditionsMetadata as any)[slug];
+  if (customMeta) {
+    return {
+      title: customMeta.title,
+      description: customMeta.description,
+      alternates: { canonical: `/conditions-treated/${slug}` },
+      openGraph: { url: `/conditions-treated/${slug}` },
+    };
+  }
+
   return {
     title: `${title} Treatment | Pain Specialist Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) Chennai`,
     description: `Specialized non-surgical treatment for ${title}. Learn about symptoms, causes, and advanced interventional care with Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA).`,
+    alternates: { canonical: `/conditions-treated/${slug}` },
+    openGraph: { url: `/conditions-treated/${slug}` },
   };
 }
 
