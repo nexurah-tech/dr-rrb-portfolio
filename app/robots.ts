@@ -9,13 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/admin/',
           '/blog-admin/',
-          '/blog/',
-          '/privacy-policy/',
-          '/terms/',
-          '/appointments/',
-          '/experience/',
-          '/education/',
-          '/conditionsTreated/',
         ],
       },
       {

@@ -153,10 +153,10 @@ export default function Home() {
                   <span className="text-white font-bold whitespace-nowrap">Dr. RajaRajan</span>
                   <br />
                   <span className="text-[#FFFF99] font-extrabold">Balasubramanian</span>
-                  <p className="mt-3 text-[9px] sm:text-xs md:text-base font-bold text-white/70 tracking-tighter sm:tracking-normal uppercase whitespace-nowrap">
-                    MBBS, MD, DNB, FNB (Pain Medicine), FIPM, FIPP (WIP, USA), DABRM (USA)
-                  </p>
                 </h1>
+                <p className="mt-3 text-[9px] sm:text-xs md:text-base font-bold text-white/70 tracking-tighter sm:tracking-normal uppercase whitespace-nowrap">
+                  MBBS, MD, DNB, FNB (Pain Medicine), FIPM, FIPP (WIP, USA), DABRM (USA)
+                </p>
 
               </div>
 
@@ -415,9 +415,9 @@ export default function Home() {
                 <span className="w-5 h-px bg-brand-400 block" />
                 Areas of Practice
               </span>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-brand-950 tracking-normal leading-tight">
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-brand-950 tracking-normal leading-tight">
                 Clinical <span className="text-brand-600">Expertise</span>
-              </h2>
+              </h3>
               <div className="w-8 h-0.5 bg-brand-600 rounded-full mt-2" />
             </div>
             {/* Right — Subtitle */}
@@ -564,9 +564,9 @@ export default function Home() {
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 text-green-600 text-[10px] font-black uppercase tracking-[0.3em] mb-4">
               Patient Success
             </span>
-            <h2 className="text-2xl md:text-3xl font-black text-brand-950 tracking-tight">
+            <h3 className="text-2xl md:text-3xl font-black text-brand-950 tracking-tight">
               Healing <span className="text-brand-600">Stories</span>
-            </h2>
+            </h3>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -622,9 +622,9 @@ export default function Home() {
                   <Quote className="size-2.5 text-[#083e7a]/70" strokeWidth={2.5} aria-hidden />
                   Peer endorsements
                 </span>
-                <h2 className="font-heading text-xl sm:text-2xl lg:text-4xl font-black tracking-tight text-brand-950 leading-[1.05]">
+                <h3 className="font-heading text-xl sm:text-2xl lg:text-4xl font-black tracking-tight text-brand-950 leading-[1.05]">
                   Professional <span className="text-brand-600">Citations</span>
-                </h2>
+                </h3>
               </div>
 
               <p className="max-w-xl text-[13px] sm:text-[14px] leading-relaxed text-slate-500 font-medium py-2 border-l-4 border-brand-500/20 pl-6 bg-[#ffff99]/40">
@@ -702,9 +702,9 @@ export default function Home() {
               <HelpCircle className="size-3" />
               Common Questions
             </span>
-            <h2 className="text-3xl md:text-4xl font-black text-brand-950 tracking-tight">
+            <h3 className="text-3xl md:text-4xl font-black text-brand-950 tracking-tight">
               Patient <span className="text-brand-600">FAQ</span>
-            </h2>
+            </h3>
           </div>
 
           <div className="space-y-4">

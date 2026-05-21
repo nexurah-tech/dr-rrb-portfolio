@@ -57,7 +57,7 @@ export default async function ConditionDetailPage({ params }: PageProps) {
         <div className="text-center pt-20">
           <h1 className="text-2xl font-bold text-slate-900 mb-4">Condition Not Found</h1>
           <Link 
-            href="/conditionsTreated" 
+            href="/conditions-treated" 
             className="text-[#0F52BA] hover:underline flex items-center justify-center gap-2 font-bold"
           >
             <ChevronLeft className="w-5 h-5" />

@@ -40,10 +40,10 @@ const ibmPlexSans = IBM_Plex_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.drrrbpaincare.com/'),
   title: {
-    default: 'Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) - Best Interventional Pain Specialist in Chennai',
+    default: 'Dr. RajaRajan Balasubramanian | Pain Specialist Chennai',
     template: '%s | Dr. RRB Pain Care'
   },
-  description: 'India\'s First National Board and American Board Certified Interventional Pain and Spine Specialist in Chennai. Non-surgical solutions for back pain, sciatica, knee pain & more.',
+  description: 'India\'s First National & American Board Certified Interventional Pain Specialist in Chennai. Non-surgical treatments for back pain, sciatica & more.',
   keywords: [
     'Interventional Pain Specialist Chennai',
     'Dr RajaRajan Balasubramanian',

@@ -71,7 +71,7 @@ function getConditionIcon(title: string) {
   }
 }
 
-export default function ConditionsTreatedPage() {
+export default function conditions-treatedPage() {
   // Group formatting roughly if needed, otherwise just list them beautifully
   const conditions: MappedCondition[] = rawConditions.map(c => {
     const cleanTitle = cleanText(c.title);
@@ -127,7 +127,7 @@ export default function ConditionsTreatedPage() {
                 transition={{ duration: 0.5, delay: idx * 0.05 }}
               >
                 <Link
-                  href={`/conditionsTreated/${condition.slug}`}
+                  href={`/conditions-treated/${condition.slug}`}
                   className="group relative w-full text-left bg-white rounded-2xl p-5 border-2 border-slate-100 hover:border-[#0F52BA]/30 hover:shadow-[0_20px_50px_rgba(15,82,186,0.08)] transition-all duration-300 flex flex-col h-full"
                 >
                   <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-[#0F52BA] group-hover:bg-[#0F52BA] group-hover:text-white transition-colors duration-300 mb-3">

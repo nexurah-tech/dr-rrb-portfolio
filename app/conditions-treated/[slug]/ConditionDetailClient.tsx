@@ -141,7 +141,7 @@ export default function ConditionDetailClient({ condition }: { condition: RawCon
             transition={{ duration: 0.5 }}
           >
             <Link 
-              href="/conditionsTreated"
+              href="/conditions-treated"
               className="inline-flex items-center gap-2 text-[#FFFF99]/80 hover:text-[#FFFF99] transition-all mb-4 text-[10px] font-black uppercase tracking-[0.3em] group"
             >
               <div className="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-white/10 group-hover:-translate-x-1 transition-all">
