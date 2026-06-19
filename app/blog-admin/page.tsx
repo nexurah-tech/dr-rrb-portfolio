@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Lock, Plus, Edit3, Trash2, Eye, EyeOff,
   Save, LogOut, FileText, CheckCircle, AlertTriangle, ArrowLeft, Loader2,
-  Calendar, Clock, Layout, Settings
+  Calendar, Clock, Layout, Settings, ChevronDown
 } from 'lucide-react';
 
 const RichTextEditor = dynamic(() => import('@/components/blog/RichTextEditor'), { ssr: false });
@@ -108,6 +108,20 @@ export default function BlogAdminPage() {
   const [passkey, setPasskey] = useState('');
   const [loginErr, setLoginErr] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
+  const [categoryOpen, setCategoryOpen] = useState(false);
+  const [categoryOther, setCategoryOther] = useState(false);
+  const categoryRef = useRef<HTMLDivElement>(null);
+  const sessionKeyRef = useRef('');
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (categoryRef.current && !categoryRef.current.contains(e.target as Node)) {
+        setCategoryOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const showToast = (msg: string, type: 'success' | 'error' = 'success') => {
     setToast({ msg, type }); setTimeout(() => setToast(null), 3500);
@@ -129,13 +143,13 @@ export default function BlogAdminPage() {
     if (!passkey) return; setLoginLoading(true);
     const res = await fetch('/api/blog/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passkey }) });
     const data = await res.json(); setLoginLoading(false);
-    if (data.success) { setView('dashboard'); setLoginErr(''); setPasskey(''); }
+    if (data.success) { sessionKeyRef.current = passkey; setView('dashboard'); setLoginErr(''); setPasskey(''); }
     else { setLoginErr('Incorrect passkey. Try again.'); setPasskey(''); }
   };
 
   const openEditor = (post?: BlogPost) => {
-    if (post) { setEditingPost(post); setForm({ title: post.title, category: post.category, excerpt: post.excerpt, content: post.content, date: post.date, readTime: post.readTime, accentColor: post.accentColor, published: post.published }); }
-    else { setEditingPost(null); setForm({ ...BLANK_FORM }); }
+    if (post) { setEditingPost(post); setForm({ title: post.title, category: post.category, excerpt: post.excerpt, content: post.content, date: post.date, readTime: post.readTime, accentColor: post.accentColor, published: post.published }); setCategoryOther(!!post.category && !CATEGORIES.includes(post.category)); }
+    else { setEditingPost(null); setForm({ ...BLANK_FORM }); setCategoryOther(false); }
     setPreview(false); setView('editor');
   };
 
@@ -239,7 +253,7 @@ export default function BlogAdminPage() {
                     className="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-950 text-white text-[11px] font-black uppercase tracking-widest transition-all shadow-xl shadow-brand-600/10 active:scale-95">
                     <Plus className="w-4 h-4" /> <span className="hidden sm:inline">Create Post</span>
                   </button>
-                  <button onClick={() => { setView('lock'); setPasskey(''); }}
+                  <button onClick={() => { sessionKeyRef.current = ''; setView('lock'); setPasskey(''); }}
                     className="w-12 h-12 rounded-2xl border-2 border-slate-50 bg-white flex items-center justify-center hover:bg-slate-50 hover:border-slate-100 transition-all text-slate-400 hover:text-slate-600 shadow-sm" title="Logout">
                     <LogOut className="w-5 h-5" />
                   </button>
@@ -389,12 +403,87 @@ export default function BlogAdminPage() {
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                          <div>
+                          <div ref={categoryRef} className="relative">
                             <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 mb-3 ml-1">Focus Area</label>
-                            <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })}
-                              className="w-full bg-white border-2 border-white rounded-2xl px-6 py-4 text-brand-950 focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/5 transition-all text-sm font-bold shadow-sm cursor-pointer appearance-none">
-                              {CATEGORIES.map(c => <option key={c}>{c}</option>)}
-                            </select>
+                            <div className="relative">
+                              <input
+                                type="text"
+                                value={form.category}
+                                onChange={e => setForm({ ...form, category: e.target.value })}
+                                onFocus={() => setCategoryOpen(true)}
+                                placeholder="Select or type a category…"
+                                className="w-full bg-white border-2 border-white rounded-2xl px-6 py-4 pr-12 text-brand-950 placeholder-slate-300 focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/5 transition-all text-sm font-bold shadow-sm"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => setCategoryOpen(o => !o)}
+                                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brand-600 transition-colors"
+                              >
+                                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${categoryOpen ? 'rotate-180' : ''}`} />
+                              </button>
+                            </div>
+                            <AnimatePresence>
+                              {categoryOpen && (
+                                <motion.ul
+                                  initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                                  exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                                  transition={{ duration: 0.15 }}
+                                  className="absolute z-50 mt-2 w-full bg-white border border-slate-100 rounded-2xl shadow-2xl shadow-slate-200/60 overflow-hidden"
+                                >
+                                  {CATEGORIES.map(c => (
+                                    <li key={c}>
+                                      <button
+                                        type="button"
+                                        onClick={() => { setForm({ ...form, category: c }); setCategoryOther(false); setCategoryOpen(false); }}
+                                        className={`w-full text-left px-5 py-3 text-sm font-bold transition-colors ${
+                                          form.category === c && !categoryOther
+                                            ? 'bg-brand-50 text-brand-600'
+                                            : 'text-brand-950 hover:bg-slate-50 hover:text-brand-600'
+                                        }`}
+                                      >
+                                        {c}
+                                      </button>
+                                    </li>
+                                  ))}
+                                  <li className="border-t border-slate-50">
+                                    <button
+                                      type="button"
+                                      onClick={() => { setCategoryOther(true); setForm({ ...form, category: '' }); setCategoryOpen(false); }}
+                                      className={`w-full text-left px-5 py-3 text-sm font-bold transition-colors ${
+                                        categoryOther
+                                          ? 'bg-brand-50 text-brand-600'
+                                          : 'text-brand-950 hover:bg-slate-50 hover:text-brand-600'
+                                      }`}
+                                    >
+                                      Others
+                                    </button>
+                                  </li>
+                                  {!categoryOther && form.category && !CATEGORIES.includes(form.category) && (
+                                    <li className="border-t border-slate-50">
+                                      <button
+                                        type="button"
+                                        onClick={() => setCategoryOpen(false)}
+                                        className="w-full text-left px-5 py-3 text-sm font-bold text-brand-600 bg-brand-50/40 flex items-center gap-2"
+                                      >
+                                        <Plus className="w-3.5 h-3.5" />
+                                        Use &ldquo;{form.category}&rdquo;
+                                      </button>
+                                    </li>
+                                  )}
+                                </motion.ul>
+                              )}
+                            </AnimatePresence>
+                            {categoryOther && (
+                              <input
+                                type="text"
+                                autoFocus
+                                value={form.category}
+                                onChange={e => setForm({ ...form, category: e.target.value })}
+                                placeholder="Enter focus area…"
+                                className="w-full mt-2 bg-white border-2 border-white rounded-2xl px-6 py-4 text-brand-950 placeholder-slate-300 focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/5 transition-all text-sm font-bold shadow-sm"
+                              />
+                            )}
                           </div>
                           <div>
                             <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 mb-3 ml-1">Publication Date</label>
@@ -456,7 +545,7 @@ export default function BlogAdminPage() {
                         </div>
                       </div>
                       <div className="min-h-[400px] rounded-2xl overflow-hidden border border-slate-100">
-                        <RichTextEditor value={form.content} onChange={html => setForm({ ...form, content: html })} minHeight="450px" />
+                        <RichTextEditor value={form.content} onChange={html => setForm({ ...form, content: html })} minHeight="450px" getPasskey={() => sessionKeyRef.current} onError={msg => showToast(msg, 'error')} />
                       </div>
                     </div>
                   </motion.div>
@@ -476,6 +565,8 @@ export default function BlogAdminPage() {
         .article-preview ol { list-style:decimal;padding-left:1.5rem;margin:1.2rem 0; }
         .article-preview blockquote { border-left:4px solid #0F52BA;padding-left:1.5rem;color:#475569;font-style:italic;margin:2rem 0;font-size:1.2rem;background:#f8fafc;padding-top:1.5rem;padding-bottom:1.5rem;border-radius:0 1rem 1rem 0; }
         .article-preview strong { color:#0a2850;font-weight:800; }
+        .article-preview img { max-width:100%;height:auto;border-radius:1rem;margin:2rem 0; }
+        .article-preview a { color:#0F52BA;text-decoration:underline; }
       `}</style>
     </div>
   );

@@ -198,6 +198,8 @@ export default function BlogPage() {
         .article-body ol { list-style: decimal; padding-left: 1.5rem; margin: 0.5rem 0; }
         .article-body blockquote { border-left: 3px solid #0F52BA; padding-left: 1rem; color: #64748b; font-style: italic; margin: 0.75rem 0; }
         .article-body strong { color: #0a2850; }
+        .article-body img { max-width: 100%; height: auto; border-radius: 1rem; margin: 1.5rem 0; }
+        .article-body a { color: #0F52BA; text-decoration: underline; }
       `}</style>
     </main>
   );
