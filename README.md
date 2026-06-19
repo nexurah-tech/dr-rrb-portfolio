@@ -4,7 +4,7 @@ A premium, modern medical portfolio website built for Dr.RRB, featuring an appoi
 
 ![Dr. RRB Portfolio Logo](public/assets/Dr.RRB%20Logo.png)
 
-## 🚀 Features
+## 🚀 Features  
 
 - **Dynamic Homepage**: High-impact hero section with smooth scroll (Lenis) and parallax effects.
 - **Appointment System**: Seamless booking flow for patients with real-time validation.
