@@ -6,6 +6,8 @@ A premium, modern medical portfolio website built for Dr.RRB, featuring an appoi
 
 ## 🚀 Features  
 
+
+
 - **Dynamic Homepage**: High-impact hero section with smooth scroll (Lenis) and parallax effects.
 - **Appointment System**: Seamless booking flow for patients with real-time validation.
 - **Admin Dashboard**: Secure management system for appointments, blogs, and patient inquiries.
