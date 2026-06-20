@@ -108,6 +108,7 @@ export default function BlogAdminPage() {
   const [passkey, setPasskey] = useState('');
   const [loginErr, setLoginErr] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft'>('all');
   const [categoryOpen, setCategoryOpen] = useState(false);
   const [categoryOther, setCategoryOther] = useState(false);
   const categoryRef = useRef<HTMLDivElement>(null);
@@ -131,7 +132,8 @@ export default function BlogAdminPage() {
   const fetchPosts = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/blog'); const data = await res.json();
+      const res = await fetch('/api/blog', { headers: { 'x-blog-passkey': sessionKeyRef.current }, cache: 'no-store' });
+      const data = await res.json();
       if (data.success) setPosts(data.posts);
     } catch { showToast('Failed to load posts', 'error'); }
     finally { setLoading(false); }
@@ -153,19 +155,40 @@ export default function BlogAdminPage() {
     setPreview(false); setView('editor');
   };
 
-  const handleSave = () => {
+  const handleSave = (asDraft = false) => {
     if (!form.title.trim() || !form.excerpt.trim() || !form.content.trim()) { showToast('Title, excerpt and content are required.', 'error'); return; }
-    askPasskey(editingPost ? `Update "${form.title}"` : 'Publish new post', async (key) => {
+    const published = asDraft ? false : form.published;
+    const action = asDraft ? 'Save as draft' : editingPost ? `Update "${form.title}"` : 'Publish new post';
+    askPasskey(action, async (key) => {
       setLoading(true);
       try {
         const url = editingPost ? `/api/blog/${editingPost._id}` : '/api/blog';
-        const res = await fetch(url, { method: editingPost ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, passkey: key }) });
+        const res = await fetch(url, { method: editingPost ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, published, passkey: key }) });
         const data = await res.json();
-        if (data.success) { showToast(editingPost ? 'Post updated!' : 'Post published!'); setView('dashboard'); }
+        if (data.success) { showToast(asDraft ? 'Saved to drafts.' : editingPost ? 'Post updated!' : 'Post published!'); setView('dashboard'); }
         else showToast(data.error || 'Operation failed', 'error');
       } catch { showToast('Network error.', 'error'); }
       finally { setLoading(false); }
     });
+  };
+
+  const togglePublished = async (post: BlogPost) => {
+    const next = !post.published;
+    // Optimistic update for snappy UX; revert on failure.
+    setPosts(ps => ps.map(p => (p._id === post._id ? { ...p, published: next } : p)));
+    try {
+      const res = await fetch(`/api/blog/${post._id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ published: next, passkey: sessionKeyRef.current }),
+      });
+      const data = await res.json();
+      if (data.success) showToast(next ? 'Post published.' : 'Moved to drafts.');
+      else { setPosts(ps => ps.map(p => (p._id === post._id ? { ...p, published: post.published } : p))); showToast(data.error || 'Update failed', 'error'); }
+    } catch {
+      setPosts(ps => ps.map(p => (p._id === post._id ? { ...p, published: post.published } : p)));
+      showToast('Network error.', 'error');
+    }
   };
 
   const handleDelete = (post: BlogPost) => {
@@ -245,7 +268,7 @@ export default function BlogAdminPage() {
                   </div>
                   <div>
                     <h1 className="text-brand-950 font-black text-xl tracking-tight">Editorial <span className="text-brand-600">Suite</span></h1>
-                    <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest">{loading ? 'Synchronizing…' : `${posts.length} published insight${posts.length !== 1 ? 's' : ''}`}</p>
+                    <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest">{loading ? 'Synchronizing…' : `${posts.length} insight${posts.length !== 1 ? 's' : ''} · ${posts.filter(p => p.published).length} live · ${posts.filter(p => !p.published).length} draft`}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 ml-auto sm:ml-0">
@@ -262,7 +285,28 @@ export default function BlogAdminPage() {
             </header>
 
             <main className="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
-              {loading ? (
+              {!loading && posts.length > 0 && (
+                <div className="flex items-center gap-2 mb-8">
+                  {([
+                    { key: 'all', label: 'All', count: posts.length },
+                    { key: 'published', label: 'Live', count: posts.filter(p => p.published).length },
+                    { key: 'draft', label: 'Drafts', count: posts.filter(p => !p.published).length },
+                  ] as const).map(t => (
+                    <button key={t.key} onClick={() => setStatusFilter(t.key)}
+                      className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 ${
+                        statusFilter === t.key ? 'bg-brand-600 text-white shadow-lg shadow-brand-600/20' : 'bg-white text-slate-400 border border-slate-100 hover:text-brand-600'
+                      }`}>
+                      {t.label}
+                      <span className={`px-1.5 py-0.5 rounded-md text-[9px] ${statusFilter === t.key ? 'bg-white/20' : 'bg-slate-100 text-slate-500'}`}>{t.count}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              {(() => {
+                const visiblePosts = posts.filter(p =>
+                  statusFilter === 'all' ? true : statusFilter === 'published' ? p.published : !p.published
+                );
+                return loading ? (
                 <div className="flex flex-col items-center justify-center py-32 text-slate-300">
                   <Loader2 className="w-12 h-12 animate-spin mb-4 text-brand-200" />
                   <p className="text-xs font-black uppercase tracking-[0.3em]">Loading Workspace</p>
@@ -276,9 +320,17 @@ export default function BlogAdminPage() {
                   <p className="text-slate-400 text-sm mb-10 max-w-xs mx-auto">Start by crafting your first medical insight or case study.</p>
                   <button onClick={() => openEditor()} className="px-10 py-4.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-black uppercase tracking-widest transition-all shadow-xl shadow-brand-600/10 active:scale-95">Begin Writing</button>
                 </div>
+              ) : visiblePosts.length === 0 ? (
+                <div className="text-center py-24 bg-white rounded-[3rem] border-2 border-dashed border-slate-100">
+                  <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <FileText className="w-8 h-8 text-slate-300" />
+                  </div>
+                  <p className="text-lg font-black text-brand-950 mb-1">No {statusFilter === 'draft' ? 'drafts' : statusFilter === 'published' ? 'live posts' : 'posts'} here</p>
+                  <p className="text-slate-400 text-sm">{statusFilter === 'draft' ? 'Posts saved as drafts will appear here.' : 'Try a different filter.'}</p>
+                </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                  {posts.map((post, i) => (
+                  {visiblePosts.map((post, i) => (
                     <motion.div 
                       initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
                       key={post._id} 
@@ -308,6 +360,11 @@ export default function BlogAdminPage() {
                           <span className="text-slate-400 text-[10px] font-medium">{post.readTime}</span>
                         </div>
                         <div className="flex items-center gap-2">
+                          <button onClick={() => togglePublished(post)}
+                            className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-sm ${post.published ? 'bg-amber-50 text-amber-600 hover:bg-amber-500 hover:text-white' : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-500 hover:text-white'}`}
+                            title={post.published ? 'Move to Drafts' : 'Publish'}>
+                            {post.published ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                          </button>
                           <button onClick={() => openEditor(post)}
                             className="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-50 text-slate-400 hover:bg-brand-600 hover:text-white transition-all shadow-sm" title="Edit Article">
                             <Edit3 className="w-4 h-4" />
@@ -321,7 +378,8 @@ export default function BlogAdminPage() {
                     </motion.div>
                   ))}
                 </div>
-              )}
+              );
+              })()}
             </main>
           </motion.div>
         )}
@@ -349,7 +407,12 @@ export default function BlogAdminPage() {
                   className={`flex items-center gap-2 px-4 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all border-2 ${preview ? 'bg-brand-600 border-brand-600 text-white shadow-lg shadow-brand-600/20' : 'bg-white border-slate-100 text-slate-400 hover:border-slate-300'}`}>
                   {preview ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />} {preview ? 'Edit' : 'Preview'}
                 </button>
-                <button onClick={handleSave} disabled={loading}
+                <button onClick={() => handleSave(true)} disabled={loading}
+                  className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-white border-2 border-amber-100 text-amber-600 hover:bg-amber-50 hover:border-amber-200 text-[10px] font-black uppercase tracking-widest transition-all disabled:opacity-40 shadow-sm active:scale-95" title="Save without publishing">
+                  <FileText className="w-4 h-4" />
+                  <span className="hidden sm:inline">Save Draft</span>
+                </button>
+                <button onClick={() => handleSave(false)} disabled={loading}
                   className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-950 text-white text-[10px] font-black uppercase tracking-[0.2em] transition-all disabled:opacity-40 shadow-xl shadow-brand-600/10 active:scale-95">
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   {editingPost ? 'Update' : 'Publish'}

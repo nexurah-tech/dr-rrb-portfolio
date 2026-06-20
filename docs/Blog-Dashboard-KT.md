@@ -30,7 +30,7 @@ Browser (Next.js App Router, client components)
    │                       └── components/blog/RichTextEditor.tsx (contentEditable WYSIWYG)
    │
    └── API routes (app/api/blog/*)
-        ├── GET  /api/blog              list published posts
+        ├── GET  /api/blog              list posts (published only; all posts if x-blog-passkey header valid)
         ├── POST /api/blog              create post           (passkey)
         ├── GET  /api/blog/[id]         fetch one post
         ├── PUT  /api/blog/[id]         update post           (passkey)
@@ -92,9 +92,9 @@ The page is a single client component with three views driven by `view` state: `
 - The passkey input state is cleared after login.
 
 ### 5.2 Dashboard view (post list)
-- On entering, `fetchPosts()` calls `GET /api/blog` and renders the list.
-- ⚠️ **Known gap:** `GET /api/blog` returns **only `published: true`** posts. The admin list therefore does **not** show drafts. (See §10.)
-- Actions per post: **Edit**, **Delete**, toggle visibility.
+- On entering, `fetchPosts()` calls `GET /api/blog` with an `x-blog-passkey` header so **all posts (drafts included)** are returned to the admin.
+- **Status filter tabs** (All / Live / Drafts) with counts let you narrow the list; the header shows `N insights · X live · Y draft`.
+- Actions per post: **quick publish/unpublish toggle** (eye icon — optimistic `PUT` with passkey), **Edit**, **Delete**.
 
 ### 5.3 Editor view (create / edit)
 - `openEditor(post?)` populates `form` (or `BLANK_FORM` for new) and opens the editor.
@@ -170,7 +170,6 @@ Required in `.env` (see also `.env.example` if present):
 
 ## 10. Known Gaps / Follow-ups
 
-- **Drafts invisible in admin:** `GET /api/blog` filters to `published: true`, so the admin dashboard list cannot see or manage unpublished drafts. Consider an authenticated `GET /api/blog?all=true` (passkey-gated) or a separate admin list endpoint.
 - **No HTML sanitization** on stored/rendered content (see §9.3).
 - **No pagination** on the public/admin list (loads all posts).
 - **`date` is a free-text string**, not a real date — sorting/formatting relies on `createdAt` instead.
@@ -186,7 +185,7 @@ Required in `.env` (see also `.env.example` if present):
 | Log in | Enter `BLOG_ADMIN_PASSKEY`. |
 | Seed sample data | Visit `GET /api/blog/seed?key=<passkey>` (⚠️ wipes the collection first). |
 | Add an image to a post | In the editor, click **Image**, pick a file (≤10 MB, image types only). |
-| Unpublish a post | Edit it, toggle **Visibility** to Draft, save. (Note: it then disappears from the admin list — see §10.) |
+| Unpublish a post | Click the **eye toggle** on its card (or edit and set Visibility = Draft, save). It stays visible in the admin list under the **Drafts** filter. |
 | Change the passkey | Update `BLOG_ADMIN_PASSKEY` in the environment and redeploy. |
 | Rotate Cloudinary creds | Update `CLOUDINARY_*` env vars and redeploy. |
 

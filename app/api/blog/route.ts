@@ -2,11 +2,14 @@ import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/db';
 import BlogPost from '@/lib/models/BlogPost';
 
-// GET all published posts
-export async function GET() {
+// GET posts.
+// Public callers get published posts only. Admins (valid passkey header) get all posts, drafts included.
+export async function GET(req: NextRequest) {
   try {
     await connectDB();
-    const posts = await BlogPost.find({ published: true }).sort({ createdAt: -1 }).lean();
+    const isAdmin = req.headers.get('x-blog-passkey') === process.env.BLOG_ADMIN_PASSKEY;
+    const filter = isAdmin ? {} : { published: true };
+    const posts = await BlogPost.find(filter).sort({ createdAt: -1 }).lean();
     return NextResponse.json({ success: true, posts });
   } catch (error) {
     console.error('GET /api/blog error:', error);
