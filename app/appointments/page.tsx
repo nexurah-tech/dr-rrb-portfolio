@@ -10,7 +10,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { Calendar, Clock, User, Phone, Mail, MessageSquare, CheckCircle2, Loader2 } from 'lucide-react';
+import { Calendar, Clock, User, Phone, Mail, MessageSquare, CheckCircle2, Loader2, Star, ExternalLink } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -71,7 +71,7 @@ export default function AppointmentPage() {
     <main className="min-h-screen bg-slate-50 font-jakarta">
       <Navbar variant="solid" />
       
-      <div className="mx-auto max-w-4xl px-4 pt-28 pb-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 pt-28 pb-16 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-3xl bg-white shadow-xl shadow-slate-200/50">
           <div className="grid md:grid-cols-5">
             {/* Left Side - Info */}
@@ -81,7 +81,7 @@ export default function AppointmentPage() {
                 Experience precision care and specialized treatment. Schedule your visit with Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) today.
               </p>
               
-              <div className="mt-8 space-y-4">
+              <div className="mt-6 space-y-3.5">
                 <div className="flex items-start gap-4">
                   <div className="rounded-lg bg-white/10 p-2">
                     <Clock className="size-5" />
@@ -101,9 +101,29 @@ export default function AppointmentPage() {
                     <p className="text-sm text-blue-100/70">We'll confirm your appointment within a few hours by email and phone call. For immediate help, call or WhatsApp +91 96773 75851.</p>
                   </div>
                 </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="rounded-lg bg-white/10 p-2">
+                    <Star className="size-5 text-[#FFFF99]" fill="#FFFF99" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold">Google Business</h3>
+                    <p className="text-sm text-blue-100/70">
+                      Already on Google? You can also book, view directions, or read reviews on our{' '}
+                      <a 
+                        href="https://share.google/ehaFKzlcnFXNT44dv" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="inline-flex items-center gap-1 font-bold text-[#FFFF99] hover:underline"
+                      >
+                        Google Profile <ExternalLink className="size-3" />
+                      </a>.
+                    </p>
+                  </div>
+                </div>
               </div>
               
-              <div className="mt-auto pt-12">
+              <div className="mt-6 pt-6">
                 <div className="rounded-2xl bg-white/5 p-6 backdrop-blur-sm">
                   <p className="text-sm font-medium italic text-blue-100">
                     &quot;Expert interventional pain management with a patient-first approach.&quot;
@@ -115,7 +135,7 @@ export default function AppointmentPage() {
             {/* Right Side - Form */}
             <div className="p-6 md:col-span-3">
               {isSuccess ? (
-                <div className="flex h-full flex-col items-center justify-center text-center">
+                <div className="flex h-full flex-col items-center justify-center text-center p-6">
                   <div className="mb-4 rounded-full bg-green-100 p-4">
                     <CheckCircle2 className="size-12 text-green-600" />
                   </div>
@@ -123,12 +143,39 @@ export default function AppointmentPage() {
                   <p className="mt-2 text-slate-500">
                     We&apos;ve received your request. Check your email for updates soon.
                   </p>
-                  <Button 
-                    className="mt-8 rounded-full bg-[#0F52BA]" 
-                    onClick={() => setIsSuccess(false)}
-                  >
-                    Book Another Appointment
-                  </Button>
+
+                  <div className="mt-6 w-full max-w-sm rounded-2xl border border-slate-100 bg-slate-50 p-4 text-left">
+                    <div className="flex items-center gap-3">
+                      <div className="rounded-xl bg-[#0F52BA]/10 p-2.5 text-[#0F52BA]">
+                        <Star className="size-5" fill="currentColor" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-slate-800 text-sm">Dr. RajaRajan Balasubramanian</h4>
+                        <p className="text-xs text-slate-500">Google Business Profile</p>
+                      </div>
+                    </div>
+                    <p className="mt-3 text-xs text-slate-500 leading-relaxed">
+                      You can find directions, see photos, and read patient reviews on our official Google profile.
+                    </p>
+                    <a
+                      href="https://share.google/ehaFKzlcnFXNT44dv"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-white border border-slate-200 py-2.5 text-xs font-bold text-slate-700 shadow-sm transition-all hover:bg-slate-50 hover:text-slate-900"
+                    >
+                      View on Google <ExternalLink className="size-3" />
+                    </a>
+                  </div>
+
+                  <div className="mt-6">
+                    <Button 
+                      variant="outline"
+                      className="rounded-full" 
+                      onClick={() => setIsSuccess(false)}
+                    >
+                      Book Another Appointment
+                    </Button>
+                  </div>
                 </div>
               ) : (
                 <Form {...form}>

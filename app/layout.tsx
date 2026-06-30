@@ -204,8 +204,17 @@ const jsonLd = {
   ],
   "sameAs": [
     "https://www.linkedin.com/in/dr-rajarajan-balasubramanian-md-fnb-pain-medicine-fipp-usa-a6784a381/",
+    "https://share.google/ehaFKzlcnFXNT44dv",
     "https://www.drrrbpaincare.com"
-  ]
+  ],
+  "potentialAction": {
+    "@type": "ScheduleAction",
+    "target": "https://www.drrrbpaincare.com/appointments",
+    "name": "Book Appointment",
+    "result": {
+      "@type": "MedicalAppointment"
+    }
+  }
 };
 
 const physicianJsonLd = {
@@ -221,7 +230,11 @@ const physicianJsonLd = {
     "addressLocality": "Chennai",
     "addressRegion": "Tamil Nadu",
     "addressCountry": "IN"
-  }
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/dr-rajarajan-balasubramanian-md-fnb-pain-medicine-fipp-usa-a6784a381/",
+    "https://share.google/ehaFKzlcnFXNT44dv"
+  ]
 };
 
 import Footer from '@/components/Footer';
