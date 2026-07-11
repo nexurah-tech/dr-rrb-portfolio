@@ -4,33 +4,10 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Calendar, Activity, ArrowUpRight, Presentation } from 'lucide-react';
 import Navbar from '@/components/Navbar';
+import Link from 'next/link';
+import blogPostsData from '@/lib/data/blog-posts.json';
 
-const BLOG_POSTS = [
-  {
-    category: 'Innovation',
-    title: 'The Future of Interventional Pain Management: Beyond Medication',
-    excerpt: 'Exploring how minimally invasive procedures are revolutionising the way we treat chronic back and neck pain.',
-    image: '/images/blog_pain_management.png',
-    date: 'Mar 15, 2024',
-    readTime: '5 min read'
-  },
-  {
-    category: 'Patient Care',
-    title: 'Understanding Regenerative Medicine: PRP and Growth Factors',
-    excerpt: 'Detailed insights into how regenerative therapies help the body heal naturally without extensive surgery.',
-    image: '/images/blog_regenerative.png',
-    date: 'May 28, 2024',
-    readTime: '7 min read'
-  },
-  {
-    category: 'Therapy',
-    title: 'Holistic Approaches to Chronic Pain Management',
-    excerpt: 'Combining clinical expertise with lifestyle adjustments to achieve long-term relief and improved mobility.',
-    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
-    date: 'Jan 12, 2025',
-    readTime: '4 min read'
-  }
-] as const;
+const BLOG_POSTS = blogPostsData;
 
 const BlogCard = ({ post, index }: { post: typeof BLOG_POSTS[number], index: number }) => (
   <motion.div
@@ -40,7 +17,7 @@ const BlogCard = ({ post, index }: { post: typeof BLOG_POSTS[number], index: num
     transition={{ duration: 0.5, delay: index * 0.1 }}
     className="group bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 flex flex-col"
   >
-    <div className="relative h-56 overflow-hidden">
+    <Link href={`/blog/${post.slug}`} className="relative h-56 overflow-hidden block">
       <Image
         src={post.image}
         alt={post.title}
@@ -48,22 +25,27 @@ const BlogCard = ({ post, index }: { post: typeof BLOG_POSTS[number], index: num
         className="object-cover transition-transform duration-700 group-hover:scale-110"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-brand-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-    </div>
+    </Link>
     <div className="p-6 flex flex-col flex-1">
       <div className="flex items-center gap-4 mb-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
         <span className="flex items-center gap-1"><Calendar className="size-3" /> {post.date}</span>
         <span className="flex items-center gap-1"><Activity className="size-3" /> {post.readTime}</span>
       </div>
       <h3 className="text-lg font-black text-brand-950 mb-3 group-hover:text-brand-600 transition-colors leading-tight tracking-tight">
-        {post.title}
+        <Link href={`/blog/${post.slug}`}>
+          {post.title}
+        </Link>
       </h3>
       <p className="text-slate-500 text-sm leading-relaxed mb-6 flex-1 line-clamp-3">
         {post.excerpt}
       </p>
-      <button className="flex items-center gap-2 text-brand-600 text-[11px] font-black uppercase tracking-widest group/btn">
+      <Link 
+        href={`/blog/${post.slug}`}
+        className="flex items-center gap-2 text-brand-600 text-[11px] font-black uppercase tracking-widest group/btn"
+      >
         Read Article
         <ArrowUpRight className="size-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-      </button>
+      </Link>
     </div>
   </motion.div>
 );

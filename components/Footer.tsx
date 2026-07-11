@@ -50,7 +50,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {[
                 { name: 'Home', href: '/' },
-                { name: 'Conditions Treated', href: '/conditionsTreated' },
+                { name: 'Conditions Treated', href: '/conditions-treated' },
                 { name: 'Education', href: '/education' },
                 { name: 'Experience', href: '/experience' },
                 { name: 'Blog', href: '/blog' },

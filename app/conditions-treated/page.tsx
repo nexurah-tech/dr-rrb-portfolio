@@ -51,7 +51,9 @@ function getConditionIcon(title: string) {
     case 'CERVICAL RADICULOPATHY': return faBrain;
     case 'CHRONIC PANCREATITIS': return faNotesMedical;
     case 'CRPS': return faFire;
+    case 'DE QUERVAIN\'S TENOSYNOVITIS':
     case 'DEQUERVIAN TENOSYNOVITIS': return faHandHoldingMedical;
+    case 'FOOT PAIN PLANTAR FASCIITIS':
     case 'FOOT PAIN PLANTAR FASCITIS': return faShoePrints;
     case 'FROZEN SHOULDER': return faSnowflake;
     case 'HEEL PAIN': return faSocks;
@@ -65,6 +67,7 @@ function getConditionIcon(title: string) {
     case 'SHOULDER JOINT ARTHRITIS': return faXRay;
     case 'TAIL BONE PAIN': return faWheelchair;
     case 'TENNIS ELBOW': return faHandFist;
+    case 'TRIGGER FINGER':
     case 'TRIGGERFINGER': return faHandPointer;
     case 'VASCULAR PAIN': return faHeartPulse;
     default: return faSyringe;
@@ -127,7 +130,7 @@ export default function ConditionsTreatedPage() {
                 transition={{ duration: 0.5, delay: idx * 0.05 }}
               >
                 <Link
-                  href={`/conditionsTreated/${condition.slug}`}
+                  href={`/conditions-treated/${condition.slug}`}
                   className="group relative w-full text-left bg-white rounded-2xl p-5 border-2 border-slate-100 hover:border-[#0F52BA]/30 hover:shadow-[0_20px_50px_rgba(15,82,186,0.08)] transition-all duration-300 flex flex-col h-full"
                 >
                   <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-[#0F52BA] group-hover:bg-[#0F52BA] group-hover:text-white transition-colors duration-300 mb-3">

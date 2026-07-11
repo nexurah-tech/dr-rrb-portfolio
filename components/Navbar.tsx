@@ -75,12 +75,12 @@ export default function Navbar({ variant = 'transparent' }: NavbarProps) {
           </Link>
           {/* External Pages Links */}
           <Link
-            href="/conditionsTreated"
+            href="/conditions-treated"
             className={cn(
               'nav-link-lines text-[13px] font-extrabold uppercase tracking-[0.2em] transition-colors duration-300',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nav-line)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent',
-              pathname.startsWith('/conditionsTreated') && 'nav-link-lines--active',
-              pathname.startsWith('/conditionsTreated')
+              pathname.startsWith('/conditions-treated') && 'nav-link-lines--active',
+              pathname.startsWith('/conditions-treated')
                 ? scrolled ? 'text-[#0F52BA]' : 'text-[#FFFF99]'
                 : scrolled ? 'text-slate-500 hover:text-[#0F52BA]' : 'text-[#FFFF99]/60 hover:text-[#FFFF99]',
             )}
@@ -216,17 +216,17 @@ export default function Navbar({ variant = 'transparent' }: NavbarProps) {
                 </Link>
                 {/* External Pages Links */}
                 <Link
-                  href="/conditionsTreated"
+                  href="/conditions-treated"
                   onClick={() => setIsMenuOpen(false)}
                   className={cn(
                     'flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-black uppercase tracking-[0.2em] transition-all duration-300',
-                    pathname.startsWith('/conditionsTreated')
+                    pathname.startsWith('/conditions-treated')
                       ? 'bg-brand-50 text-brand-600'
                       : 'text-slate-500 hover:bg-slate-50 hover:text-brand-600',
                   )}
                 >
                   Conditions Treated
-                  {pathname.startsWith('/conditionsTreated') && (
+                  {pathname.startsWith('/conditions-treated') && (
                     <div className="h-1.5 w-1.5 rounded-full bg-brand-600 shadow-[0_0_8px_rgba(15,82,186,0.4)]" />
                   )}
                 </Link>
