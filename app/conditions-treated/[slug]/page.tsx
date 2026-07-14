@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import conditionsDataParams from '@/lib/data/conditions.json';
 import { slugify } from '@/lib/utils';
 import ConditionDetailClient, { RawCondition } from './ConditionDetailClient';
+import conditionsMetadata from '@/lib/data/conditions-metadata.json';
 
 const rawConditions = conditionsDataParams as RawCondition[];
 
@@ -22,8 +23,6 @@ function cleanText(text: string) {
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
-
-import conditionsMetadata from '@/lib/data/conditions-metadata.json';
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
