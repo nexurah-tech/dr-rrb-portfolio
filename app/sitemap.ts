@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next';
 import conditionsData from '@/lib/data/conditions.json';
 import { slugify } from '@/lib/utils';
+import connectDB from '@/lib/db';
+import BlogPost from '@/lib/models/BlogPost';
 
 // Helper to clean up those mojibake artifacts from parsing the Word docs
 function cleanText(text: string) {
@@ -13,7 +15,7 @@ function cleanText(text: string) {
     .replace(/\uFFFD/g, ''); // strip any raw replacement character
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.drrrbpaincare.com';
   
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -65,5 +67,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticRoutes, ...conditionRoutes];
+  let blogRoutes: MetadataRoute.Sitemap = [];
+  try {
+    await connectDB();
+    const dbPosts = await BlogPost.find({ published: true }).lean();
+    blogRoutes = dbPosts.map((post: any) => {
+      const slug = post.slug || slugify(post.title);
+      return {
+        url: `${baseUrl}/blog/${slug}`,
+        lastModified: post.updatedAt || new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      };
+    });
+  } catch (error) {
+    console.error('Failed to generate blog sitemap routes:', error);
+  }
+
+  return [...staticRoutes, ...conditionRoutes, ...blogRoutes];
 }
