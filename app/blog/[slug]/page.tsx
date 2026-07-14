@@ -3,20 +3,32 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronLeft, Calendar, Activity, BookOpen } from 'lucide-react';
 import Navbar from '@/components/Navbar';
-import blogPostsData from '@/lib/data/blog-posts.json';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { 
-  faArrowRight, faExclamationTriangle, faCircleCheck, faUserDoctor 
-} from '@fortawesome/free-solid-svg-icons';
+import { faUserDoctor } from '@fortawesome/free-solid-svg-icons';
 import BlogProgressHelperClient from './BlogProgressHelperClient';
+import connectDB from '@/lib/db';
+import BlogPost from '@/lib/models/BlogPost';
+import { slugify } from '@/lib/utils';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+async function getPostBySlug(slug: string) {
+  await connectDB();
+  // 1. Try finding by slug field
+  let post = await BlogPost.findOne({ slug, published: true }).lean();
+  if (post) return post;
+
+  // 2. Fallback: find all published posts and slugify their titles in memory
+  const allPosts = await BlogPost.find({ published: true }).lean();
+  post = allPosts.find((p: any) => slugify(p.title) === slug) || null;
+  return post;
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = blogPostsData.find((p) => p.slug === slug);
+  const post = await getPostBySlug(slug);
   
   if (!post) {
     return {
@@ -25,22 +37,29 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: post.metaTitle,
-    description: post.metaDescription,
+    title: `${post.title} | Dr. RRB Pain Care Blog`,
+    description: post.excerpt,
     alternates: { canonical: `/blog/${slug}` },
     openGraph: { url: `/blog/${slug}`, type: 'article' },
   };
 }
 
 export async function generateStaticParams() {
-  return blogPostsData.map((p) => ({
-    slug: p.slug,
-  }));
+  try {
+    await connectDB();
+    const posts = await BlogPost.find({ published: true }).lean();
+    return posts.map((p: any) => ({
+      slug: p.slug || slugify(p.title),
+    }));
+  } catch (e) {
+    console.error('Failed to generate static params for blog:', e);
+    return [];
+  }
 }
 
 export default async function BlogDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = blogPostsData.find((p) => p.slug === slug);
+  const post = await getPostBySlug(slug);
 
   if (!post) {
     return (
@@ -59,6 +78,9 @@ export default async function BlogDetailPage({ params }: PageProps) {
       </main>
     );
   }
+
+  // Cast lean document fields to clean strings
+  const accentColor = post.accentColor || '#0F52BA';
 
   return (
     <main className="min-h-screen bg-[#F8FAFC] font-jakarta relative">
@@ -107,98 +129,10 @@ export default async function BlogDetailPage({ params }: PageProps) {
             
             {/* Left Column: Article Body */}
             <article className="lg:col-span-8 bg-white rounded-3xl border border-slate-200/60 p-6 sm:p-10 shadow-[0_5px_20px_rgba(0,0,0,0.015)] space-y-5">
-              {/* Feature Image */}
-              <div className="relative h-64 sm:h-96 rounded-2xl overflow-hidden mb-8 border border-slate-100">
-                <Image 
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="space-y-4">
-                {post.content.map((para, idx) => {
-                  let cleanTextStr = para.trim();
-
-                  // 👉 Guideline block
-                  if (cleanTextStr.startsWith('👉')) {
-                    cleanTextStr = cleanTextStr.replace(/^👉\s*/, '');
-                    return (
-                      <div 
-                        key={idx} 
-                        className="my-5 p-5 bg-gradient-to-r from-blue-50/80 to-indigo-50/30 border-l-4 border-[#0F52BA] rounded-r-2xl shadow-[0_4px_20px_rgba(15,82,186,0.02)] flex gap-4 items-start"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-blue-100/80 flex items-center justify-center text-[#0F52BA] shrink-0 mt-0.5 shadow-sm">
-                          <FontAwesomeIcon icon={faArrowRight} className="w-3.5 h-3.5" />
-                        </div>
-                        <div className="flex-1">
-                          <p className="text-[10px] font-black uppercase tracking-wider text-[#0F52BA] mb-0.5">Key Insight</p>
-                          <p className="text-sm sm:text-base leading-relaxed text-[#0a2850]/90 font-medium">{cleanTextStr}</p>
-                        </div>
-                      </div>
-                    );
-                  }
-
-                  // ⚠️ Warning block
-                  if (cleanTextStr.startsWith('⚠️')) {
-                    cleanTextStr = cleanTextStr.replace(/^⚠️\s*/, '');
-                    return (
-                      <div 
-                        key={idx} 
-                        className="my-5 p-5 bg-gradient-to-r from-amber-50/80 to-yellow-50/30 border-l-4 border-amber-500 rounded-r-2xl shadow-[0_4px_20px_rgba(245,158,11,0.02)] flex gap-4 items-start"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-amber-100/80 flex items-center justify-center text-amber-600 shrink-0 mt-0.5 shadow-sm">
-                          <FontAwesomeIcon icon={faExclamationTriangle} className="w-3.5 h-3.5" />
-                        </div>
-                        <div className="flex-1">
-                          <p className="text-[10px] font-black uppercase tracking-wider text-amber-700 mb-0.5">Important Warning</p>
-                          <p className="text-sm sm:text-base leading-relaxed text-amber-950/90 font-semibold">{cleanTextStr}</p>
-                        </div>
-                      </div>
-                    );
-                  }
-
-                  // Bullets
-                  const isBullet = cleanTextStr.startsWith('•') || cleanTextStr.startsWith('-');
-                  if (isBullet) {
-                    return (
-                      <div 
-                        key={idx} 
-                        className="flex gap-3 text-sm sm:text-base text-slate-700 bg-slate-50/60 hover:bg-blue-50/20 border border-slate-100/80 hover:border-blue-100/50 p-4 rounded-xl transition-all duration-300 group"
-                      >
-                        <div className="w-5 h-5 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0F52BA] shrink-0 mt-0.5 group-hover:bg-[#0F52BA] group-hover:text-white transition-colors duration-300">
-                          <FontAwesomeIcon icon={faCircleCheck} className="w-2.5 h-2.5" />
-                        </div>
-                        <span className="leading-relaxed font-medium">{cleanTextStr.replace(/^[•-]\s*/, '')}</span>
-                      </div>
-                    );
-                  }
-
-                  // H2 Header
-                  const isHeader = cleanTextStr.length < 80 && cleanTextStr.endsWith(':');
-                  if (isHeader) {
-                    return (
-                      <h2 
-                        key={idx} 
-                        className="text-lg sm:text-xl font-black text-[#0a2850] tracking-tight pt-4 pb-2 border-b border-slate-100 flex items-center gap-2"
-                      >
-                        <span className="w-1.5 h-4 rounded-full bg-[#0F52BA]"></span>
-                        {cleanTextStr.replace(/:$/, '')}
-                      </h2>
-                    );
-                  }
-
-                  return (
-                    <p 
-                      key={idx} 
-                      className="text-sm sm:text-base leading-relaxed text-slate-600 font-medium"
-                    >
-                      {cleanTextStr}
-                    </p>
-                  );
-                })}
-              </div>
+              <div 
+                className="article-body text-slate-700 leading-relaxed text-base space-y-4"
+                dangerouslySetInnerHTML={{ __html: post.content }}
+              />
 
               {/* Author footer */}
               <div className="border-t border-slate-100 pt-8 mt-12 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
@@ -220,7 +154,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
             {/* Right Column: Sticky CTA Sidebar */}
             <aside className="lg:col-span-4 space-y-6 sticky top-24">
-              <div className="bg-[#0a2850] border-t-4 border-[#FFFF99] rounded-3xl p-6 text-white shadow-lg relative overflow-hidden group">
+              <div className="bg-[#0a2850] border-t-4 rounded-3xl p-6 text-white shadow-lg relative overflow-hidden group"
+                style={{ borderTopColor: accentColor }}>
                 <div className="absolute inset-0 z-0">
                   <div className="absolute top-0 right-0 w-[150px] h-[150px] bg-[#0F52BA] rounded-full blur-[50px] opacity-35"></div>
                 </div>
@@ -259,6 +194,19 @@ export default async function BlogDetailPage({ params }: PageProps) {
           </div>
         </div>
       </section>
+
+      <style>{`
+        .article-body h1 { font-size: 1.75rem; font-weight: 800; margin: 1.5rem 0 0.75rem; color: #0a2850; line-height: 1.2; }
+        .article-body h2 { font-size: 1.4rem; font-weight: 700; margin: 1.3rem 0 0.6rem; color: #0a2850; line-height: 1.25; }
+        .article-body h3 { font-size: 1.2rem; font-weight: 600; margin: 1.1rem 0 0.5rem; color: #0a2850; line-height: 1.3; }
+        .article-body p { margin: 0.8rem 0; line-height: 1.7; color: #475569; }
+        .article-body ul { list-style: disc; padding-left: 1.5rem; margin: 0.8rem 0; }
+        .article-body ol { list-style: decimal; padding-left: 1.5rem; margin: 0.8rem 0; }
+        .article-body blockquote { border-left: 4px solid #0F52BA; padding-left: 1rem; color: #64748b; font-style: italic; margin: 1rem 0; background: #f8fafc; padding: 0.75rem 1rem; border-radius: 0 0.5rem 0.5rem 0; }
+        .article-body strong { color: #0a2850; font-weight: 700; }
+        .article-body img { max-width: 100%; height: auto; border-radius: 1rem; margin: 1.5rem 0; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .article-body a { color: #0F52BA; text-decoration: underline; font-weight: 600; }
+      `}</style>
     </main>
   );
 }

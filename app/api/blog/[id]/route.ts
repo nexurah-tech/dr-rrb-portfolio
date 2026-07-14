@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/db';
 import BlogPost from '@/lib/models/BlogPost';
+import { slugify } from '@/lib/utils';
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -29,6 +30,18 @@ export async function PUT(req: NextRequest, { params }: Params) {
     }
 
     await connectDB();
+
+    if (data.title) {
+      const baseSlug = slugify(data.title);
+      let finalSlug = baseSlug;
+      let count = 1;
+      while (await BlogPost.findOne({ slug: finalSlug, _id: { $ne: id } })) {
+        finalSlug = `${baseSlug}-${count}`;
+        count++;
+      }
+      data.slug = finalSlug;
+    }
+
     const post = await BlogPost.findByIdAndUpdate(id, data, { new: true });
     if (!post) return NextResponse.json({ success: false, error: 'Post not found' }, { status: 404 });
     return NextResponse.json({ success: true, post });

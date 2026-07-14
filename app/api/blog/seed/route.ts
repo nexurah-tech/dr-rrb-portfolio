@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import connectDB from '@/lib/db';
 import BlogPost from '@/lib/models/BlogPost';
+import { slugify } from '@/lib/utils';
 
 const samplePosts = [
   {
@@ -58,7 +59,11 @@ export async function GET(req: Request) {
     
     // Clear and insert
     await BlogPost.deleteMany({});
-    await BlogPost.insertMany(samplePosts);
+    const postsToInsert = samplePosts.map(p => ({
+      ...p,
+      slug: slugify(p.title)
+    }));
+    await BlogPost.insertMany(postsToInsert);
 
     return NextResponse.json({ success: true, message: 'Database seeded with sample blogs' });
   } catch (error) {

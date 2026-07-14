@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/db';
 import BlogPost from '@/lib/models/BlogPost';
+import { slugify } from '@/lib/utils';
 
 // GET posts.
 // Public callers get published posts only. Admins (valid passkey header) get all posts, drafts included.
@@ -29,6 +30,17 @@ export async function POST(req: NextRequest) {
     }
 
     await connectDB();
+    
+    // Generate unique slug
+    const baseSlug = slugify(data.title);
+    let finalSlug = baseSlug;
+    let count = 1;
+    while (await BlogPost.findOne({ slug: finalSlug })) {
+      finalSlug = `${baseSlug}-${count}`;
+      count++;
+    }
+    data.slug = finalSlug;
+
     const post = await BlogPost.create(data);
     return NextResponse.json({ success: true, post }, { status: 201 });
   } catch (error) {

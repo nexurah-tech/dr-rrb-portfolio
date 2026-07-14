@@ -3,6 +3,7 @@ import mongoose, { Schema, model, models } from 'mongoose';
 const BlogPostSchema = new Schema(
   {
     title: { type: String, required: true },
+    slug: { type: String, unique: true },
     category: { type: String, required: true, default: 'General' },
     excerpt: { type: String, required: true },
     content: { type: String, required: true },
