@@ -45,24 +45,44 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div className="md:col-span-2 space-y-6">
-            <h3 className="text-[#FFFF99] text-[10px] font-black uppercase tracking-[0.2em]">Quick Navigation</h3>
-            <ul className="space-y-2.5">
-              {[
-                { name: 'Home', href: '/' },
-                { name: 'Conditions Treated', href: '/conditions-treated' },
-                { name: 'Education', href: '/education' },
-                { name: 'Experience', href: '/experience' },
-                { name: 'Blog', href: '/blog' },
-                { name: 'Book Appointment', href: '/appointments' },
-              ].map((link) => (
-                <li key={link.name}>
-                  <a href={link.href} className="text-white/50 text-[12px] hover:text-[#FFFF99] transition-colors duration-200 flex items-center gap-2 group">
-                    <span className="w-1.5 h-[1px] bg-[#FFFF99]/30 group-hover:w-3 transition-all" />
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div>
+              <h3 className="text-[#FFFF99] text-[10px] font-black uppercase tracking-[0.2em] mb-4">Quick Navigation</h3>
+              <ul className="space-y-2.5">
+                {[
+                  { name: 'Home', href: '/' },
+                  { name: 'Conditions Treated', href: '/conditions-treated' },
+                  { name: 'Education', href: '/education' },
+                  { name: 'Experience', href: '/experience' },
+                  { name: 'Blog', href: '/blog' },
+                  { name: 'Book Appointment', href: '/appointments' },
+                ].map((link) => (
+                  <li key={link.name}>
+                    <a href={link.href} className="text-white/50 text-[12px] hover:text-[#FFFF99] transition-colors duration-200 flex items-center gap-2 group">
+                      <span className="w-1.5 h-[1px] bg-[#FFFF99]/30 group-hover:w-3 transition-all" />
+                      {link.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            
+            <div className="pt-2">
+              <h3 className="text-[#FFFF99] text-[10px] font-black uppercase tracking-[0.2em] mb-4">Locations Served</h3>
+              <ul className="space-y-2.5">
+                {[
+                  { name: 'Tambaram', href: '/locations/tambaram' },
+                  { name: 'Kattankulathur', href: '/locations/kattankulathur' },
+                  { name: 'Oragadam', href: '/locations/oragadam' },
+                ].map((link) => (
+                  <li key={link.name}>
+                    <a href={link.href} className="text-white/50 text-[12px] hover:text-[#FFFF99] transition-colors duration-200 flex items-center gap-2 group">
+                      <span className="w-1.5 h-[1px] bg-[#FFFF99]/30 group-hover:w-3 transition-all" />
+                      {link.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Contact Column */}
