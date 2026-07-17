@@ -3,6 +3,7 @@ import conditionsData from '@/lib/data/conditions.json';
 import { slugify } from '@/lib/utils';
 import connectDB from '@/lib/db';
 import BlogPost from '@/lib/models/BlogPost';
+import locationsData from '@/lib/data/locations.json';
 
 // Helper to clean up those mojibake artifacts from parsing the Word docs
 function cleanText(text: string) {
@@ -84,5 +85,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error('Failed to generate blog sitemap routes:', error);
   }
 
-  return [...staticRoutes, ...conditionRoutes, ...blogRoutes];
+  const locationRoutes: MetadataRoute.Sitemap = locationsData.map((loc) => ({
+    url: `${baseUrl}/locations/${loc.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...conditionRoutes, ...locationRoutes, ...blogRoutes];
 }
