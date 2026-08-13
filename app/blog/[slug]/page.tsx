@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
+import { notFound } from 'next/navigation';
 import { ChevronLeft, Calendar, Activity, BookOpen } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -9,6 +10,7 @@ import BlogProgressHelperClient from './BlogProgressHelperClient';
 import connectDB from '@/lib/db';
 import BlogPost from '@/lib/models/BlogPost';
 import { slugify } from '@/lib/utils';
+import { generateSeoMetadata, getSiteUrl } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -36,12 +38,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  return {
+  const defaultMeta: Metadata = {
     title: `${post.title} | Dr. RRB Pain Care Blog`,
     description: post.excerpt,
     alternates: { canonical: `/blog/${slug}` },
     openGraph: { url: `/blog/${slug}`, type: 'article' },
   };
+
+  return generateSeoMetadata({ path: `/blog/${slug}`, defaultMetadata: defaultMeta });
 }
 
 export async function generateStaticParams() {
@@ -62,28 +66,44 @@ export default async function BlogDetailPage({ params }: PageProps) {
   const post = await getPostBySlug(slug);
 
   if (!post) {
-    return (
-      <main className="min-h-screen bg-slate-50 font-jakarta flex flex-col items-center justify-center p-4">
-        <Navbar variant="solid" />
-        <div className="text-center pt-20">
-          <h1 className="text-2xl font-bold text-slate-900 mb-4">Article Not Found</h1>
-          <Link 
-            href="/blog" 
-            className="text-[#0F52BA] hover:underline flex items-center justify-center gap-2 font-bold"
-          >
-            <ChevronLeft className="w-5 h-5" />
-            Back to Journal
-          </Link>
-        </div>
-      </main>
-    );
+    notFound();
   }
 
-  // Cast lean document fields to clean strings
+  const siteUrl = getSiteUrl();
   const accentColor = post.accentColor || '#0F52BA';
+
+  const blogJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    url: `${siteUrl}/blog/${slug}`,
+    datePublished: post.date || post.createdAt,
+    author: {
+      '@type': 'Person',
+      name: 'Dr. RajaRajan Balasubramanian',
+      jobTitle: 'Interventional Pain Specialist',
+      worksFor: {
+        '@type': 'MedicalClinic',
+        name: 'Dr. RRB Pain Care',
+      },
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Dr. RRB Pain Care',
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteUrl}/assets/logo-3.jpeg`,
+      },
+    },
+  };
 
   return (
     <main className="min-h-screen bg-[#F8FAFC] font-jakarta relative">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
+      />
       <Navbar variant="solid" />
 
       {/* Reading Progress Indicator */}

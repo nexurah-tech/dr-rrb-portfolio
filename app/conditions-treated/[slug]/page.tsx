@@ -1,15 +1,13 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
-import { ChevronLeft } from 'lucide-react';
-import Navbar from '@/components/Navbar';
+import { notFound } from 'next/navigation';
 import conditionsDataParams from '@/lib/data/conditions.json';
 import { slugify } from '@/lib/utils';
 import ConditionDetailClient, { RawCondition } from './ConditionDetailClient';
 import conditionsMetadata from '@/lib/data/conditions-metadata.json';
+import { generateSeoMetadata, getSiteUrl } from '@/lib/seo';
 
 const rawConditions = conditionsDataParams as RawCondition[];
 
-// Helper to clean up those mojibake artifacts from parsing the Word docs
 function cleanText(text: string) {
   return text
     .replace(/\?o/g, '"')
@@ -17,7 +15,7 @@ function cleanText(text: string) {
     .replace(/\?T/g, "'")
     .replace(/\?"/g, "-")
     .replace(/dY`%/g, '• ')
-    .replace(/\uFFFD/g, ''); // strip any raw replacement character
+    .replace(/\uFFFD/g, '');
 }
 
 interface PageProps {
@@ -30,29 +28,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   
   if (!condition) {
     return {
-      title: 'Condition Not Found | Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA)',
+      title: 'Condition Not Found | Dr. RajaRajan Balasubramanian',
     };
   }
 
   const title = cleanText(condition.title);
-  
-  // Use custom metadata if available
   const customMeta = (conditionsMetadata as any)[slug];
-  if (customMeta) {
-    return {
-      title: customMeta.title,
-      description: customMeta.description,
-      alternates: { canonical: `/conditions-treated/${slug}` },
-      openGraph: { url: `/conditions-treated/${slug}` },
-    };
-  }
 
-  return {
-    title: `${title} Treatment | Pain Specialist Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA) Chennai`,
-    description: `Specialized non-surgical treatment for ${title}. Learn about symptoms, causes, and advanced interventional care with Dr. RajaRajan Balasubramanian, MBBS, MD, DNB, FNB(Pain Medicine), FIPM, FIPP(WIP,USA), DABRM(USA).`,
+  const defaultMeta: Metadata = {
+    title: customMeta?.title || `${title} Treatment | Pain Specialist Dr. RajaRajan Balasubramanian Chennai`,
+    description: customMeta?.description || `Specialized non-surgical treatment for ${title}. Learn about symptoms, causes, and advanced interventional care with Dr. RajaRajan Balasubramanian.`,
     alternates: { canonical: `/conditions-treated/${slug}` },
     openGraph: { url: `/conditions-treated/${slug}` },
   };
+
+  return generateSeoMetadata({ path: `/conditions-treated/${slug}`, defaultMetadata: defaultMeta });
 }
 
 export async function generateStaticParams() {
@@ -66,22 +56,36 @@ export default async function ConditionDetailPage({ params }: PageProps) {
   const condition = rawConditions.find(c => slugify(cleanText(c.title)) === slug);
 
   if (!condition) {
-    return (
-      <main className="min-h-screen bg-slate-50 font-jakarta flex flex-col items-center justify-center p-4">
-        <Navbar variant="solid" />
-        <div className="text-center pt-20">
-          <h1 className="text-2xl font-bold text-slate-900 mb-4">Condition Not Found</h1>
-          <Link 
-            href="/conditions-treated" 
-            className="text-[#0F52BA] hover:underline flex items-center justify-center gap-2 font-bold"
-          >
-            <ChevronLeft className="w-5 h-5" />
-            Back to All Conditions
-          </Link>
-        </div>
-      </main>
-    );
+    notFound();
   }
 
-  return <ConditionDetailClient condition={condition} />;
+  const siteUrl = getSiteUrl();
+  const cleanTitle = cleanText(condition.title);
+
+  const conditionJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    name: `${cleanTitle} Non-Surgical Treatment`,
+    description: `Non-surgical treatment for ${cleanTitle} by Interventional Pain Specialist Dr. RajaRajan Balasubramanian.`,
+    url: `${siteUrl}/conditions-treated/${slug}`,
+    about: {
+      '@type': 'MedicalCondition',
+      name: cleanTitle,
+    },
+    author: {
+      '@type': 'Person',
+      name: 'Dr. RajaRajan Balasubramanian',
+      jobTitle: 'Interventional Pain Specialist',
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(conditionJsonLd) }}
+      />
+      <ConditionDetailClient condition={condition} />
+    </>
+  );
 }

@@ -37,8 +37,12 @@ const ibmPlexSans = IBM_Plex_Sans({
   variable: '--font-ibm',
 });
 
+import { getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.drrrbpaincare.com/'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'Interventional Pain Specialist Chennai | Dr. RRB',
     template: '%s | Dr. RRB Pain Care'

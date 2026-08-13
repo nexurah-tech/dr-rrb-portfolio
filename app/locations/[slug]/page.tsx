@@ -1,9 +1,8 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
-import { ChevronLeft } from 'lucide-react';
-import Navbar from '@/components/Navbar';
+import { notFound } from 'next/navigation';
 import locationsData from '@/lib/data/locations.json';
 import LocationDetailClient from './LocationDetailClient';
+import { generateSeoMetadata, getSiteUrl } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -19,7 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  return {
+  const defaultMeta: Metadata = {
     title: location.metaTitle,
     description: location.metaDescription,
     alternates: { canonical: `/locations/${slug}` },
@@ -29,6 +28,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: location.metaDescription
     },
   };
+
+  return generateSeoMetadata({ path: `/locations/${slug}`, defaultMetadata: defaultMeta });
 }
 
 export async function generateStaticParams() {
@@ -42,22 +43,35 @@ export default async function LocationDetailPage({ params }: PageProps) {
   const location = locationsData.find(loc => loc.slug === slug);
 
   if (!location) {
-    return (
-      <main className="min-h-screen bg-slate-50 font-sans flex flex-col items-center justify-center p-4">
-        <Navbar variant="solid" />
-        <div className="text-center pt-20">
-          <h1 className="text-2xl font-bold text-slate-900 mb-4">Location Not Found</h1>
-          <Link 
-            href="/" 
-            className="text-[#0F52BA] hover:underline flex items-center justify-center gap-2 font-bold"
-          >
-            <ChevronLeft className="w-5 h-5" />
-            Back to Home
-          </Link>
-        </div>
-      </main>
-    );
+    notFound();
   }
 
-  return <LocationDetailClient location={location} />;
+  const siteUrl = getSiteUrl();
+
+  const locationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalClinic',
+    name: `Dr. RRB Pain Care — ${location.name}`,
+    description: location.metaDescription,
+    url: `${siteUrl}/locations/${slug}`,
+    telephone: '+919677375851',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '1/164, GST Rd, Singaperumal Koil',
+      addressLocality: location.name,
+      addressRegion: 'Tamil Nadu',
+      addressCountry: 'IN',
+    },
+    areaServed: location.areaServed,
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(locationJsonLd) }}
+      />
+      <LocationDetailClient location={location} />
+    </>
+  );
 }
