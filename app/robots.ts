@@ -1,6 +1,9 @@
 import { MetadataRoute } from 'next';
+import { getSiteUrl } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
+  const siteUrl = getSiteUrl();
+
   return {
     rules: [
       {
@@ -9,6 +12,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/admin/',
           '/blog-admin/',
+          '/api/',
         ],
       },
       {
@@ -16,6 +20,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
     ],
-    sitemap: 'https://www.drrrbpaincare.com/sitemap.xml',
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }
