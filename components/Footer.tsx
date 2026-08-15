@@ -3,6 +3,7 @@
 import React from 'react';
 import { Linkedin, Facebook, Instagram, Mail, Phone, MapPin, Clock } from 'lucide-react';
 import Image from 'next/image';
+import locationsData from '@/lib/data/locations.json';
 
 
 const Footer = () => {
@@ -69,11 +70,7 @@ const Footer = () => {
             <div className="pt-2">
               <h3 className="text-[#FFFF99] text-[10px] font-black uppercase tracking-[0.2em] mb-4">Locations Served</h3>
               <ul className="space-y-2.5">
-                {[
-                  { name: 'Tambaram', href: '/locations/tambaram' },
-                  { name: 'Kattankulathur', href: '/locations/kattankulathur' },
-                  { name: 'Oragadam', href: '/locations/oragadam' },
-                ].map((link) => (
+                {locationsData.map((loc) => ({ name: loc.name, href: `/locations/${loc.slug}` })).map((link) => (
                   <li key={link.name}>
                     <a href={link.href} className="text-white/50 text-[12px] hover:text-[#FFFF99] transition-colors duration-200 flex items-center gap-2 group">
                       <span className="w-1.5 h-[1px] bg-[#FFFF99]/30 group-hover:w-3 transition-all" />

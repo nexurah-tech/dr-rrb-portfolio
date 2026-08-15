@@ -4,7 +4,9 @@
     "name": "Tambaram",
     "metaTitle": "Pain Specialist Near Tambaram | Dr. RRB GST Road",
     "metaDescription": "Looking for a pain specialist near Tambaram? Dr. RRB Pain Care on GST Road, Singaperumal Koil offers advanced non-surgical treatment. Book today.",
-    "areaServed": ["Tambaram"],
+    "areaServed": [
+      "Tambaram"
+    ],
     "commuteInfo": {
       "time": "25–30 Mins",
       "route": "GST Road (NH 32) Southbound",
@@ -30,37 +32,58 @@
           "h3": "Low Back Pain and Sciatica",
           "text": "Tambaram's older residential population, combined with a significant proportion of patients commuting daily into central Chennai for work, makes chronic low back pain and sciatica among the most common reasons for consultation. Whether the cause is a disc herniation, facet joint arthritis, or myofascial trigger points, precise diagnosis and targeted treatment — rather than another round of generic physiotherapy — is what consistently brings Tambaram patients to Singaperumal Koil.",
           "links": [
-            { "text": "Low Back Pain", "url": "/conditions-treated/low-back-pain" },
-            { "text": "Sciatica", "url": "/conditions-treated/sciatica" }
+            {
+              "text": "Low Back Pain",
+              "url": "/conditions-treated/low-back-pain"
+            },
+            {
+              "text": "Sciatica",
+              "url": "/conditions-treated/sciatica"
+            }
           ]
         },
         {
           "h3": "Knee Osteoarthritis",
           "text": "A well-established older demographic across Tambaram means knee arthritis is a frequent presenting complaint — and many patients arrive having already been told a knee replacement is their only option. PRP, BMAC stem cell therapy, and genicular nerve RF ablation offer a graded, evidence-matched alternative for appropriately selected patients.",
           "links": [
-            { "text": "Knee OA", "url": "/conditions-treated/knee-oa" }
+            {
+              "text": "Knee OA",
+              "url": "/conditions-treated/knee-oa"
+            }
           ]
         },
         {
           "h3": "Frozen Shoulder",
           "text": "Diabetes prevalence across the Tambaram and wider Kancheepuram district population makes diabetic frozen shoulder a recurring presentation — a condition that, left to its natural course, can take 1 to 3 years to resolve. Ultrasound-guided hydrodistension at Dr. RRB Pain Care compresses that timeline significantly.",
           "links": [
-            { "text": "Frozen Shoulder", "url": "/conditions-treated/frozen-shoulder" }
+            {
+              "text": "Frozen Shoulder",
+              "url": "/conditions-treated/frozen-shoulder"
+            }
           ]
         },
         {
           "h3": "Neck Pain and Cervical Spondylosis",
           "text": "Older patients across Tambaram frequently present with longstanding cervical spondylosis that has been managed with physiotherapy alone — without ever being assessed for facet joint involvement, which often responds far better to targeted medial branch block and radiofrequency ablation.",
           "links": [
-            { "text": "Neck Pain", "url": "/conditions-treated/neck-pain" }
+            {
+              "text": "Neck Pain",
+              "url": "/conditions-treated/neck-pain"
+            }
           ]
         },
         {
           "h3": "Tailbone Pain and Vascular Leg Pain",
           "text": "A smaller but consistent group of patients from Tambaram present with coccydynia following a fall, or with claudication-pattern leg pain on walking — both conditions requiring the kind of precise, image-guided diagnostic and procedural approach available at Dr. RRB Pain Care.",
           "links": [
-            { "text": "Tailbone Pain", "url": "/conditions-treated/tail-bone-pain" },
-            { "text": "Vascular Pain", "url": "/conditions-treated/vascular-pain" }
+            {
+              "text": "Tailbone Pain",
+              "url": "/conditions-treated/tail-bone-pain"
+            },
+            {
+              "text": "Vascular Pain",
+              "url": "/conditions-treated/vascular-pain"
+            }
           ]
         }
       ]
@@ -125,7 +148,10 @@
     "name": "Kattankulathur",
     "metaTitle": "Pain Specialist Near Kattankulathur | Dr. RRB GST Road",
     "metaDescription": "Pain specialist near Kattankulathur and SRM University? Dr. RRB Pain Care on GST Road, Singaperumal Koil offers advanced non-surgical care. Book today.",
-    "areaServed": ["Kattankulathur", "Potheri"],
+    "areaServed": [
+      "Kattankulathur",
+      "Potheri"
+    ],
     "commuteInfo": {
       "time": "10–15 Mins",
       "route": "GST Road (NH 32) Southbound",
@@ -150,36 +176,54 @@
           "h3": "Text Neck and Neck Pain",
           "text": "SRM University students and IT professionals across Kattankulathur spend extended hours on laptops, mobile phones, and screens — making text neck syndrome and the resulting cervical strain among the most common presenting conditions in this age group. Left unaddressed, this progresses into earlier-than-expected cervical spondylosis.",
           "links": [
-            { "text": "Neck Pain", "url": "/conditions-treated/neck-pain" }
+            {
+              "text": "Neck Pain",
+              "url": "/conditions-treated/neck-pain"
+            }
           ]
         },
         {
           "h3": "Carpal Tunnel Syndrome and Tennis Elbow",
           "text": "The same IT-heavy demographic, combined with gym and racquet sport activity common among the university and young professional population, drives a high rate of repetitive strain conditions — carpal tunnel syndrome from sustained keyboard and mouse use, and tennis elbow from gym training and sport.",
           "links": [
-            { "text": "Carpal Tunnel Syndrome", "url": "/conditions-treated/carpal-tunnel-syndrome" },
-            { "text": "Tennis Elbow", "url": "/conditions-treated/tennis-elbow" }
+            {
+              "text": "Carpal Tunnel Syndrome",
+              "url": "/conditions-treated/carpal-tunnel-syndrome"
+            },
+            {
+              "text": "Tennis Elbow",
+              "url": "/conditions-treated/tennis-elbow"
+            }
           ]
         },
         {
           "h3": "Rotator Cuff Tears and Sports Injuries",
           "text": "Cricket, badminton, and gym-based training are widespread across the Kattankulathur sporting community, making rotator cuff tears and shoulder overuse injuries a frequent reason for consultation — particularly among patients wanting a fast, non-surgical return to sport via ultrasound-guided PRP.",
           "links": [
-            { "text": "Rotator Cuff Tear", "url": "/conditions-treated/rotator-cuff-tear" }
+            {
+              "text": "Rotator Cuff Tear",
+              "url": "/conditions-treated/rotator-cuff-tear"
+            }
           ]
         },
         {
           "h3": "ACL and Ligament Injuries",
           "text": "Active students and young professionals involved in football, cricket fielding, and recreational sport across the Kattankulathur campus and surrounding grounds present regularly with knee ligament injuries — many of which, when partial tears, can be managed with PRP or BMAC rather than surgery.",
           "links": [
-            { "text": "ACL Ligament Injury", "url": "/conditions-treated/acl-ligament-injury" }
+            {
+              "text": "ACL Ligament Injury",
+              "url": "/conditions-treated/acl-ligament-injury"
+            }
           ]
         },
         {
           "h3": "De Quervain's Tenosynovitis (\"Mommy Wrist\")",
           "text": "A growing number of young mothers across the Kattankulathur residential corridor present with thumb-side wrist pain following childbirth — a condition that responds extremely well to ultrasound-guided treatment.",
           "links": [
-            { "text": "De Quervain's Tenosynovitis", "url": "/conditions-treated/de-quervains-tenosynovitis" }
+            {
+              "text": "De Quervain's Tenosynovitis",
+              "url": "/conditions-treated/de-quervains-tenosynovitis"
+            }
           ]
         }
       ]
@@ -244,7 +288,9 @@
     "name": "Oragadam",
     "metaTitle": "Pain Specialist Near Oragadam | Dr. RRB GST Road",
     "metaDescription": "Pain specialist near Oragadam Industrial Corridor? Dr. RRB Pain Care on GST Road, Singaperumal Koil treats occupational pain conditions. Book today.",
-    "areaServed": ["Oragadam"],
+    "areaServed": [
+      "Oragadam"
+    ],
     "commuteInfo": {
       "time": "20–25 Mins",
       "route": "Connecting Road to GST Road",
@@ -269,39 +315,66 @@
           "h3": "Plantar Fasciitis and Heel Pain",
           "text": "Standing on hard concrete factory floors for 8 to 12 hour shifts is one of the strongest known risk factors for plantar fasciitis — and Oragadam factory workers represent the single most underserved patient population for this condition in the entire GST Road corridor. Ultrasound-guided PRP, delivered precisely to the point of fascia degeneration, offers meaningful relief where rest and footwear changes alone have failed.",
           "links": [
-            { "text": "Foot Pain & Plantar Fasciitis", "url": "/conditions-treated/foot-pain-plantar-fasciitis" },
-            { "text": "Heel Pain", "url": "/conditions-treated/heel-pain" }
+            {
+              "text": "Foot Pain & Plantar Fasciitis",
+              "url": "/conditions-treated/foot-pain-plantar-fasciitis"
+            },
+            {
+              "text": "Heel Pain",
+              "url": "/conditions-treated/heel-pain"
+            }
           ]
         },
         {
           "h3": "Low Back Pain and Myofascial Pain",
           "text": "Repetitive heavy lifting, sustained bending, and awkward postures at workstations are the dominant drivers of chronic low back pain and myofascial trigger points among Oragadam's manufacturing workforce — conditions frequently treated with generic rest advice rather than the targeted ultrasound-guided trigger point injection or intradiscal therapy that actually addresses the underlying source.",
           "links": [
-            { "text": "Low Back Pain", "url": "/conditions-treated/low-back-pain" },
-            { "text": "Low Back Pain & Myofascial Pain", "url": "/conditions-treated/low-back-pain-myofascial-pain" }
+            {
+              "text": "Low Back Pain",
+              "url": "/conditions-treated/low-back-pain"
+            },
+            {
+              "text": "Low Back Pain & Myofascial Pain",
+              "url": "/conditions-treated/low-back-pain-myofascial-pain"
+            }
           ]
         },
         {
           "h3": "Knee Osteoarthritis",
           "text": "Standing, climbing stairs, and operating heavy equipment across long shifts accelerates knee cartilage wear among Oragadam's industrial workforce, often presenting at an earlier age than typical age-related knee arthritis. PRP, BMAC, and genicular nerve RF ablation offer graded, non-surgical options matched to severity.",
           "links": [
-            { "text": "Knee OA", "url": "/conditions-treated/knee-oa" }
+            {
+              "text": "Knee OA",
+              "url": "/conditions-treated/knee-oa"
+            }
           ]
         },
         {
           "h3": "Shoulder Pain — Rotator Cuff and Frozen Shoulder",
           "text": "Repetitive overhead tasks across the Oragadam manufacturing plants place sustained load on the rotator cuff tendons, while diabetes prevalence in this working-age population also drives a significant rate of diabetic frozen shoulder.",
           "links": [
-            { "text": "Rotator Cuff Tear", "url": "/conditions-treated/rotator-cuff-tear" },
-            { "text": "Frozen Shoulder", "url": "/conditions-treated/frozen-shoulder" }
+            {
+              "text": "Rotator Cuff Tear",
+              "url": "/conditions-treated/rotator-cuff-tear"
+            },
+            {
+              "text": "Frozen Shoulder",
+              "url": "/conditions-treated/frozen-shoulder"
+            }
           ]
         },
         {
           "h3": "Trigger Finger and Carpal Tunnel Syndrome",
           "text": "Repetitive gripping of tools and machinery controls across the industrial corridor produces a recognisable pattern of hand and wrist conditions — trigger finger and carpal tunnel syndrome — both treated with precise ultrasound-guided injection at Dr. RRB Pain Care.",
           "links": [
-            { "text": "Trigger Finger", "url": "/conditions-treated/trigger-finger" },
-            { "text": "Carpal Tunnel Syndrome", "url": "/conditions-treated/carpal-tunnel-syndrome" }
+            {
+              "text": "Trigger Finger",
+              "url": "/conditions-treated/trigger-finger"
+            },
+            {
+              "text": "Carpal Tunnel Syndrome",
+              "url": "/conditions-treated/carpal-tunnel-syndrome"
+            }
           ]
         }
       ]
@@ -359,6 +432,622 @@
       "address": "Dr. RRB Pain Care 1/164, GST Road, Singaperumal Koil, Tamil Nadu 603204",
       "timings": "Monday to Saturday | 10 AM – 1 PM & 4 PM – 8 PM",
       "details": "20–25 minutes from the Oragadam Industrial Corridor via the GST Road"
+    }
+  },
+  {
+    "slug": "singaperumal-koil",
+    "name": "Singaperumal Koil",
+    "metaTitle": "Pain Specialist in Singaperumal Koil | Dr. RRB Pain Care",
+    "metaDescription": "Dr. RRB Pain Care is at 1/164, GST Road, Singaperumal Koil — advanced non-surgical, image-guided pain treatment. Mon–Sat, 10 AM–1 PM & 4–8 PM.",
+    "areaServed": [
+      "Singaperumal Koil",
+      "Maraimalai Nagar",
+      "Paranur"
+    ],
+    "commuteInfo": {
+      "time": "You Are Here",
+      "route": "1/164, GST Road (NH 32)",
+      "distance": "In Singaperumal Koil town",
+      "parking": "On-site Parking Available"
+    },
+    "hero": {
+      "h1": "Pain Management Specialist in Singaperumal Koil — Dr. RRB Pain Care, GST Road",
+      "subheadline": "Dr. RRB Pain Care is based right here on the GST Road at Singaperumal Koil — bringing advanced, image-guided interventional pain treatment to your doorstep, without the drive into central Chennai and without surgery in most cases."
+    },
+    "serving": {
+      "h2": "Your Local Interventional Pain Clinic in Singaperumal Koil",
+      "paragraphs": [
+        "Singaperumal Koil sits at the centre of one of Tamil Nadu's busiest industrial and residential corridors — with the Mahindra World City SEZ, the Maraimalai Nagar industrial estate, and a rapidly growing residential population all within a few kilometres. For years, patients here needing precise, image-guided pain treatment had to travel into central Chennai for it.",
+        "Dr. RRB Pain Care changes that. Located at 1/164, GST Road, Singaperumal Koil, the clinic offers the full spectrum of interventional pain medicine — ultrasound-guided injections, fluoroscopic epidural and nerve block procedures, radiofrequency ablation, and PRP/BMAC regenerative therapy — delivered by a FIPP and DABRM dual board-certified specialist.",
+        "For residents of Singaperumal Koil, Maraimalai Nagar, and Paranur, this means specialist assessment and same-day day-care procedures are now a short local trip rather than a full day lost to travel."
+      ]
+    },
+    "conditions": {
+      "h2": "The Conditions Most Commonly Treated for Singaperumal Koil Patients",
+      "items": [
+        {
+          "h3": "Low Back Pain and Sciatica",
+          "text": "Chronic low back pain and sciatica remain the single most common reason patients from Singaperumal Koil and Maraimalai Nagar consult the clinic — often after months of painkillers and generic physiotherapy. Precise diagnosis distinguishing disc, facet joint, and myofascial causes is what makes targeted treatment possible.",
+          "links": [
+            {
+              "text": "Low Back Pain",
+              "url": "/conditions-treated/low-back-pain"
+            },
+            {
+              "text": "Sciatica",
+              "url": "/conditions-treated/sciatica"
+            }
+          ]
+        },
+        {
+          "h3": "Knee Osteoarthritis",
+          "text": "Knee arthritis is a frequent presentation across the local older population, and many patients arrive having been told replacement surgery is the only remaining option. PRP, BMAC stem cell therapy, and genicular nerve radiofrequency ablation offer graded, evidence-matched alternatives for appropriately selected patients.",
+          "links": [
+            {
+              "text": "Knee OA",
+              "url": "/conditions-treated/knee-oa"
+            }
+          ]
+        },
+        {
+          "h3": "Frozen Shoulder and Shoulder Arthritis",
+          "text": "Diabetes prevalence across the Chengalpattu district population drives a high rate of diabetic frozen shoulder — a condition that can take one to three years to resolve on its own. Ultrasound-guided hydrodistension performed locally at Singaperumal Koil shortens that course substantially.",
+          "links": [
+            {
+              "text": "Frozen Shoulder",
+              "url": "/conditions-treated/frozen-shoulder"
+            },
+            {
+              "text": "Shoulder Joint Arthritis",
+              "url": "/conditions-treated/shoulder-joint-arthritis"
+            }
+          ]
+        },
+        {
+          "h3": "Neck Pain and Cervical Radiculopathy",
+          "text": "Desk-based work across the surrounding SEZ and industrial offices, combined with long two-wheeler commutes on the GST Road, produces a steady pattern of cervical spondylosis and radiating arm pain — frequently treated with medial branch blocks, radiofrequency ablation, or cervical epidural injection.",
+          "links": [
+            {
+              "text": "Neck Pain",
+              "url": "/conditions-treated/neck-pain"
+            },
+            {
+              "text": "Cervical Radiculopathy",
+              "url": "/conditions-treated/cervical-radiculopathy"
+            }
+          ]
+        },
+        {
+          "h3": "Heel Pain, Plantar Fasciitis and Trigger Finger",
+          "text": "Long standing hours and repetitive manual work across the local industrial workforce make plantar fasciitis, heel pain, and trigger finger recurring local presentations — all treated as precise, ultrasound-guided day procedures with minimal downtime.",
+          "links": [
+            {
+              "text": "Heel Pain",
+              "url": "/conditions-treated/heel-pain"
+            },
+            {
+              "text": "Foot Pain & Plantar Fasciitis",
+              "url": "/conditions-treated/foot-pain-plantar-fasciitis"
+            },
+            {
+              "text": "Trigger Finger",
+              "url": "/conditions-treated/trigger-finger"
+            }
+          ]
+        }
+      ]
+    },
+    "directions": {
+      "h2": "Finding Dr. RRB Pain Care in Singaperumal Koil",
+      "paragraphs": [
+        "The clinic is located at 1/164, GST Road, Singaperumal Koil, Tamil Nadu 603204 — directly off the main GST Road (NH 32), a short distance from the Singaperumal Koil railway station and the Mahindra World City junction. Dedicated on-site parking is available for cars and two-wheelers.",
+        "For local patients travelling by public transport, GST Road buses running toward Chengalpattu or Maraimalai Nagar stop within walking distance of the clinic, and the suburban railway line to Singaperumal Koil station makes the clinic accessible without a vehicle."
+      ]
+    },
+    "whyChooseUs": {
+      "h2": "Why Singaperumal Koil Patients Choose Dr. RRB Pain Care",
+      "items": [
+        {
+          "h3": "Specialist Interventional Pain Care, Locally Available",
+          "text": "Procedures that previously required a trip into central Chennai — fluoroscopy-guided epidurals, radiofrequency ablation, regenerative injections — are performed here on the GST Road, minutes from home."
+        },
+        {
+          "h3": "India's First Dual Board-Certified Pain Specialist",
+          "text": "Dr. RajaRajan Balasubramanian holds both the FIPP (Fellow of Interventional Pain Practice, World Institute of Pain, USA) and DABRM (American Board of Regenerative Medicine) certifications — placing him among fewer than five specialists in India to hold both simultaneously."
+        },
+        {
+          "h3": "Imaging-Guided Precision, Every Procedure",
+          "text": "Every injection, nerve block, and regenerative therapy procedure is performed under real-time ultrasound or fluoroscopic guidance — a standard not consistently available at general orthopaedic and physiotherapy clinics in the area."
+        }
+      ],
+      "credentials": [
+        "FIPP — Fellow of Interventional Pain Practice (WIP, USA)",
+        "DABRM — American Board of Regenerative Medicine Certified",
+        "MBBS, MD, DNB, FNB (Pain Medicine), FIPM",
+        "India's First Dual Board-Certified Pain Specialist"
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Where exactly is Dr. RRB Pain Care in Singaperumal Koil?",
+        "a": "The clinic is at 1/164, GST Road, Singaperumal Koil, Tamil Nadu 603204 — directly on the main GST Road (NH 32), close to the Mahindra World City junction, with on-site parking available."
+      },
+      {
+        "q": "What are the clinic timings?",
+        "a": "Dr. RRB Pain Care is open Monday to Saturday, 10 AM to 1 PM and 4 PM to 8 PM. Booking ahead by phone or WhatsApp is recommended to minimise waiting time."
+      },
+      {
+        "q": "Do I still need to travel to Chennai for procedures like epidurals or radiofrequency ablation?",
+        "a": "No. Fluoroscopy- and ultrasound-guided procedures including epidural injections, nerve blocks, radiofrequency ablation, and PRP or BMAC regenerative therapy are all performed at the Singaperumal Koil clinic as day procedures."
+      },
+      {
+        "q": "Can I reach the clinic without a car?",
+        "a": "Yes — the clinic is a short distance from Singaperumal Koil railway station, and GST Road buses running toward Maraimalai Nagar and Chengalpattu stop within walking distance."
+      }
+    ],
+    "finalCTA": {
+      "h2": "Advanced, Non-Surgical Pain Care — Right Here in Singaperumal Koil",
+      "address": "Dr. RRB Pain Care 1/164, GST Road, Singaperumal Koil, Tamil Nadu 603204",
+      "timings": "Monday to Saturday | 10 AM – 1 PM & 4 PM – 8 PM",
+      "details": "Located directly on the GST Road at Singaperumal Koil"
+    }
+  },
+  {
+    "slug": "guduvanchery",
+    "name": "Guduvanchery",
+    "metaTitle": "Pain Specialist Near Guduvanchery | Dr. RRB GST Road",
+    "metaDescription": "Pain specialist near Guduvanchery? Dr. RRB Pain Care on GST Road, Singaperumal Koil offers advanced non-surgical, image-guided treatment. Book today.",
+    "areaServed": [
+      "Guduvanchery",
+      "Urapakkam",
+      "Vandalur"
+    ],
+    "commuteInfo": {
+      "time": "15–20 Mins",
+      "route": "GST Road (NH 32) Southbound",
+      "distance": "12 km",
+      "parking": "On-site Parking Available"
+    },
+    "hero": {
+      "h1": "Pain Management Specialist Near Guduvanchery — Dr. RRB Pain Care, GST Road",
+      "subheadline": "A straight 15–20 minute run south down the GST Road from Guduvanchery brings you to advanced, image-guided interventional pain treatment — precise diagnosis and non-surgical procedures for the back, neck, knee, and shoulder pain that keeps returning."
+    },
+    "serving": {
+      "h2": "Trusted by Patients Across Guduvanchery and the GST Road Corridor",
+      "paragraphs": [
+        "Guduvanchery has grown rapidly from a transit town into one of the busiest residential belts on the GST Road, with a large population of IT professionals commuting toward Chennai and the OMR corridor, alongside long-settled families and an ageing local population.",
+        "That mix produces a distinctive pain profile — long-commute-driven low back and neck pain in younger working adults, and knee and shoulder arthritis in older residents. Both are frequently managed with painkillers and general physiotherapy long past the point where precise, image-guided intervention would have resolved the problem faster.",
+        "Dr. RRB Pain Care at Singaperumal Koil is a 15–20 minute drive from Guduvanchery, straight down the same GST Road residents already use daily — with patients also travelling in from Urapakkam and Vandalur along the same route."
+      ]
+    },
+    "conditions": {
+      "h2": "The Conditions Bringing Guduvanchery Patients to Dr. RRB Pain Care",
+      "items": [
+        {
+          "h3": "Low Back Pain and Sciatica",
+          "text": "Long daily commutes into Chennai and the OMR corridor — much of it seated in traffic or on a two-wheeler — make chronic low back pain and sciatica the leading reason Guduvanchery patients consult the clinic. Identifying whether the source is a disc, a facet joint, or myofascial trigger points is what determines whether treatment actually works.",
+          "links": [
+            {
+              "text": "Low Back Pain",
+              "url": "/conditions-treated/low-back-pain"
+            },
+            {
+              "text": "Sciatica",
+              "url": "/conditions-treated/sciatica"
+            }
+          ]
+        },
+        {
+          "h3": "Neck Pain and Cervical Radiculopathy",
+          "text": "Desk work, laptop use, and long commutes combine to produce cervical spondylosis and radiating arm pain earlier than expected in Guduvanchery's working population — often responding well to targeted medial branch blocks or cervical epidural injection rather than another course of physiotherapy alone.",
+          "links": [
+            {
+              "text": "Neck Pain",
+              "url": "/conditions-treated/neck-pain"
+            },
+            {
+              "text": "Cervical Radiculopathy",
+              "url": "/conditions-treated/cervical-radiculopathy"
+            }
+          ]
+        },
+        {
+          "h3": "Knee Osteoarthritis",
+          "text": "Guduvanchery's long-settled older population presents frequently with knee arthritis, often already advised toward replacement surgery. PRP, BMAC stem cell therapy, and genicular nerve radiofrequency ablation provide a graded, severity-matched set of non-surgical options.",
+          "links": [
+            {
+              "text": "Knee OA",
+              "url": "/conditions-treated/knee-oa"
+            }
+          ]
+        },
+        {
+          "h3": "Frozen Shoulder",
+          "text": "Diabetic frozen shoulder is a recurring presentation across the Guduvanchery and wider Chengalpattu district population — a condition that can take one to three years to resolve untreated. Ultrasound-guided hydrodistension compresses that timeline considerably.",
+          "links": [
+            {
+              "text": "Frozen Shoulder",
+              "url": "/conditions-treated/frozen-shoulder"
+            }
+          ]
+        },
+        {
+          "h3": "Carpal Tunnel Syndrome and Tennis Elbow",
+          "text": "The IT-heavy working population around Guduvanchery drives a steady rate of repetitive strain conditions — carpal tunnel syndrome from sustained keyboard and mouse use, and tennis elbow from gym and racquet sport — both treated with precise ultrasound-guided injection or hydrodissection.",
+          "links": [
+            {
+              "text": "Carpal Tunnel Syndrome",
+              "url": "/conditions-treated/carpal-tunnel-syndrome"
+            },
+            {
+              "text": "Tennis Elbow",
+              "url": "/conditions-treated/tennis-elbow"
+            }
+          ]
+        }
+      ]
+    },
+    "directions": {
+      "h2": "Directions from Guduvanchery to Dr. RRB Pain Care",
+      "paragraphs": [
+        "The route is a direct southbound run on the GST Road (NH 32) from Guduvanchery through Potheri and Kattankulathur toward Maraimalai Nagar and Singaperumal Koil. The clinic is at 1/164, GST Road, Singaperumal Koil, Tamil Nadu 603204 — directly off the main road, with on-site parking.",
+        "Typical drive time: 15–20 minutes depending on GST Road traffic. Patients travelling by train can take the suburban line from Guduvanchery to Singaperumal Koil station, a short distance from the clinic."
+      ]
+    },
+    "whyChooseUs": {
+      "h2": "Why Guduvanchery Patients Choose Dr. RRB Pain Care",
+      "items": [
+        {
+          "h3": "Closer Than Chennai, With the Same Level of Specialisation",
+          "text": "Interventional procedures that would otherwise mean a journey into central Chennai — fluoroscopic epidurals, radiofrequency ablation, regenerative injections — are available 15–20 minutes south on a road Guduvanchery residents already travel daily."
+        },
+        {
+          "h3": "India's First Dual Board-Certified Pain Specialist",
+          "text": "Dr. RajaRajan Balasubramanian holds both the FIPP (Fellow of Interventional Pain Practice, World Institute of Pain, USA) and DABRM (American Board of Regenerative Medicine) certifications — placing him among fewer than five specialists in India to hold both simultaneously."
+        },
+        {
+          "h3": "Built Around the Commuting Patient",
+          "text": "Evening clinic hours until 8 PM make it practical for Guduvanchery's working population to be assessed and treated without taking a day off work."
+        }
+      ],
+      "credentials": [
+        "FIPP — Fellow of Interventional Pain Practice (WIP, USA)",
+        "DABRM — American Board of Regenerative Medicine Certified",
+        "MBBS, MD, DNB, FNB (Pain Medicine), FIPM",
+        "India's First Dual Board-Certified Pain Specialist"
+      ]
+    },
+    "faqs": [
+      {
+        "q": "How far is Dr. RRB Pain Care from Guduvanchery?",
+        "a": "Approximately 12 km, or a 15–20 minute drive south along the GST Road (NH 32) through Potheri and Kattankulathur toward Singaperumal Koil."
+      },
+      {
+        "q": "I have back pain from a long daily commute. Is that treatable?",
+        "a": "Yes — commute-related low back pain is one of the most common presentations from Guduvanchery. Assessment identifies whether the pain originates from a disc, facet joint, or myofascial source, and treatment ranges from targeted trigger point injection to epidural or facet joint procedures depending on the finding."
+      },
+      {
+        "q": "Can I visit after work?",
+        "a": "Yes — the clinic runs an evening session from 4 PM to 8 PM, Monday to Saturday, which most working patients from Guduvanchery use. Booking ahead via WhatsApp is recommended."
+      },
+      {
+        "q": "Do you also see patients from Urapakkam and Vandalur?",
+        "a": "Yes — Urapakkam and Vandalur sit on the same GST Road route, and patients from both regularly travel to the Singaperumal Koil clinic."
+      }
+    ],
+    "finalCTA": {
+      "h2": "Precise, Non-Surgical Pain Care — A Short Drive from Guduvanchery",
+      "address": "Dr. RRB Pain Care 1/164, GST Road, Singaperumal Koil, Tamil Nadu 603204",
+      "timings": "Monday to Saturday | 10 AM – 1 PM & 4 PM – 8 PM",
+      "details": "15–20 minutes from Guduvanchery via the GST Road"
+    }
+  },
+  {
+    "slug": "mahindra-world-city",
+    "name": "Mahindra World City",
+    "metaTitle": "Pain Specialist Near Mahindra World City | Dr. RRB",
+    "metaDescription": "Pain specialist near Mahindra World City SEZ? Dr. RRB Pain Care on GST Road, Singaperumal Koil treats desk and shift-work pain. Book today.",
+    "areaServed": [
+      "Mahindra World City",
+      "Paranur",
+      "Singaperumal Koil"
+    ],
+    "commuteInfo": {
+      "time": "5–10 Mins",
+      "route": "GST Road (NH 32) via Paranur",
+      "distance": "5 km",
+      "parking": "On-site Parking Available"
+    },
+    "hero": {
+      "h1": "Pain Management Specialist Near Mahindra World City — Dr. RRB Pain Care, GST Road",
+      "subheadline": "Minutes from the Mahindra World City SEZ, Dr. RRB Pain Care treats the neck, back, wrist, and shoulder conditions that come with long desk hours and shift work — with image-guided day procedures that don't cost you a week away from work."
+    },
+    "serving": {
+      "h2": "Serving the Mahindra World City SEZ Workforce",
+      "paragraphs": [
+        "Mahindra World City brings together a large IT, BPO, engineering, and manufacturing workforce in one township on the GST Road — thousands of people spending long hours at workstations, on production lines, or commuting in from across the corridor.",
+        "That working pattern produces a very specific and highly treatable set of pain conditions: cervical strain and text neck from screen work, carpal tunnel syndrome and tennis elbow from repetitive use, and low back pain from prolonged sitting or standing. Most are managed with over-the-counter painkillers for far longer than necessary.",
+        "Dr. RRB Pain Care sits just 5–10 minutes from the SEZ at Singaperumal Koil — close enough that assessment and treatment can genuinely fit around a working day rather than requiring leave."
+      ]
+    },
+    "conditions": {
+      "h2": "The Conditions Bringing Mahindra World City Employees to Dr. RRB Pain Care",
+      "items": [
+        {
+          "h3": "Text Neck and Cervical Spondylosis",
+          "text": "Sustained hours at monitors and on mobile devices across the SEZ's IT and BPO campuses drive cervical strain that progresses into earlier-than-expected spondylosis. Targeted medial branch blocks and radiofrequency ablation address facet joint involvement that physiotherapy alone consistently misses.",
+          "links": [
+            {
+              "text": "Neck Pain",
+              "url": "/conditions-treated/neck-pain"
+            },
+            {
+              "text": "Cervical Radiculopathy",
+              "url": "/conditions-treated/cervical-radiculopathy"
+            }
+          ]
+        },
+        {
+          "h3": "Carpal Tunnel Syndrome and Tennis Elbow",
+          "text": "Keyboard and mouse use across office roles, and repetitive tool handling in the engineering and manufacturing units, produce a high rate of repetitive strain conditions — treated with ultrasound-guided hydrodissection or precise injection rather than defaulting to surgery.",
+          "links": [
+            {
+              "text": "Carpal Tunnel Syndrome",
+              "url": "/conditions-treated/carpal-tunnel-syndrome"
+            },
+            {
+              "text": "Tennis Elbow",
+              "url": "/conditions-treated/tennis-elbow"
+            }
+          ]
+        },
+        {
+          "h3": "Low Back Pain and Myofascial Pain",
+          "text": "Prolonged sitting at workstations, and prolonged standing on the production side, both converge on chronic low back pain and myofascial trigger points — conditions that respond to targeted ultrasound-guided trigger point injection far better than to generic rest advice.",
+          "links": [
+            {
+              "text": "Low Back Pain",
+              "url": "/conditions-treated/low-back-pain"
+            },
+            {
+              "text": "Low Back Pain & Myofascial Pain",
+              "url": "/conditions-treated/low-back-pain-myofascial-pain"
+            }
+          ]
+        },
+        {
+          "h3": "Shoulder Pain and Rotator Cuff Injury",
+          "text": "Overhead work in the manufacturing units and gym-based training among the younger SEZ workforce both contribute to rotator cuff overuse and shoulder impingement — frequently treated with ultrasound-guided PRP for a faster return to full activity.",
+          "links": [
+            {
+              "text": "Rotator Cuff Tear",
+              "url": "/conditions-treated/rotator-cuff-tear"
+            },
+            {
+              "text": "Frozen Shoulder",
+              "url": "/conditions-treated/frozen-shoulder"
+            }
+          ]
+        },
+        {
+          "h3": "Heel Pain and Plantar Fasciitis",
+          "text": "Long shifts spent standing on hard flooring across the SEZ's manufacturing and logistics operations are a leading cause of plantar fasciitis — where ultrasound-guided PRP delivered precisely to the degenerated fascia succeeds after rest and footwear changes have not.",
+          "links": [
+            {
+              "text": "Heel Pain",
+              "url": "/conditions-treated/heel-pain"
+            },
+            {
+              "text": "Foot Pain & Plantar Fasciitis",
+              "url": "/conditions-treated/foot-pain-plantar-fasciitis"
+            }
+          ]
+        }
+      ]
+    },
+    "directions": {
+      "h2": "Directions from Mahindra World City to Dr. RRB Pain Care",
+      "paragraphs": [
+        "From the Mahindra World City SEZ, exit onto the GST Road (NH 32) at the Paranur junction and continue a short distance to Singaperumal Koil. The clinic is at 1/164, GST Road, Singaperumal Koil, Tamil Nadu 603204 — directly on the main road, with on-site parking for cars and two-wheelers.",
+        "Typical drive time: 5–10 minutes. Paranur railway station serves the township directly, and Singaperumal Koil station is the next stop — making the clinic reachable for employees using the suburban rail line rather than company transport."
+      ]
+    },
+    "whyChooseUs": {
+      "h2": "Why Mahindra World City Employees Choose Dr. RRB Pain Care",
+      "items": [
+        {
+          "h3": "The Nearest Specialist Pain Clinic to the SEZ",
+          "text": "At 5–10 minutes away, Dr. RRB Pain Care is the closest interventional pain specialist to the Mahindra World City township — near enough to attend during a break or immediately after a shift."
+        },
+        {
+          "h3": "Day Procedures, Minimal Downtime",
+          "text": "Ultrasound-guided injections and PRP procedures are performed as day procedures with minimal recovery time — suited to a workforce that cannot easily take extended leave."
+        },
+        {
+          "h3": "Ergonomic Guidance, Not Just Injections",
+          "text": "Treatment plans address the cause as well as the symptom — workstation height, monitor position, footwear, anti-fatigue matting, and micro-break scheduling relevant to both desk and floor roles."
+        }
+      ],
+      "credentials": [
+        "FIPP — Fellow of Interventional Pain Practice (WIP, USA)",
+        "DABRM — American Board of Regenerative Medicine Certified",
+        "MBBS, MD, DNB, FNB (Pain Medicine), FIPM",
+        "India's First Dual Board-Certified Pain Specialist"
+      ]
+    },
+    "faqs": [
+      {
+        "q": "How far is Dr. RRB Pain Care from Mahindra World City?",
+        "a": "Around 5 km, or a 5–10 minute drive via the Paranur junction onto the GST Road toward Singaperumal Koil — the closest specialist interventional pain clinic to the SEZ."
+      },
+      {
+        "q": "I get neck and shoulder pain from working at a screen all day. What can be done?",
+        "a": "This is the single most common presentation from the SEZ workforce. Assessment determines whether the pain is muscular, facet joint related, or from nerve root irritation, and treatment ranges from ultrasound-guided trigger point injection to medial branch block or radiofrequency ablation, alongside specific workstation corrections."
+      },
+      {
+        "q": "Can I come during a lunch break or after my shift?",
+        "a": "Yes — with a 5–10 minute travel time and clinic sessions running 10 AM–1 PM and 4 PM–8 PM Monday to Saturday, most SEZ employees are able to attend without taking leave. Booking ahead via WhatsApp reduces waiting."
+      },
+      {
+        "q": "Will I need time off work after a procedure?",
+        "a": "Most ultrasound-guided injections and PRP procedures are performed as day procedures with minimal downtime, and specific return-to-work guidance is given based on the procedure and the physical demands of your role."
+      }
+    ],
+    "finalCTA": {
+      "h2": "Workplace Pain Treated Precisely — Minutes from Mahindra World City",
+      "address": "Dr. RRB Pain Care 1/164, GST Road, Singaperumal Koil, Tamil Nadu 603204",
+      "timings": "Monday to Saturday | 10 AM – 1 PM & 4 PM – 8 PM",
+      "details": "5–10 minutes from the Mahindra World City SEZ via the GST Road"
+    }
+  },
+  {
+    "slug": "chengalpattu",
+    "name": "Chengalpattu",
+    "metaTitle": "Pain Specialist Near Chengalpattu | Dr. RRB GST Road",
+    "metaDescription": "Pain specialist near Chengalpattu? Dr. RRB Pain Care on GST Road, Singaperumal Koil offers advanced non-surgical, image-guided treatment. Book today.",
+    "areaServed": [
+      "Chengalpattu",
+      "Maraimalai Nagar",
+      "Palur"
+    ],
+    "commuteInfo": {
+      "time": "20–25 Mins",
+      "route": "GST Road (NH 32) Northbound",
+      "distance": "16 km",
+      "parking": "On-site Parking Available"
+    },
+    "hero": {
+      "h1": "Pain Management Specialist Near Chengalpattu — Dr. RRB Pain Care, GST Road",
+      "subheadline": "A 20–25 minute drive north on the GST Road from Chengalpattu brings you to advanced, image-guided interventional pain treatment — the precision of a Chennai specialist centre, without the journey into the city."
+    },
+    "serving": {
+      "h2": "Trusted by Patients Across Chengalpattu for Advanced, Non-Surgical Pain Care",
+      "paragraphs": [
+        "Chengalpattu is the district headquarters and the largest population centre on the southern stretch of the GST Road — with a substantial older resident population, a manual-working community across the surrounding villages, and a growing residential belt along the highway.",
+        "Patients here have historically had two options for persistent pain: general orthopaedic care and physiotherapy locally, or a long trip into central Chennai for specialist interventional treatment. Dr. RRB Pain Care at Singaperumal Koil sits between the two — 20–25 minutes north on the GST Road, offering the full range of image-guided interventional pain procedures.",
+        "Patients from Chengalpattu town, Maraimalai Nagar, Palur, and the surrounding villages travel this short stretch specifically for ultrasound-guided injections, fluoroscopic epidural procedures, radiofrequency ablation, and PRP or BMAC regenerative therapy delivered by a FIPP and DABRM dual board-certified specialist."
+      ]
+    },
+    "conditions": {
+      "h2": "The Conditions Bringing Chengalpattu Patients to Dr. RRB Pain Care",
+      "items": [
+        {
+          "h3": "Knee Osteoarthritis",
+          "text": "Chengalpattu's established older population, combined with a lifetime of physically demanding work across the surrounding agricultural belt, makes knee arthritis the most frequent presenting complaint — often at a stage where patients have already been advised toward replacement surgery. PRP, BMAC, and genicular nerve radiofrequency ablation offer graded alternatives matched to severity.",
+          "links": [
+            {
+              "text": "Knee OA",
+              "url": "/conditions-treated/knee-oa"
+            }
+          ]
+        },
+        {
+          "h3": "Low Back Pain and Sciatica",
+          "text": "Years of lifting, bending, and manual work across the Chengalpattu district produce a high burden of degenerative disc disease, facet joint arthritis, and sciatica — conditions where precise identification of the pain source determines whether an epidural, a facet procedure, or a trigger point injection is the right answer.",
+          "links": [
+            {
+              "text": "Low Back Pain",
+              "url": "/conditions-treated/low-back-pain"
+            },
+            {
+              "text": "Sciatica",
+              "url": "/conditions-treated/sciatica"
+            }
+          ]
+        },
+        {
+          "h3": "Frozen Shoulder and Shoulder Arthritis",
+          "text": "Diabetes prevalence across the Chengalpattu district drives a significant rate of diabetic frozen shoulder — a condition that can take one to three years to resolve on its own, and which responds well to ultrasound-guided hydrodistension.",
+          "links": [
+            {
+              "text": "Frozen Shoulder",
+              "url": "/conditions-treated/frozen-shoulder"
+            },
+            {
+              "text": "Shoulder Joint Arthritis",
+              "url": "/conditions-treated/shoulder-joint-arthritis"
+            }
+          ]
+        },
+        {
+          "h3": "Post-Herpetic Neuralgia",
+          "text": "Burning, persistent nerve pain following an episode of shingles is a frequently under-treated condition in the older Chengalpattu population — one where early nerve block intervention makes a substantial difference to long-term outcome.",
+          "links": [
+            {
+              "text": "Post Herpetic Neuralgia",
+              "url": "/conditions-treated/post-herpetic-neuralgia"
+            }
+          ]
+        },
+        {
+          "h3": "Heel Pain and Vascular Leg Pain",
+          "text": "Long hours on hard surfaces produce a steady rate of plantar fasciitis across the district's working population, while claudication-pattern leg pain on walking is a recurring presentation among older patients — both requiring precise, image-guided diagnosis before treatment.",
+          "links": [
+            {
+              "text": "Heel Pain",
+              "url": "/conditions-treated/heel-pain"
+            },
+            {
+              "text": "Vascular Pain",
+              "url": "/conditions-treated/vascular-pain"
+            }
+          ]
+        }
+      ]
+    },
+    "directions": {
+      "h2": "Directions from Chengalpattu to Dr. RRB Pain Care",
+      "paragraphs": [
+        "The route from Chengalpattu is a direct northbound run on the GST Road (NH 32) through Maraimalai Nagar toward Singaperumal Koil. The clinic is at 1/164, GST Road, Singaperumal Koil, Tamil Nadu 603204 — directly off the main road, easily spotted, with on-site parking available.",
+        "Typical drive time: 20–25 minutes from Chengalpattu town, depending on traffic. For patients travelling by train, the suburban line runs from Chengalpattu to Singaperumal Koil station, a short distance from the clinic."
+      ]
+    },
+    "whyChooseUs": {
+      "h2": "Why Chengalpattu Patients Choose Dr. RRB Pain Care",
+      "items": [
+        {
+          "h3": "Specialist Interventional Care Without the Chennai Journey",
+          "text": "Fluoroscopy-guided epidurals, radiofrequency ablation, and regenerative injections are available 20–25 minutes up the GST Road — removing the need for a full-day trip into central Chennai for every consultation and follow-up."
+        },
+        {
+          "h3": "India's First Dual Board-Certified Pain Specialist",
+          "text": "Dr. RajaRajan Balasubramanian holds both the FIPP (Fellow of Interventional Pain Practice, World Institute of Pain, USA) and DABRM (American Board of Regenerative Medicine) certifications — placing him among fewer than five specialists in India to hold both simultaneously."
+        },
+        {
+          "h3": "Surgery Considered Last, Not First",
+          "text": "For the knee, shoulder, and spine conditions most common across the Chengalpattu district, treatment is graded to disease severity — with the full range of non-surgical interventional and regenerative options considered before surgery is recommended."
+        }
+      ],
+      "credentials": [
+        "FIPP — Fellow of Interventional Pain Practice (WIP, USA)",
+        "DABRM — American Board of Regenerative Medicine Certified",
+        "MBBS, MD, DNB, FNB (Pain Medicine), FIPM",
+        "India's First Dual Board-Certified Pain Specialist"
+      ]
+    },
+    "faqs": [
+      {
+        "q": "How far is Dr. RRB Pain Care from Chengalpattu?",
+        "a": "Approximately 16 km, or a 20–25 minute drive north on the GST Road (NH 32) through Maraimalai Nagar toward Singaperumal Koil."
+      },
+      {
+        "q": "I have been told I need a knee replacement. Are there other options?",
+        "a": "Depending on the stage of arthritis, PRP, BMAC stem cell therapy, and genicular nerve radiofrequency ablation can provide meaningful relief without surgery for appropriately selected patients. Assessment with imaging determines who is likely to benefit and who genuinely needs surgical referral."
+      },
+      {
+        "q": "Do you treat elderly patients travelling from Chengalpattu?",
+        "a": "Yes — knee arthritis, shoulder pain, spine-related pain, and post-herpetic neuralgia in older patients are among the most frequently treated conditions at the clinic, with most procedures performed as day procedures so travel back home the same day is straightforward."
+      },
+      {
+        "q": "Can I reach the clinic by train from Chengalpattu?",
+        "a": "Yes — the suburban railway line runs from Chengalpattu to Singaperumal Koil station, which is a short distance from the clinic on the GST Road."
+      }
+    ],
+    "finalCTA": {
+      "h2": "Precise, Non-Surgical Pain Care — A Short Drive from Chengalpattu",
+      "address": "Dr. RRB Pain Care 1/164, GST Road, Singaperumal Koil, Tamil Nadu 603204",
+      "timings": "Monday to Saturday | 10 AM – 1 PM & 4 PM – 8 PM",
+      "details": "20–25 minutes from Chengalpattu via the GST Road"
     }
   }
 ]
