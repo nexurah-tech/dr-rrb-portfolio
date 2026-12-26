@@ -1,0 +1,66 @@
+﻿ID,Tier,Target Keyword,Est. Monthly Vol,KD,Search Intent,SERP Feature,Target Page,Win Timeframe,Priority
+KW-01,Tier 1,back pain treatment Chennai,"800–2,000",62,Commercial / Navigational,Local Pack + AI Overview,/conditions-treated/low-back-pain,12–16 weeks,Critical
+KW-02,Tier 1,pain doctor near me,"2,000–5,000",70,Transactional,Local 3-Pack,Homepage + GBP,10–14 weeks,Critical
+KW-03,Tier 1,sciatica treatment Chennai,400–900,55,Commercial,Featured Snippet + AI Overview,/conditions-treated/sciatica,8–12 weeks,Critical
+KW-04,Tier 1,knee pain treatment Chennai,"500–1,200",58,Commercial,Local Pack + PAA,/conditions-treated/knee-oa,10–14 weeks,Critical
+KW-05,Tier 1,pain specialist Chennai,300–700,60,Commercial,Local Pack,Homepage,8–12 weeks,Critical
+KW-06,Tier 1,spine specialist Chennai,"400–1,000",65,Commercial,Local Pack + AI Overview,Homepage,12–16 weeks,Critical
+KW-07,Tier 1,PRP therapy Chennai,200–600,42,Investigational,Featured Snippet,/blog/prp-therapy-knee-arthritis,6–10 weeks,High
+KW-08,Tier 1,frozen shoulder treatment Chennai,200–500,45,Commercial,Featured Snippet,/conditions-treated/frozen-shoulder,6–10 weeks,High
+KW-09,Tier 1,non surgical back pain treatment Chennai,150–400,38,Commercial,AI Overview,Homepage + Low Back Pain,6–8 weeks,High
+KW-10,Tier 1,radiofrequency ablation Chennai,100–300,28,Investigational,Featured Snippet,/blog/radiofrequency-ablation-guide,4–6 weeks,High
+KW-11,Tier 1,interventional pain specialist Chennai,80–250,22,Commercial,AI Overview,Homepage,3–5 weeks,Quick Win
+KW-12,Tier 1,chronic pain doctor Chennai,100–300,40,Commercial,Local Pack,Homepage,6–8 weeks,High
+KW-13,Tier 1,knee arthritis treatment without surgery Chennai,150–400,35,Commercial,Featured Snippet + AI Overview,/conditions-treated/knee-oa,4–6 weeks,Quick Win
+KW-14,Tier 1,best pain doctor south Chennai,100–250,30,Commercial,Local Pack,Homepage,4–6 weeks,High
+KW-15,Tier 1,pain management clinic Chennai south,80–200,25,Commercial,Local Pack,Homepage + GBP,3–5 weeks,Quick Win
+KW-16,Tier 2,pain doctor Tambaram,80–200,8,Transactional,Justdial/Practo only,/locations/tambaram,4–6 weeks,High
+KW-17,Tier 2,back pain treatment Tambaram,60–150,6,Commercial,Blank Specialist SERP,/locations/tambaram,3–5 weeks,High
+KW-18,Tier 2,pain relief doctor Tambaram Chennai,50–120,5,Commercial,Justdial only,/locations/tambaram,3–4 weeks,High
+KW-19,Tier 2,interventional pain clinic Tambaram,20–60,2,Commercial,Blank SERP,/locations/tambaram,2–3 weeks,Quick Win
+KW-20,Tier 2,sciatica doctor Tambaram,30–80,4,Commercial,Blank Specialist SERP,/locations/tambaram,3–5 weeks,High
+KW-21,Tier 2,knee pain doctor Tambaram,40–100,5,Commercial,General Ortho only,/locations/tambaram,3–5 weeks,High
+KW-22,Tier 2,spine doctor near Tambaram,30–80,6,Commercial,Generic results,/locations/tambaram,4–6 weeks,High
+KW-23,Tier 2,pain doctor Kattankulathur,30–80,2,Transactional,Blank SERP,/locations/kattankulathur,2–3 weeks,Quick Win
+KW-24,Tier 2,back pain specialist Kattankulathur,20–60,1,Commercial,Blank SERP,/locations/kattankulathur,2–3 weeks,Quick Win
+KW-25,Tier 2,pain management hospital Kattankulathur,20–50,3,Commercial,Practo category empty,/locations/kattankulathur,2–3 weeks,High
+KW-26,Tier 2,spine doctor near SRM University Chennai,10–40,1,Commercial,Blank SERP,/locations/kattankulathur,1–2 weeks,Quick Win
+KW-27,Tier 2,neck pain treatment Kattankulathur,10–40,1,Commercial,Blank SERP,/locations/kattankulathur,2–3 weeks,High
+KW-28,Tier 2,pain doctor Guduvancheri,20–60,2,Transactional,Blank SERP,/locations/guduvancheri,2–3 weeks,Quick Win
+KW-29,Tier 2,back pain clinic Guduvancheri,15–50,1,Commercial,Blank SERP,/locations/guduvancheri,2–3 weeks,Quick Win
+KW-30,Tier 2,knee pain treatment Guduvancheri,10–40,1,Commercial,Blank SERP,/locations/guduvancheri,2–3 weeks,High
+KW-31,Tier 2,pain specialist near Guduvancheri Chennai,10–40,2,Commercial,Blank SERP,/locations/guduvancheri,2–3 weeks,High
+KW-32,Tier 2,pain doctor Singaperumal Koil,10–30,1,Transactional,Blank SERP,/locations/singaperumal-koil,2–3 weeks,Quick Win
+KW-33,Tier 2,back pain specialist Urapakkam,10–30,1,Commercial,Blank SERP,/locations/guduvancheri,2–3 weeks,Quick Win
+KW-34,Tier 2,pain clinic near Urapakkam railway station,5–20,1,Commercial,Blank SERP,/locations/guduvancheri,2–3 weeks,Quick Win
+KW-35,Tier 2,spine doctor near Potheri SRM,10–30,1,Commercial,Blank SERP,/locations/kattankulathur,2–3 weeks,Quick Win
+KW-36,Tier 2,pain doctor Pallavaram,50–150,12,Transactional,Practo/General,/locations/tambaram,5–8 weeks,Medium
+KW-37,Tier 2,back pain treatment Chromepet,40–120,10,Commercial,General results,/locations/tambaram,5–8 weeks,Medium
+KW-38,Tier 2,spine specialist Pallavaram Chennai,30–80,8,Commercial,Blank Specialist SERP,/locations/tambaram,4–6 weeks,Medium
+KW-39,Tier 2,knee pain doctor Chromepet,20–60,7,Commercial,No specialist clinic,/locations/tambaram,4–6 weeks,Medium
+KW-40,Tier 2,pain specialist Maraimalai Nagar,10–30,1,Transactional,Blank SERP,Homepage + GBP,2–3 weeks,Quick Win
+KW-41,Tier 2,pain doctor Maraimalai Nagar,10–30,1,Transactional,Blank SERP,Homepage + GBP,2–3 weeks,Quick Win
+KW-42,Tier 2,back pain treatment Maraimalai Nagar,5–20,1,Commercial,Blank SERP,/conditions-treated/low-back-pain,2–3 weeks,Quick Win
+KW-43,Tier 2,interventional pain clinic Maraimalai Nagar,0–10,1,Commercial,Only Specialist,Homepage,2–3 weeks,Quick Win
+KW-44,Tier 2,pain clinic near Mahindra World City Chennai,10–30,2,Transactional,Corporate catchment,/locations/mahindra-world-city,2–3 weeks,Quick Win
+KW-45,Tier 3,is sciatica curable without surgery in Chennai,40–100,15,Informational / High Fear,Featured Snippet + AI Overview,/conditions-treated/sciatica,3–4 weeks,High
+KW-46,Tier 3,best non surgical treatment for knee arthritis south Chennai,30–80,12,Commercial,AI Overview,/conditions-treated/knee-oa,3–4 weeks,High
+KW-47,Tier 3,how to treat frozen shoulder without surgery,50–150,18,Informational,Featured Snippet,/conditions-treated/frozen-shoulder,4–6 weeks,High
+KW-48,Tier 3,which doctor to consult for chronic back pain near Tambaram,20–60,5,Transactional,Local Pack + AI Overview,/locations/tambaram,2–3 weeks,Quick Win
+KW-49,Tier 3,what is radiofrequency ablation for back pain,60–180,20,Informational,Featured Snippet + AI Overview,/blog/radiofrequency-ablation-guide,3–5 weeks,High
+KW-50,Tier 3,how many PRP injections needed for knee pain India,30–80,14,Investigational,Featured Snippet,/blog/prp-therapy-knee-arthritis,3–4 weeks,Medium
+KW-51,Tier 3,is nerve block injection safe for back pain,20–60,8,Informational,AI Overview,/blog/nerve-blocks-safety-guide,2–3 weeks,Medium
+KW-52,Tier 3,difference between pain specialist and orthopaedic doctor,40–100,16,Informational,Featured Snippet,/blog/pain-specialist-vs-orthopedic,3–5 weeks,High
+KW-53,Tier 3,can PRP therapy replace knee replacement surgery,50–150,15,Informational / Comparison,AI Overview,/blog/can-prp-replace-knee-surgery,3–4 weeks,High
+KW-54,Tier 3,how long does radiofrequency ablation last for back pain,30–80,12,Informational,Featured Snippet,/blog/radiofrequency-ablation-guide,3–4 weeks,Medium
+KW-55,Tier 3,back pain treatment for IT professionals south Chennai,30–80,5,Commercial,Zero Competition,Blog + /locations/mahindra-world-city,2–3 weeks,Quick Win
+KW-56,Tier 3,neck pain from desk job treatment near Tambaram,40–100,6,Commercial,Zero Competition,Blog + /locations/tambaram,2–3 weeks,Quick Win
+KW-57,Tier 3,work related back pain doctor Kattankulathur,20–60,3,Commercial,Zero Competition,/locations/kattankulathur,2–3 weeks,Quick Win
+KW-58,Tier 3,repetitive strain injury treatment near GST Road Chennai,20–60,4,Commercial,Zero Competition,Blog + /locations/oragadam,2–3 weeks,Quick Win
+KW-59,Tier 3,shoulder pain treatment for factory workers Maraimalai Nagar,10–30,2,Commercial,Zero Competition,/locations/singaperumal-koil,2–3 weeks,Quick Win
+KW-60,Tier 3,lower back pain treatment for long distance drivers Chennai,20–60,5,Commercial,Zero Competition,Blog article,2–3 weeks,Medium
+KW-61,Tier 3,FIPP certified pain doctor Chennai,20–50,2,Trust / Credential,AI Citation Anchor,/education,1–2 weeks,Quick Win
+KW-62,Tier 3,American board certified pain specialist India,20–50,2,Trust / Credential,AI Citation Anchor,/education,1–2 weeks,Quick Win
+KW-63,Tier 3,best interventional pain doctor between Tambaram and Chengalpattu,10–30,1,Transactional,Catchment Exclusive,Homepage,1–2 weeks,Quick Win
+KW-64,Tier 3,DABRM certified pain doctor south Chennai,10–20,1,Trust / Credential,AI Citation Anchor,/education,1–2 weeks,Quick Win
+KW-65,Tier 3,India's first dual board certified pain specialist,10–30,1,Brand Moat,Knowledge Graph Anchor,Homepage + Hero,1–2 weeks,Quick Win

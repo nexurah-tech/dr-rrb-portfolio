@@ -1,0 +1,8 @@
+﻿Schema Type,Target Page(s),Primary Fields Included,Schema.org Standard,Rich Result Benefit,Validation Status
+Physician,"Homepage, /education, /experience","name, jobTitle, alumniOf (FIPP, DABRM), knowsAbout, telephone, worksFor",schema.org/Physician,Doctor Knowledge Panel & Author Trust,Valid
+MedicalClinic,Global (app/layout.tsx),"name, legalName, address, geo (lat/lng), openingHours, priceRange, availableService",schema.org/MedicalClinic,Local Map Pack & Local Knowledge Graph,Valid
+MedicalCondition,/conditions-treated/[slug],"name, code (ICD-10), associatedAnatomy, possibleTreatment, signOrSymptoms",schema.org/MedicalCondition,Medical SERP Snippet & AI Overviews,Valid
+MedicalProcedure,"/blog/[slug], condition pages","name, procedureType, followUp, howPerformed, bodyLocation",schema.org/MedicalProcedure,Procedure Highlights in Search Results,Valid
+FAQPage,"Homepage, Condition & Location Pages","mainEntity (Question & Answer pairs, concise 45-word answers)",schema.org/FAQPage,Featured Snippets & Google AI Overviews,Valid
+BreadcrumbList,All interior subpages,"itemListElement (position, name, item URL)",schema.org/BreadcrumbList,Clean breadcrumb navigation path in SERP,Valid
+BlogPosting,/blog/[slug],"headline, datePublished, dateModified, author (Physician), publisher, image",schema.org/BlogPosting,Google News & Discover Top Stories,Valid

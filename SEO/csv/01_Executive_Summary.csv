@@ -1,0 +1,15 @@
+﻿Category,Parameter,Target Value / Specification,Implementation Status,Notes / Action Items
+Project Info,Clinic Name,Dr. RRB Pain Care,Active,Dr. RajaRajan Balasubramanian
+Project Info,Specialty,Interventional Pain & Spine Specialist,Active,"Dual Board Certified (FIPP, DABRM)"
+Project Info,Target Catchment,GST Road Corridor & South Chennai,Active,"Singaperumal Koil, Tambaram, MWC, etc."
+Domain & Hosting,Production Domain,https://drrrbpaincare.com,Migrated,Subdomain redirected via 301
+Domain & Hosting,SSL / HTTPS,Enabled (Strict-Transport-Security),Configured,Forced HTTPS on all routes
+Technical SEO,Framework & Engine,Next.js 15+ App Router (SSR/SSG),Configured,Dynamic pre-rendering enabled
+Technical SEO,XML Sitemap,https://drrrbpaincare.com/sitemap.xml,Implemented,Dynamic route inclusion
+Technical SEO,Robots Directives,https://drrrbpaincare.com/robots.txt,Implemented,AI crawlers permitted for citations
+Technical SEO,Dynamic Admin SEO,MongoDB + Admin Dashboard Panel,Implemented,Cache revalidation via revalidatePath()
+Performance,LCP Optimization,< 2.5s Target,In Progress,Hero counters rendered in SSR HTML
+Performance,CLS Optimization,< 0.1 Target,In Progress,Explicit width/height on Lottie & images
+Local SEO,Google Business Profile,Pain Management Physician,In Progress,Sync NAP and UTM tracking links
+Structured Data,JSON-LD Schemas,"Physician, Clinic, FAQ, Condition",Implemented,Production templates in SEO/04
+Content Strategy,Publishing Cadence,1 Article / Week (12 in 90 Days),Scheduled,Detailed calendar in SEO/07

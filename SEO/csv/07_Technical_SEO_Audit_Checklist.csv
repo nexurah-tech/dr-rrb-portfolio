@@ -1,0 +1,11 @@
+﻿ID,Audit Item,Identified Issue,Impact on Rankings,Corrective Action Taken / Recommended,Severity,Status
+TECH-01,Custom Domain Migration,Site was running on vercel.app subdomain,Google disregards subdomains for local healthcare rankings,Migrated to https://drrrbpaincare.com with 301 redirects,Critical,Completed
+TECH-02,Statistics Counter LCP,Counters rendered 0 on load via JS animation,Negative signal for crawler; delayed Largest Contentful Paint,Render actual statistics directly in server HTML fallback,Critical,Completed
+TECH-03,Security Headers,"Missing CSP, X-Frame-Options, HSTS, X-Content-Type",Security vulnerabilities flagged by Google & auditing tools,Configured next.config.js security headers array,Critical,Completed
+TECH-04,Developer Artifacts,ModuleIdx_01 labels displayed on treatment cards,"Damages patient trust, signals unfinished staging build",Removed development index artifacts from card components,High,Completed
+TECH-05,Footer Dead Links,Privacy & Terms pointed to # (empty anchors),Generates internal crawl errors and flags low YMYL quality,Created functional /privacy-policy and /terms pages,High,Completed
+TECH-06,Canonical Tag Consistency,URLs had inconsistent casing and query string copies,Duplicate content and canonicalized search warnings,Enforced lowercase strict canonical tags in lib/seo.ts,High,Completed
+TECH-07,Hero Above-The-Fold CTA,Phone number and booking CTA required scrolling down,High mobile bounce rate; lost phone conversion intent,Added sticky mobile phone button and WhatsApp header CTA,High,Completed
+TECH-08,Dynamic XML Sitemap,Sitemap was static and missed location / condition pages,Slow search engine indexing for newly added pages,Engineered app/sitemap.ts pulling dynamically from JSON/DB,Medium,Completed
+TECH-09,AI Bot Crawl Permissions,Robots.txt blocked newer generative AI crawlers,Inability to be cited in ChatGPT Search and Perplexity,"Permitted GPTBot, PerplexityBot, and ClaudeBot in robots.ts",Medium,Completed
+TECH-10,Image Optimization,Heavy PNG images causing mobile layout lag,Core Web Vitals LCP and INP degradation on 4G networks,Converted to WebP format with next/image responsive sizes,Medium,Completed
