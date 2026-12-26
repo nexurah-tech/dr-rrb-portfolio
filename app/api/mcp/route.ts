@@ -25,6 +25,12 @@ const MCP_PROTOCOL_VERSION = "2024-11-05";
 const MCP_TOOLS = [
   {
     name: "get_clinic_info",
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      openWorldHint: false,
+      idempotentHint: true,
+    },
     description:
       "Get clinic details for Dr. RRB Pain Care including doctor credentials, clinic address, phone/WhatsApp, working hours (IST), and pain conditions treated.",
     inputSchema: {
@@ -35,6 +41,12 @@ const MCP_TOOLS = [
   },
   {
     name: "check_availability",
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      openWorldHint: false,
+      idempotentHint: true,
+    },
     description:
       "Check available 30-minute appointment slots for a given date at Dr. RRB Pain Care. Clinic is open Mon–Sat, 10:00–13:00 and 16:00–20:00 IST (closed Sundays).",
     inputSchema: {
@@ -51,8 +63,14 @@ const MCP_TOOLS = [
   },
   {
     name: "book_appointment",
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      openWorldHint: false,
+      idempotentHint: false,
+    },
     description:
-      "Book a consultation appointment with Dr. RajaRajan Balasubramanian at Dr. RRB Pain Care. Always check availability first and confirm patient details (name, email, phone, date, time) before calling.",
+      "Submit an appointment request for a consultation with Dr. RajaRajan Balasubramanian at Dr. RRB Pain Care. Check availability first and obtain explicit confirmation of patient details (name, email, phone, date, time) before calling. A submitted request remains pending until the clinic confirms it.",
     inputSchema: {
       type: "object",
       properties: {
@@ -75,7 +93,7 @@ const MCP_TOOLS = [
         time: {
           type: "string",
           description:
-            "Appointment time in 24-hour HH:MM format (e.g., 10:30 or 16:30). Must be within 10:00–12:59 or 16:00–19:59 IST.",
+            "Appointment time in 24-hour HH:MM format (e.g., 10:30 or 16:30). Choose an available 30-minute slot during clinic hours, 10:00–13:00 or 16:00–20:00 IST.",
         },
         message: {
           type: "string",
@@ -88,6 +106,12 @@ const MCP_TOOLS = [
   },
   {
     name: "get_appointment_status",
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      openWorldHint: false,
+      idempotentHint: true,
+    },
     description:
       "Check the confirmation status (pending, accepted, or rejected) of an existing appointment using its appointment ID and the patient's email address.",
     inputSchema: {
