@@ -6,7 +6,7 @@
 // We should ideally have a parent server component.
 // For now, I'll add a section with a map.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -42,6 +42,17 @@ export default function AppointmentPage() {
       message: '',
     },
   });
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const fields = ['name', 'email', 'phone', 'date', 'time', 'message'] as const;
+    fields.forEach((field) => {
+      const value = params.get(field);
+      if (value) {
+        form.setValue(field, value);
+      }
+    });
+  }, [form]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);

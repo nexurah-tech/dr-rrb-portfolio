@@ -8,7 +8,14 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        allow: [
+          '/',
+          '/llms.txt',
+          '/.well-known/',
+          '/api/openapi.json',
+          '/api/mcp',
+          '/api/appointments/availability',
+        ],
         disallow: [
           '/admin/',
           '/blog-admin/',

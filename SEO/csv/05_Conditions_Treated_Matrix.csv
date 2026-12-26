@@ -1,0 +1,24 @@
+﻿ID,Condition Name,Category,Target Slug,Primary Patient Query,Primary Target Keyword,Recommended Procedure Link,Schema Type,Search Priority
+C-01,ACL LIGAMENT INJURY,Sports & Knee,acl-ligament-injury,torn ACL treatment without surgery Chennai,ACL injury non surgical treatment Chennai,PRP & Regenerative Therapy,MedicalCondition,High
+C-02,BUTTOCK PAIN,Pelvic & Spine,buttock-pain,deep buttock pain sitting down Chennai,piriformis syndrome treatment Chennai,Ultrasound-Guided Piriformis Injection,MedicalCondition,Medium
+C-03,CANCER PAIN,Specialized Palliative,cancer-pain,severe cancer pain relief doctor Chennai,interventional cancer pain management Chennai,Celiac Plexus Block & Neurolysis,MedicalCondition,High
+C-04,CARPAL TUNNEL SYNDROME,Hand & Nerve,carpal-tunnel-syndrome,carpal tunnel treatment without surgery Chennai,carpal tunnel syndrome injection Chennai,Hydrodissection of Median Nerve,MedicalCondition,High
+C-05,CERVICAL RADICULOPATHY,Neck & Spine,cervical-radiculopathy,pinched nerve neck shooting down arm Chennai,cervical radiculopathy treatment Chennai,Cervical Epidural & Pulsed RF,MedicalCondition,Critical
+C-06,CHRONIC PANCREATITIS,Abdominal & Visceral,chronic-pancreatitis,pancreatitis abdominal pain specialist Chennai,celiac plexus block pancreatitis Chennai,Celiac Plexus Neurolysis,MedicalCondition,Medium
+C-07,CRPS,Complex Neuropathic,crps,burning burning pain in limb CRPS doctor Chennai,CRPS specialist treatment Chennai,Sympathetic Ganglion Block & Ketamine,MedicalCondition,Critical
+C-08,DE QUERVAIN'S TENOSYNOVITIS,Wrist & Hand,de-quervains-tenosynovitis,pain base of thumb and wrist Chennai,de quervain treatment without surgery Chennai,Ultrasound-Guided Tendon Sheath Injection,MedicalCondition,Medium
+C-09,FOOT PAIN PLANTAR FASCIITIS,Foot & Ankle,foot-pain-plantar-fasciitis,sharp heel pain morning steps Chennai,plantar fasciitis treatment Chennai,PRP Therapy & Plantar Fascia Needling,MedicalCondition,Critical
+C-10,FROZEN SHOULDER,Shoulder & Arm,frozen-shoulder,cannot lift shoulder stiff arm Chennai,frozen shoulder specialist Chennai,Capsular Hydrodilatation & Suprascapular Block,MedicalCondition,Critical
+C-11,HEEL PAIN,Foot & Ankle,heel-pain,chronic heel pain relief specialist Chennai,heel spur treatment non surgical Chennai,Regenerative Medicine & Nerve Block,MedicalCondition,High
+C-12,KNEE OA,Joint & Cartilage,knee-oa,severe knee arthritis without knee replacement,knee pain treatment Chennai,Genicular Nerve RFA & PRP Therapy,MedicalCondition,Critical
+C-13,LOW BACK PAIN MYOFASCIAL PAIN,Spine & Muscle,low-back-pain-myofascial-pain,muscle knots severe back stiffness Chennai,myofascial pain syndrome Chennai,Ultrasound Trigger Point Injections,MedicalCondition,High
+C-14,LOW BACK PAIN,Spine & Disc,low-back-pain,chronic lower back pain doctor Chennai,back pain treatment Chennai,Facet Joint RFA & Epidural Injections,MedicalCondition,Critical
+C-15,NECK PAIN,Cervical Spine,neck-pain,stiff neck desk job pain doctor Chennai,neck pain treatment Chennai,Cervical Medial Branch Block & RFA,MedicalCondition,Critical
+C-16,POST HERPETIC NEURALGIA,Neuropathic Pain,post-herpetic-neuralgia,severe burning pain after shingles rash Chennai,shingles pain specialist Chennai,Intercostal Nerve Block & Pulsed RF,MedicalCondition,High
+C-17,ROTATOR CUFF TEAR,Shoulder & Arm,rotator-cuff-tear,partial rotator cuff tear heal without surgery,rotator cuff tear non surgical treatment,Ultrasound-Guided PRP Therapy,MedicalCondition,Critical
+C-18,SCIATICA,Spine & Nerve,sciatica,sciatica nerve pain shooting leg cure Chennai,sciatica treatment Chennai,Transforaminal Epidural & Pulsed RF,MedicalCondition,Critical
+C-19,SHOULDER JOINT ARTHRITIS,Shoulder & Joint,shoulder-joint-arthritis,shoulder joint pain grinding relief Chennai,shoulder arthritis non surgical Chennai,Suprascapular Nerve RFA & Viscosupplementation,MedicalCondition,High
+C-20,TAIL BONE PAIN,Pelvic & Spine,tail-bone-pain,coccydynia pain sitting tailbone doctor Chennai,coccydynia treatment Chennai,Ganglion Impar Block,MedicalCondition,High
+C-21,TENNIS ELBOW,Elbow & Arm,tennis-elbow,outer elbow pain persistent treatment Chennai,tennis elbow PRP injection Chennai,Autologous Blood / PRP Injection,MedicalCondition,High
+C-22,TRIGGER FINGER,Hand & Tendon,trigger-finger,finger getting stuck snapping pain Chennai,trigger finger release without surgery Chennai,Percutaneous Needle Release under Ultrasound,MedicalCondition,Medium
+C-23,VASCULAR PAIN,Circulation & Peripheral,vascular-pain,peripheral arterial disease leg pain specialist,ischemic vascular leg pain treatment Chennai,Lumbar Sympathectomy,MedicalCondition,High
