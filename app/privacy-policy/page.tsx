@@ -31,6 +31,16 @@ export default function PrivacyPolicy() {
       title: 'Third-Party Disclosure',
       icon: Shield,
       content: 'We do not sell, trade, or otherwise transfer your personal information to outside parties. This does not include trusted third parties who assist us in operating our website or conducting our business, so long as those parties agree to keep this information confidential.'
+    },
+    {
+      title: 'Appointment Requests Through ChatGPT',
+      icon: UserCheck,
+      content: 'Patients may use the Dr. RRB Pain Care integration in ChatGPT to check clinic information and availability, request appointments, and check appointment status. When you confirm a booking request, the information you provide, including your name, email address, phone number, preferred date and time, and any optional reason you choose to share, is sent to the clinic booking system. An appointment reference is generated. Do not submit unnecessary medical information, medical records, or other sensitive documents through the booking integration. ChatGPT is a separate service and its own privacy terms apply to your interactions with it.'
+    },
+    {
+      title: 'Retention and Deletion Requests',
+      icon: Lock,
+      content: 'Appointment records are retained in the clinic booking system until the clinic manually deletes them. To request deletion or correction of your appointment information, contact the clinic by phone or WhatsApp at +91 96773 75851. The clinic may need to verify your identity and assess the request in light of applicable record-keeping obligations. Deleting an appointment record from the clinic system does not automatically delete your ChatGPT conversation.'
     }
   ];
 
